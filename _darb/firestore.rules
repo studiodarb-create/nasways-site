@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && (
+        (request.auth.token.email == 'studiodarb@gmail.com' && request.auth.token.email_verified == true)
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    // كل لاعب يقرا ويكتب بياناته بس
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      match /games/{game} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // البلاغات والاقتراحات: أي لاعب يرسل، والمشرف بس يقرا ويعدل ويحذف
+    match /inbox/{id} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.done == false
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 2000
+        && request.resource.data.type in ['بلاغ', 'اقتراح', 'تواصل'];
+      allow read, update, delete: if isAdmin();
+    }
+
+    // نتائج الأسئلة لضبط الصعوبة: اللاعب يضيف بس، والمشرف يقرا
+    match /plays/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if isAdmin();
+    }
+
+    // «التطوير الذاتي»: نتائج الأسئلة (أرقام بس، بدون رقم اللاعب). أي لاعب يضيف، والمهمة الأسبوعية تقرا
+    match /answers/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['g', 'v', 'at', 'r'])
+        && request.resource.data.g in ['sard', 'seen', 'ahsimha']
+        && request.resource.data.r is list
+        && request.resource.data.r.size() > 0 && request.resource.data.r.size() <= 40;
+      allow read: if signedIn();
+    }
+
+    // قرارات المشرف على التطوير الذاتي (موافقة، رفض، ارجع). المشرف يكتب، والمهمة الأسبوعية تقرا
+    match /decisions/{id} {
+      allow create: if isAdmin()
+        && request.resource.data.act in ['approve', 'reject', 'revert'];
+      allow read: if signedIn();
+    }
+
+    // قائمة المشرفين تنضاف يدوياً من لوحة Firebase
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+    }
+
+    // «احسمها»: مستند لكل جولة. التلفزيون ينشئه، وجوال الحكم يحدّثه برمز الجولة
+    match /rooms/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && code.size() == 6
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.g is string && request.resource.data.g.size() < 60000;
+      allow update: if signedIn()
+        && request.resource.data.host == resource.data.host
+        && request.resource.data.g is string && request.resource.data.g.size() < 60000;
+      allow delete: if signedIn() && resource.data.host == request.auth.uid;
+    }
+  }
+}

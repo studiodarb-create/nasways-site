@@ -270,6 +270,11 @@ function newGame(){
   if(window.NW)NW.logPlay('seen',{ev:'start',cats:st.picks.slice(0,6)}).catch(()=>{});
   go('board');
 }
+// زر الرجوع بالجوال (وزر «→ الرئيسية»): يرجع شاشة وحدة داخل اللعبة بدل ما يطلع من الموقع
+window.darbBack=()=>{const g=S.g,q=g&&g.q;
+  if(S.screen==='setup'||S.screen==='end'||S.screen==='board'){closeModal?.();go('home');return true}
+  if(S.screen==='q'){if(q.ph==='ask'){g.q=null;go('board')}else if(q.ph==='done'){g.q=null;g.turn=1-g.turn;go(cellsLeft(g)?'board':'end')}return true}
+  return false};
 const cellsLeft=g=>g.cats.reduce((n,c)=>n+c.cells.flat().filter(x=>x.w===null).length,0);
 
 /* ================= العرض ================= */
@@ -305,7 +310,7 @@ function vHome(){
     <h1>${logo('l')}</h1>
     <p class="tag">اختاروا الفئة… وجاوبوا قبل الوقت</p>
     <p class="sub">لعبة أسئلة بين فريقين للديوانية والجمعات</p>
-    <div class="row" style="gap:18px;margin-top:6px"><a href="#" class="btn" data-go="setup">ابدأ لعبة</a><a href="#how" class="btn" data-jump="how">طريقة اللعب</a></div>
+    <div class="row" style="gap:18px;margin-top:6px">${S.g&&!S.g.over&&cellsLeft(S.g)?'<a href="#" class="btn" data-go="board">كمّل اللعبة</a>':''}<a href="#" class="btn" data-go="setup">ابدأ لعبة</a><a href="#how" class="btn" data-jump="how">طريقة اللعب</a></div>
   </div></section>
   <section id="cats" class="band"><div class="wrap sec"><h2>الفئات</h2><p class="lead">كل كابتن يختار ثلاث فئات</p><div class="cards">${KEYS.map(k=>catCard(k,false)).join('')}</div></div></section>
   <section id="helps"><div class="wrap sec"><h2>وسائل المساعدة</h2><p class="lead">كل وسيلة مرة وحدة لكل فريق</p>
@@ -342,7 +347,7 @@ function tcard(t){
   return `<div class="tcard${act&&S.screen!=='end'?' on':''}" style="--tc:${t?'#7FA3D9':'#FFC531'}"><div class="who"><div class="nmx">${esc(g.names[t])}</div>${tag?`<span class="tag">${tag}</span>`:''}</div><div class="hl">${hl}</div><span class="pts">${adj}<b style="color:${TC[t]}">${g.score[t]}</b>${add}</span></div>`;
 }
 const bar=()=>`<div class="bar">${tcard(0)}${logo('s')}${tcard(1)}</div>`;
-const foot=()=>`<div class="foot"><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button><button type="button" class="ghost" data-act="report">🚩 بلّغ عن خطأ</button>${document.fullscreenEnabled?`<button type="button" class="ghost" data-act="fs">${document.fullscreenElement?'اطلع من ملء الشاشة':'ملء الشاشة'}</button>`:'<span></span>'}</div>`;
+const foot=()=>`<div class="foot"><span style="display:flex;gap:4px"><button type="button" class="ghost" data-go="home">→ الرئيسية</button><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button></span><button type="button" class="ghost" data-act="report">🚩 بلّغ عن خطأ</button>${document.fullscreenEnabled?`<button type="button" class="ghost" data-act="fs">${document.fullscreenElement?'اطلع من ملء الشاشة':'ملء الشاشة'}</button>`:'<span></span>'}</div>`;
 
 function vBoard(){
   const g=S.g;
@@ -413,13 +418,14 @@ function settle(w){
 }
 
 function vEnd(){
+  S.g.over=true;LS.set('state',S);
   const g=S.g,[a,b]=g.score,tie=a===b,w=a>b?0:1;
   const conf=Array.from({length:40},(_,i)=>{const r=n=>((Math.sin(i*9.7+n)*10000)%1+1)%1;const sq=r(1)>.5;return `<span class="conf" aria-hidden="true" style="left:${10+r(2)*1240|0}px;width:${sq?18:14}px;height:${sq?18:26}px;background:${['#8E6CF0','#FF8A3D','#FFC94D','#3BA9F5','#FF5E7E'][i%5]};border-radius:${r(4)>.7?'50%':'4px'};animation-duration:${(4+r(3)*4).toFixed(1)}s;animation-delay:-${(r(5)*8).toFixed(1)}s"></span>`}).join('');
   return `<div style="position:absolute;inset:0;overflow:hidden">${conf}</div>
   <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:30px">
   <div class="endc">${tie?'':`<svg class="crown" aria-hidden="true" viewBox="0 0 64 44" width="84" height="58"><path d="M6 40 L2 8 L20 22 L32 2 L44 22 L62 8 L58 40 Z" fill="#FFC94D" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="28" r="4.5" fill="${TC[w]}" stroke="#2B2340" stroke-width="2.5"/></svg>`}<span class="pl">${tie?'تعادل':'الفايز'}</span><h1 style="color:${tie?'#2B2340':TC[w]}">${tie?'تعادل!':esc(g.names[w])}</h1>
   <div class="sc"><span style="color:${TC[0]}">${esc(g.names[0])} ${a}</span><i></i><span style="color:${TC[1]}">${esc(g.names[1])} ${b}</span></div></div>
-  <div class="row" style="margin-top:auto;margin-bottom:30px"><button type="button" class="btn red" style="font-size:26px;min-height:60px;padding:10px 34px" data-act="same">نفس الفريقين مرة ثانية</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--pill)" data-act="fresh">لعبة جديدة</button></div>
+  <div class="row" style="margin-top:auto;margin-bottom:30px"><button type="button" class="btn red" style="font-size:26px;min-height:60px;padding:10px 34px" data-act="same">نفس الفريقين مرة ثانية</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--pill)" data-act="fresh">لعبة جديدة</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--pill)" data-go="home">الرئيسية</button></div>
   </div>`;
 }
 

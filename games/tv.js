@@ -43,7 +43,7 @@
   }
   function sync(){
     fit();if(!box)return;
-    var own=!!d.querySelector('[data-act="fs"],[data-fs]');
+    var own=!!d.querySelector('[data-act="fs"],[data-fs],[data-full]');
     var land=innerWidth>innerHeight||hasStage();
     var showFS=fsOK&&coarse&&land&&!installed&&!d.fullscreenElement&&!own;
     bFS.hidden=!showFS;bIn.hidden=!(deferred&&land&&!installed&&!d.fullscreenElement&&!hasStage());
@@ -64,6 +64,12 @@
   addEventListener('pagehide',function(){if(d.fullscreenElement){try{sessionStorage.setItem(KEY,'1')}catch(e){}}});
   addEventListener('resize',sync);
   if(mqShort.addEventListener)mqShort.addEventListener('change',sync);
+  // زر الرجوع بالجوال: لو اللعبة عرّفت window.darbBack ترجع شاشة وحدة داخلها بدل ما تطلع من الموقع
+  try{if(!(history.state&&history.state.darb))history.pushState({darb:1},'')}catch(e){}
+  addEventListener('popstate',function(){
+    var done=false;try{done=typeof window.darbBack==='function'&&window.darbBack()}catch(e){}
+    if(done){try{history.pushState({darb:1},'')}catch(e){}}else history.back();
+  });
   function start(){build();sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start();
 })();

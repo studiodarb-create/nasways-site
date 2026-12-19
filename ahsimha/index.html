@@ -491,7 +491,7 @@ function vHome(){
     <h1>${logo('l')}</h1>
     <p class="tag">10 إجابات مخفية… وفخاخ بالطريق</p>
     <p class="sub">لعبة فريقين وحكم، تنعرض على التلفزيون ويديرها الحكم من جواله</p>
-    <div class="row"><button class="btn" data-go="setup">▶ ابدأ جولة</button><button class="btn ghost" data-jump="how">طريقة اللعب</button></div>
+    <div class="row">${S.G&&!S.G.over?`<button class="btn" data-go="${S.G.started?'play':'link'}">كمّل الجولة</button>`:''}<button class="btn" data-go="setup">▶ ابدأ جولة</button><button class="btn ghost" data-jump="how">طريقة اللعب</button></div>
   </div></section>
   <div class="wrap">
     <h2 class="sec" id="how">طريقة اللعب</h2>
@@ -606,6 +606,11 @@ function vJudge(){
 
 /* ---------- العرض ---------- */
 let prevRev='';
+// زر الرجوع بالجوال: يرجع شاشة وحدة داخل اللعبة (الجولة تبقى محفوظة وتقدر تكمّلها من الرئيسية)
+window.darbBack=()=>{if(ROLE!=='host')return true; /* جوال الحكم: الرجوع ما يطلعه من الجولة بالغلط */const sc=S.screen;
+  if(sc==='play'||sc==='setup'){S.screen='home';S.demo=false;save();render();scrollTo(0,0);return true}
+  if(sc==='link'){S.screen='setup';save();render();scrollTo(0,0);return true}
+  return false};
 function render(){
   const app=$('#app');
   if(ROLE==='judge'){app.innerHTML=vJudge();return}

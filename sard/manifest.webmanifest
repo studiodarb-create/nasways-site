@@ -6,7 +6,7 @@
   "dir": "rtl",
   "start_url": "/sard/",
   "scope": "/sard/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#FFF7E6",
   "theme_color": "#FFF7E6",
   "icons": [

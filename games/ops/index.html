@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرفة العمليات · ألعاب درب</title>
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="/games/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Changa:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14213D;--bg2:#1C2D52;--sand:#E9C46A;--cream:#FBF3E4;--mut:#AEB8CF;--red:#E76F51;--grn:#2A9D8F;--line:#33456E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 16px/1.6 Almarai,sans-serif}
+h1,h2,h3,button,.H{font-family:Changa,Almarai,sans-serif}
+h1,h2,h3,p{margin:0}
+button{cursor:pointer;font:700 15px Changa,Almarai,sans-serif;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:12px}.mark svg{width:44px;height:44px}
+.mark h1{font-size:26px;font-weight:800}.mark h1 b{color:var(--sand)}
+.who{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.lnk{background:none;border:0;text-decoration:underline;padding:4px;color:var(--sand);font-family:Almarai}
+.sec{padding-block:26px 8px}.sec h2{font-size:24px;font-weight:800;margin-bottom:14px;color:var(--sand)}
+.range{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--bg2);border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;min-height:42px}
+.chips button[aria-pressed=true]{background:var(--sand);color:var(--bg);border-color:var(--sand)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.g{background:var(--bg2);border:1.5px solid var(--line);border-radius:20px;padding:18px;border-top:6px solid var(--c)}
+.g h3{font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.g h3 a{font:400 14px Almarai;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.nums div{background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px}
+.nums b{display:block;font:800 30px/1.1 Changa;color:var(--cream)}.nums span{font-size:13px;color:var(--mut)}
+.top5{font-size:14px;color:var(--mut)}.top5 b{color:var(--cream);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.bars i{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.bars i u{display:block;height:100%;background:var(--c)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;font:16px Almarai,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;background:var(--bg2);color:var(--cream)}
+.list{display:flex;flex-direction:column;gap:14px;padding-bottom:60px}
+.item{background:var(--cream);color:var(--bg);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-inline-start:8px solid var(--c)}
+.item.done{opacity:.62}
+.ih{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{border-radius:999px;padding:1px 12px;font:800 13px Changa;background:#E6DCC6}
+.pill.gm{background:var(--c);color:#fff}.pill.new{background:var(--grn);color:#fff}
+.date{margin-inline-start:auto;font-size:13px;color:#5C6680}
+.msg{font-size:17px;font-weight:700;white-space:pre-wrap}
+.q{background:#F1E7D2;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.q ol{margin:0;padding-inline-start:22px;color:#5C6680}.q li.last{color:var(--bg);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts button{background:#fff;border:1.5px solid #C9BFA8;border-radius:12px;padding:4px 14px;min-height:42px;color:var(--bg)}
+.acts .ok{background:var(--grn);border-color:var(--grn);color:#fff}
+.acts .del{color:#B3261E;border-color:#E2B4AE}.acts .sure{background:#B3261E;color:#fff;border-color:#B3261E}
+.mail{font-size:14px;color:#5C6680}
+.empty{text-align:center;padding:50px 20px;border:2px dashed var(--line);border-radius:18px;color:var(--mut)}
+.gbtn{font:700 17px Almarai;background:var(--cream);color:var(--bg);border:0;border-radius:14px;padding:12px 22px;margin-top:12px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--sand);color:var(--bg);padding:10px 20px;border-radius:14px;font-weight:800;z-index:9}
+body.gated .after{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#E9C46A"/><path d="M22 56c0-14 20-14 20-26S28 14 30 6" fill="none" stroke="#14213D" stroke-width="7" stroke-linecap="round"/><path d="M22 56c0-14 20-14 20-26S28 14 30 6" fill="none" stroke="#E9C46A" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/></svg><h1>غرفة <b>العمليات</b></h1></div>
+  <div class="who" id="me"></div>
+</div></header>
+<div class="wrap" id="gate"></div>
+<div class="wrap after">
+  <section class="sec"><h2>الإحصائيات</h2>
+    <div class="range chips" id="range"></div>
+    <div class="games" id="stats"></div>
+    <p class="note">«لعبة» = مرة ضغطوا فيها «ابدأ». «لاعبين» = أجهزة أو حسابات مختلفة. «مسجلين» = دخلوا بحساب جوجل. الإحصائيات تبدأ من يوم تشغيل هالصفحة.</p>
+  </section>
+  <section class="sec"><h2>البلاغات والاقتراحات</h2>
+    <div class="bar"><div class="chips" id="gtabs"></div></div>
+    <div class="bar"><div class="chips" id="ttabs"></div><div class="chips" id="stabs"></div><input class="search" id="q" type="search" placeholder="بحث" aria-label="بحث"></div>
+    <div class="list" id="list"></div>
+  </section>
+</div>
+<script src="/sard/nw.js" defer></script>
+<script>
+{
+const G={sard:['سرد','#2457C5','/sard/'],seen:['سين سؤال','#D7261E','/seen/'],ahsimha:['احسمها','#0D7C82','/ahsimha/'],games:['صفحة الألعاب','#B8892A','/games/']};
+const SARD_CATS={af:'أفريقيا',as:'آسيا',eu:'أوروبا',na:'أمريكا الشمالية',sa:'أمريكا الجنوبية',oc:'أوقيانوسيا',world:'كل العالم',kw:'الكويت',an:'الحيوانات',hi:'شخصيات تاريخية',is:'شخصيات إسلامية'};
+const SEEN_CATS={huruf:'حروف',geo:'جغرافيا',kw:'الكويت',ani:'الحيوانات',hist:'تاريخ',islam:'إسلامية',sci:'علوم',gen:'معلومات عامة',fb:'كرة القدم'};
+const AHS_CATS={flags:'أعلام',maps:'خرائط',geo:'جغرافيا',islam:'إسلامية',sci:'علوم',fb:'كرة القدم'};
+const CATN={sard:SARD_CATS,seen:SEEN_CATS,ahsimha:AHS_CATS};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let items=[],plays=[],gate='loading',sure=null;
+const F={g:'all',t:'all',st:'open',q:'',days:30};
+const fmt=t=>{const m=Math.round((Date.now()-t)/60000);if(m<60)return `قبل ${Math.max(1,m)} دقيقة`;if(m<1440)return `قبل ${Math.round(m/60)} ساعة`;
+  const d=new Date(t);return '<span dir="ltr">'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kuwait'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuwait'})+'</span>'};
+
+function gateHtml(){const u=window.NW&&NW.user;
+  if(gate==='loading')return '<div class="empty" style="margin-top:30px"><p class="H" style="font-size:22px">لحظة…</p></div>';
+  if(gate==='login')return `<div class="empty" style="margin-top:30px"><p class="H" style="font-size:22px">سجّل دخولك</p><p>الصفحة هذي للمشرف بس.</p><button type="button" class="gbtn" data-login>الدخول بـ <span dir="ltr">Google</span></button></div>`;
+  if(gate==='denied')return `<div class="empty" style="margin-top:30px"><p class="H" style="font-size:22px">حسابك مو مشرف</p><p dir="ltr">${esc(u&&u.email)}</p><button type="button" class="gbtn" data-logout>دخول بحساب ثاني</button></div>`;
+  return '<div class="empty" style="margin-top:30px"><p class="H" style="font-size:22px">ما قدرنا نجيب البيانات</p><p>تأكد من الإنترنت وحدّث الصفحة.</p></div>';
+}
+async function load(){if(!window.NW){gate='error';return draw()}
+  const u=NW.user;if(!u||u.guest){gate='login';return draw()}
+  gate='loading';draw();
+  try{const [a,b]=await Promise.all([NW.listInbox(1000),NW.listPlays(10000)]);
+    items=a.map(i=>({...i,game:i.game||'sard',at:typeof i.at==='string'?Date.parse(i.at):+i.at||0}));plays=b;gate='ok'}
+  catch(e){gate=e&&e.code==='permission-denied'?'denied':'error';console.warn(e)}
+  draw()}
+function hook(){NW.onUser(u=>{$('#me').innerHTML=u&&!u.guest?esc(u.email)+' · <button type="button" class="lnk" data-logout>خروج</button>':'';load()})}
+if(window.NW)hook();else addEventListener('nw-ready',hook,{once:true});
+
+function stats(){
+  const from=F.days?Date.now()-F.days*864e5:0,P=plays.filter(p=>(p.at||0)>=from);
+  return Object.keys(G).filter(k=>k!=='games').map(k=>{
+    const ps=P.filter(p=>p.game===k),st=ps.filter(p=>p.ev==='start');
+    const users=new Set(ps.map(p=>p.uid)),reg=new Set(ps.filter(p=>p.guest===false).map(p=>p.uid));
+    const cats={};st.forEach(p=>(p.cats||[]).forEach(c=>cats[c]=(cats[c]||0)+1));
+    const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?.[1]||1;
+    const rep=items.filter(i=>i.game===k&&!i.done).length;
+    const extra=k==='sard'?(()=>{const q=ps.filter(p=>!p.ev);if(!q.length)return '';const ok=q.filter(p=>p.ok).length;return `<p class="top5">أسئلة انلعبت: <b>${q.length}</b> · انعرفت: <b>${Math.round(ok/q.length*100)}%</b></p>`})():'';
+    return `<div class="g" style="--c:${G[k][1]}"><h3>${G[k][0]}<a href="${G[k][2]}" target="_blank" rel="noopener">افتح</a></h3>
+      <div class="nums"><div><b>${st.length}</b><span>لعبة</span></div><div><b>${users.size}</b><span>لاعبين</span></div><div><b>${reg.size}</b><span>مسجلين</span></div><div><b>${rep}</b><span>بلاغات جديدة</span></div></div>
+      ${extra}${top.length?`<p class="top5">أكثر الفئات</p><div class="bars">${top.map(([c,v])=>`<div><span>${esc(CATN[k][c]||c)}</span><span>${v}</span><i><u style="width:${v/mx*100}%"></u></i></div>`).join('')}</div>`:'<p class="top5">ما فيه ألعاب بهالفترة.</p>'}</div>`}).join('');
+}
+function qBox(i){const q=i.question;
+  if(q&&i.game==='sard')return `<div class="q"><b>${esc(SARD_CATS[q.cat]||q.cat)} · ${esc(q.answer)}</b><span class="mail">وقف عند المعلومة ${q.shown} من 5</span><ol>${(q.clues||[]).map((t,j,a)=>`<li class="${j===a.length-1?'last':''}">${esc(t)}</li>`).join('')}</ol></div>`;
+  if(q&&i.game==='seen')return `<div class="q"><b>${esc(q.cat)} · ${esc(q.pts)}</b><span>${esc(q.q)}</span><span class="mail">الجواب: ${esc(q.a)}</span></div>`;
+  if(q&&i.game==='ahsimha')return `<div class="q"><b>${esc(q.cat)}</b><span>${esc(q.q)}</span></div>`;
+  if(i.kind)return `<div class="q"><b>${esc(i.kind)} · ${esc(i.target||'')}</b></div>`;
+  return '';
+}
+function draw(){
+  const ok=gate==='ok';document.body.classList.toggle('gated',!ok);$('#gate').innerHTML=ok?'':gateHtml();if(!ok)return;
+  $('#range').innerHTML=[[1,'اليوم'],[7,'7 أيام'],[30,'30 يوم'],[0,'من البداية']].map(([d,l])=>`<button type="button" data-days="${d}" aria-pressed="${F.days===d}">${l}</button>`).join('');
+  $('#stats').innerHTML=stats();
+  const open=g=>items.filter(i=>!i.done&&(g==='all'||i.game===g)).length;
+  $('#gtabs').innerHTML=[['all','الكل'],...Object.entries(G).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${F.g===k}">${l} <span dir="ltr">(${open(k)})</span></button>`).join('');
+  $('#ttabs').innerHTML=[['all','كل الأنواع'],['بلاغ','بلاغات'],['اقتراح','اقتراحات'],['تواصل','تواصل']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${F.t===k}">${l}</button>`).join('');
+  $('#stabs').innerHTML=[['open','الجديدة'],['done','اللي خلصت'],['any','الكل']].map(([k,l])=>`<button type="button" data-st="${k}" aria-pressed="${F.st===k}">${l}</button>`).join('');
+  const q=F.q.trim();
+  const L=items.filter(i=>(F.g==='all'||i.game===F.g)&&(F.t==='all'||i.type===F.t)&&(F.st==='any'||(F.st==='done')===!!i.done)&&(!q||JSON.stringify([i.text,i.email,i.question,i.target]).includes(q))).sort((a,b)=>b.at-a.at);
+  $('#list').innerHTML=L.length?L.map(i=>{const g=G[i.game]||[i.game,'#777'];return `<article class="item${i.done?' done':''}" style="--c:${g[1]}">
+    <div class="ih"><span class="pill gm">${esc(g[0])}</span><span class="pill">${esc(i.type)}</span>${i.done?'':'<span class="pill new">جديد</span>'}<span class="date">${fmt(i.at)}</span></div>
+    ${qBox(i)}${i.text?`<p class="msg">${esc(i.text)}</p>`:''}
+    <div class="acts">${i.email?`<span class="mail" dir="ltr">${esc(i.email)}</span><button type="button" data-copy="${esc(i.email)}">نسخ الإيميل</button>`:''}
+      <span style="margin-inline-start:auto;display:flex;gap:8px"><button type="button" class="${i.done?'':'ok'}" data-done="${i.id}">${i.done?'رجّعه جديد':'تم'}</button>
+      ${sure===i.id?`<button type="button" class="sure" data-del="${i.id}">أكيد احذفه</button><button type="button" data-cancel>لا</button>`:`<button type="button" class="del" data-ask="${i.id}">احذف</button>`}</span></div></article>`}).join('')
+    :`<div class="empty"><p class="H" style="font-size:20px">ما فيه شي هنا</p></div>`;
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.login!==undefined){NW.signInGoogle().catch(e=>{if(e&&e.code!=='auth/popup-closed-by-user')toast('ما ضبط الدخول')});return}
+  if(d.logout!==undefined){NW.signOut();return}
+  if(d.days!==undefined)F.days=+d.days;
+  else if(d.g){F.g=d.g;sure=null}else if(d.t){F.t=d.t;sure=null}else if(d.st){F.st=d.st;sure=null}
+  else if(d.done){const i=items.find(x=>x.id===d.done);i.done=!i.done;NW.setDone(i.id,i.done).catch(()=>{i.done=!i.done;draw();toast('ما انحفظ')});toast(i.done?'تم':'رجع جديد')}
+  else if(d.ask)sure=d.ask;else if(d.cancel!==undefined)sure=null;
+  else if(d.del){const id=d.del,old=items;items=items.filter(x=>x.id!==id);sure=null;NW.remove(id).then(()=>toast('انحذف')).catch(()=>{items=old;draw();toast('ما انحذف')})}
+  else if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('انسخ'));return}
+  else return;
+  draw()});
+$('#q').addEventListener('input',e=>{F.q=e.target.value;draw()});
+draw();
+}
+</script>
+</body>
+</html>

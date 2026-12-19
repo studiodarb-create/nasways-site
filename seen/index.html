@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سين سؤال</title>
-<meta name="description" content="سين سؤال: لعبة أسئلة وأجوبة بين فريقين للديوانية والجمعات. اختاروا 6 فئات وجاوبوا على أسئلة بـ 200 و400 و600.">
+<link rel="icon" type="image/png" sizes="32x32" href="/seen/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/seen/icons/apple-touch-icon.png">
+<link rel="manifest" href="/seen/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="سين سؤال">
+<meta name="application-name" content="سين سؤال">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="لعبة أسئلة وأجوبة بين فريقين للديوانية والجمعات. اختاروا 6 فئات وجاوبوا على أسئلة بـ 200 و400 و600.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ألعاب درب">
+<meta property="og:title" content="سين سؤال">
+<meta property="og:description" content="لعبة أسئلة وأجوبة بين فريقين للديوانية والجمعات. اختاروا 6 فئات وجاوبوا على أسئلة بـ 200 و400 و600.">
+<meta property="og:url" content="https://nasways.com/seen/">
+<meta property="og:image" content="https://nasways.com/seen/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nasways.com/seen/og.jpg">
 <meta name="theme-color" content="#B5172F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,12 +200,17 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .dlg h2{font-size:30px;color:var(--red)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;z-index:60;font-weight:700;text-align:center;max-width:90vw}
 .note{font-size:14px;color:var(--mut);text-align:center}
+.dlg textarea,.dlg input{font:500 17px Rubik;border:2.5px solid #2A1A1A;border-radius:16px;padding:12px 14px;width:100%;background:#FFF8F2;color:#2A1A1A}
+.dlg textarea{min-height:120px;resize:vertical}
+.rq{background:#FFF1E8;border-radius:16px;padding:12px 14px;font-size:15px}
+.repl{font:700 15px Rubik;background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px}
 @media(max-width:640px){header nav a{display:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;max-width:420px}.catw{width:100%}.cat .nm{font-size:clamp(15px,4.4vw,19px)}.slot{width:50px;height:50px}.slot.f i{height:30px}.slot.f b{font-size:9px}}
 </style>
 </head>
 <body>
 <div id="app"><div style="padding:80px 20px;text-align:center" class="H">سين سؤال… جاري التحميل</div></div>
 <div id="modal"></div>
+<script src="/sard/nw.js" defer></script>
 <script src="data.js"></script>
 <script>
 {
@@ -234,6 +256,7 @@ function newGame(){
   const pickQ=(k,v)=>{let pool=QS.filter(x=>x.k===k&&x.v===v&&!taken.has(x.id));const fresh=pool.filter(x=>!used.includes(x.id));const x=shuf(fresh.length?fresh:pool)[0];if(x)taken.add(x.id);return x?x.id:null};
   const cats=st.picks.slice(0,6).map(k=>({k,cells:[0,1].map(()=>VALS.map(v=>({v,q:pickQ(k,v),w:null})))}));
   S.g={names,t:st.t,cats,score:[0,0],turn:0,help:[{},{}],taken:[...taken],q:null};
+  if(window.NW)NW.logPlay('seen',{ev:'start',cats:st.picks.slice(0,6)}).catch(()=>{});
   go('board');
 }
 const cellsLeft=g=>g.cats.reduce((n,c)=>n+c.cells.flat().filter(x=>x.w===null).length,0);
@@ -278,7 +301,7 @@ function vHome(){
     <div class="helps">${HELPS.map(h=>`<div class="hcard"><div class="ic" style="background:${h.c}">${ico(h.k,'#FFFFFF',38)}</div><h3>${h.nm}</h3><p>${h.d}</p></div>`).join('')}</div></div></section>
   <section id="how" class="band"><div class="wrap sec" style="gap:32px"><h2>طريقة اللعب</h2>
     <div class="steps">${[['#3BA9F5','افتحوا اللعبة على التلفزيون','جهاز واحد، وأي لاعب يدير اللعبة'],['#8E6CF0','اختاروا 6 فئات','كل فئة فيها 6 أسئلة: 200 و400 و600 مرتين'],['#FF5E7E','كل فريق بدوره يختار سؤال','إذا ما عرفوا، ينتقل السؤال للفريق الثاني']].map((s,i)=>`<div class="step"><span style="background:${s[0]}">${i+1}</span><div><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('')}</div></div></section>
-  <footer class="wrap">من درب ستوديو</footer>`;
+  <footer class="wrap">من درب ستوديو · <button type="button" class="repl" data-act="report">بلّغ عن خطأ أو اقترح</button></footer>`;
 }
 
 function vSetup(){
@@ -308,7 +331,7 @@ function tcard(t){
   return `<div class="tcard${act&&S.screen!=='end'?' on':''}" style="--tc:${t?'#7FA3D9':'#FFC531'}"><div class="who"><div class="nmx">${esc(g.names[t])}</div>${tag?`<span class="tag">${tag}</span>`:''}</div><div class="hl">${hl}</div><span class="pts">${adj}<b style="color:${TC[t]}">${g.score[t]}</b>${add}</span></div>`;
 }
 const bar=()=>`<div class="bar">${tcard(0)}${logo('s')}${tcard(1)}</div>`;
-const foot=()=>`<div class="foot"><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button>${document.fullscreenEnabled?`<button type="button" class="ghost" data-act="fs">${document.fullscreenElement?'اطلع من ملء الشاشة':'ملء الشاشة'}</button>`:'<span></span>'}</div>`;
+const foot=()=>`<div class="foot"><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button><button type="button" class="ghost" data-act="report">🚩 بلّغ عن خطأ</button>${document.fullscreenEnabled?`<button type="button" class="ghost" data-act="fs">${document.fullscreenElement?'اطلع من ملء الشاشة':'ملء الشاشة'}</button>`:'<span></span>'}</div>`;
 
 function vBoard(){
   const g=S.g;
@@ -397,6 +420,20 @@ function infoModal(k){
   <span class="H" style="font-size:16px;color:var(--mut)">مثال سؤال</span>
   <div class="ex"><span class="ptag">${Q.v} نقطة</span><div class="eq">${esc(Q.q)}</div>${Q.l?lgrid(Q):''}<span class="ea">الجواب: ${esc(Q.a)}</span></div>`);
 }
+function curQ(){const g=S.g,q=g&&g.q;if(S.screen!=='q'||!q)return null;const c=cell(q),Q=QS[c.q];return Q?{cat:CATS[g.cats[q.ci].k].nm,pts:c.v,q:Q.q,a:Q.a,id:Q.id}:null}
+function repModal(){const Q=curQ();
+  modal(`<form id="rep" style="display:flex;flex-direction:column;gap:14px"><h2>${Q?'بلّغ عن هالسؤال':'بلّغ عن خطأ أو اقترح'}</h2>
+  ${Q?`<div class="rq"><b>${esc(Q.cat)} · ${Q.pts}</b><br>${esc(Q.q)}</div>`:''}
+  <textarea id="rt" required maxlength="1500" placeholder="${Q?'شنو الغلط؟':'اكتب ملاحظتك'}"></textarea>
+  <input id="re" type="email" placeholder="إيميلك (اختياري)" dir="ltr">
+  <div class="row" style="justify-content:flex-start"><button type="submit" class="btn red">أرسل</button><button type="button" class="btn" data-act="close">إلغاء</button></div></form>`);
+  setTimeout(()=>{const t=$('#rt');t&&t.focus()},0)}
+document.addEventListener('submit',e=>{if(e.target.id!=='rep')return;e.preventDefault();
+  const Q=curQ(),r={type:'بلاغ',text:$('#rt').value.trim(),email:$('#re').value.trim()};if(Q)r.question=Q;
+  const done=()=>{closeModal();toast('وصلنا بلاغك، شكراً!')};
+  if(!r.text)return;if(!window.NW){done();return}
+  const b=e.target.querySelector('[type=submit]');if(b)b.disabled=true;
+  NW.report('seen',r).then(done).catch(err=>{console.warn('[report]',err);toast('ما وصل، جرّب مرة ثانية');if(b)b.disabled=false})});
 function closeModal(){$('#modal').innerHTML='';last=performance.now()}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 
@@ -432,6 +469,7 @@ document.addEventListener('click',e=>{
   else if(a==='cancel'){g.q=null;go('board')}
   else if(a==='back'){g.q=null;g.turn=1-g.turn;go(cellsLeft(g)?'board':'end')}
   else if(a==='quit')modal(`<h2>تنهون اللعبة؟</h2><p>بتروحون لشاشة النهاية بالنقاط الحالية.</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn red" data-act="quitok">إيه، أنهِ اللعبة</button><button type="button" class="btn" data-act="close">كمّلوا</button></div>`);
+  else if(a==='report')repModal();
   else if(a==='quitok'){closeModal();if(g)g.q=null;go('end')}
   else if(a==='same'){S.setup.names=g.names.slice();S.setup.picks=[];go('setup')}
   else if(a==='fresh'){S.setup={picks:[],t:S.setup.t,names:['','']};S.g=null;go('setup')}

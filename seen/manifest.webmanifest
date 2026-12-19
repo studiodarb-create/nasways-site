@@ -1,0 +1,32 @@
+{
+  "name": "سين سؤال",
+  "short_name": "سين سؤال",
+  "description": "لعبة أسئلة بين فريقين للديوانية والجمعات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/seen/",
+  "scope": "/seen/",
+  "display": "standalone",
+  "background_color": "#D7261E",
+  "theme_color": "#D7261E",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

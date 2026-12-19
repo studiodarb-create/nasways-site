@@ -1,0 +1,32 @@
+{
+  "name": "احسمها",
+  "short_name": "احسمها",
+  "description": "لعبة فريقين وحكم: 10 إجابات مخفية وفخاخ",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/ahsimha/",
+  "scope": "/ahsimha/",
+  "display": "standalone",
+  "background_color": "#0D3B3F",
+  "theme_color": "#0D3B3F",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

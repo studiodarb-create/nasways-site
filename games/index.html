@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ألعاب درب</title>
-<meta name="description" content="ألعاب درب: ألعاب جماعية في المتصفح للديوانية والجمعات، بدون اشتراك ولا شحن.">
+<link rel="icon" type="image/png" sizes="32x32" href="/games/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/games/icons/apple-touch-icon.png">
+<link rel="manifest" href="/games/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ألعاب درب">
+<meta name="application-name" content="ألعاب درب">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="ألعاب جماعية في المتصفح للديوانية والجمعات: سرد، سين سؤال، احسمها. بدون اشتراك ولا شحن.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ألعاب درب">
+<meta property="og:title" content="ألعاب درب">
+<meta property="og:description" content="ألعاب جماعية في المتصفح للديوانية والجمعات: سرد، سين سؤال، احسمها. بدون اشتراك ولا شحن.">
+<meta property="og:url" content="https://nasways.com/games/">
+<meta property="og:image" content="https://nasways.com/games/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nasways.com/games/og.jpg">
 <meta name="theme-color" content="#14213D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +43,7 @@ h1{font:800 clamp(44px,10vw,72px)/1.1 Changa}
 h1 b{color:var(--sand);font-weight:800}
 header p{color:var(--mut);font-size:clamp(17px,4vw,20px);max-width:520px;background:var(--bg);padding:0 6px}
 .free{margin-top:6px;font:600 15px Changa;color:var(--sand);border-top:1px solid rgba(233,196,106,.4);border-bottom:1px solid rgba(233,196,106,.4);padding:4px 18px;background:var(--bg)}
-.list{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:34px}
+.list{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:34px;max-width:620px;margin:0 auto}
 .stop{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--cream);border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .15s}
 .stop:hover{transform:translateY(-4px)}
 .stop .num{position:absolute;top:14px;left:14px;z-index:2;font:800 15px Changa;color:var(--cream);background:rgba(20,33,61,.75);border-radius:999px;padding:2px 14px}
@@ -147,16 +164,17 @@ const GT=[['أسئلة وأجوبة','❓'],['تخمين','🤔'],['تمثيل �
 const PL=[['فريقين','👥'],['كل واحد لحاله','🙋'],['الكل ضد واحد','🎯']];
 const WIN=[['أكثر نقاط','🏆'],['أول واحد يوصل','🏁'],['آخر واحد يبقى','🛡️']];
 let M,st,d;
-const fresh=m=>m==='cat'?{game:'سين سؤال',name:'',color:COLORS[0],qs:LV.map(()=>({q:'',a:''})),ans:'',clues:['','','','','']}
+const fresh=m=>m==='cat'?{game:'سين سؤال',name:'',color:COLORS[0],qs:LV.map(()=>({q:'',a:''})),ans:'',clues:['','','','',''],ahq:'',aha:Array(10).fill(''),aht:['','','']}
   :{type:'',players:'',win:'',w1:'',w2:'',w3:'',name:'',more:''};
 const STEPS={cat:['اختر اللعبة','اسم الفئة','الأسئلة','راجع وأرسل'],game:['نوع اللعبة','مين يلعب؟','كيف يفوزون؟','كيف تمشي الجولة؟','راجع وأرسل']};
 const chips=(key,arr)=>`<div class="chips">${arr.map(([t,i])=>`<button type="button" class="chip" data-k="${key}" data-v="${esc(t)}" aria-pressed="${d[key]===t}"><span aria-hidden="true">${i}</span>${esc(t)}</button>`).join('')}</div>`;
 function body(){
   if(M==='cat'){
-    if(st===0)return `<p class="hint">لأي لعبة تبي تصنع الفئة؟</p><div class="chips big">${[['سين سؤال','أسئلة بـ 200 و400 و600'],['سرد','معلومات تنزل من الأصعب للأسهل']].map(([t,x])=>`<button type="button" class="chip" data-k="game" data-v="${t}" aria-pressed="${d.game===t}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>`;
+    if(st===0)return `<p class="hint">لأي لعبة تبي تصنع الفئة؟</p><div class="chips big">${[['سين سؤال','أسئلة بـ 200 و400 و600'],['سرد','معلومات تنزل من الأصعب للأسهل'],['احسمها','سؤال له 10 إجابات وفخاخ']].map(([t,x])=>`<button type="button" class="chip" data-k="game" data-v="${t}" aria-pressed="${d.game===t}"><b>${t}</b><small>${x}</small></button>`).join('')}</div>`;
     if(st===1)return `<label>اسم الفئة<input id="f_name" maxlength="40" value="${esc(d.name)}" placeholder="مثل: مسلسلات كويتية"></label><p class="hint">اختر لونها</p><div class="sw">${COLORS.map(c=>`<button type="button" class="swc" data-color="${c}" style="background:${c}" aria-label="لون" aria-pressed="${d.color===c}"></button>`).join('')}</div>${prevName()}`;
     if(st===2){
       if(d.game==='سين سؤال')return `<p class="hint">اكتب 3 أسئلة، من الأسهل للأصعب. اكتب الأسئلة اللي تعرف جوابها أكيد.</p>${LV.map(([l,v],i)=>`<fieldset class="qc" style="--c:${d.color}"><legend><span class="pp">${v}</span>${l}</legend><label>السؤال<textarea data-q="${i}" maxlength="300" rows="2">${esc(d.qs[i].q)}</textarea></label><label>الجواب<input data-a="${i}" maxlength="120" value="${esc(d.qs[i].a)}"></label></fieldset>`).join('')}`;
+      if(d.game==='احسمها')return `<p class="hint">اكتب سؤال له 10 إجابات صحيحة بالضبط (ما فيه إجابة صحيحة غيرها)، رتّبها من الأشهر للأصعب.</p><label>السؤال<input id="f_ahq" maxlength="160" value="${esc(d.ahq)}" placeholder="مثل: دول مجلس التعاون والدول اللي تحدها"></label><ol class="cl">${d.aha.map((c,i)=>`<li><span class="pp">${(i+1)*100}</span><input data-ah="${i}" maxlength="80" value="${esc(c)}" placeholder="${i===0?'أشهر إجابة':i===9?'أصعب إجابة':'إجابة'}"></li>`).join('')}</ol><p class="hint">الفخاخ (اختياري): إجابات غلط يقولها الناس كثير</p><ol class="cl">${d.aht.map((c,i)=>`<li><span class="pp">فخ</span><input data-tr="${i}" maxlength="80" value="${esc(c)}"></li>`).join('')}</ol>`;
       return `<p class="hint">اختر شي واحد (شخص، مكان، فريق…) واكتب عنه 5 معلومات، من الأصعب للأسهل.</p><label>الجواب<input id="f_ans" maxlength="60" value="${esc(d.ans)}" placeholder="مثل: برج الحمراء"></label><ol class="cl">${d.clues.map((c,i)=>`<li><span class="pp">${[500,400,300,200,100][i]}</span><input data-c="${i}" maxlength="200" value="${esc(c)}" placeholder="${i===0?'أصعب معلومة':i===4?'أسهل معلومة تقريباً تكشفه':'معلومة'}"></li>`).join('')}</ol>`;
     }
     return summary();
@@ -170,14 +188,15 @@ function body(){
 const prevName=()=>`<div class="pv"><span class="pvc" style="background:${d.color}">${esc(d.name)||'اسم الفئة'}</span></div>`;
 function summary(){
   if(M==='cat'){
-    const rows=d.game==='سين سؤال'?d.qs.map((x,i)=>`<li><span class="pp">${LV[i][1]}</span>${esc(x.q)} <b>← ${esc(x.a)}</b></li>`).join(''):d.clues.map((c,i)=>`<li><span class="pp">${[500,400,300,200,100][i]}</span>${esc(c)}</li>`).join('')+`<li><b>الجواب: ${esc(d.ans)}</b></li>`;
+    const rows=d.game==='احسمها'?`<li><b>${esc(d.ahq)}</b></li>`+d.aha.map((x,i)=>`<li><span class="pp">${(i+1)*100}</span>${esc(x)}</li>`).join('')+d.aht.filter(x=>x.trim()).map(x=>`<li><span class="pp">فخ</span>${esc(x)}</li>`).join(''):d.game==='سين سؤال'?d.qs.map((x,i)=>`<li><span class="pp">${LV[i][1]}</span>${esc(x.q)} <b>← ${esc(x.a)}</b></li>`).join(''):d.clues.map((c,i)=>`<li><span class="pp">${[500,400,300,200,100][i]}</span>${esc(c)}</li>`).join('')+`<li><b>الجواب: ${esc(d.ans)}</b></li>`;
     return `<div class="sum"><p><b>${esc(d.game)}</b> · <span class="pvc sm" style="background:${d.color}">${esc(d.name)}</span></p><ul>${rows}</ul></div><p class="note">نراجع كل اقتراح قبل ما ينضاف.</p>`;
   }
   return `<div class="sum"><ul><li>النوع: <b>${esc(d.type)}</b></li><li>اللاعبين: <b>${esc(d.players)}</b></li><li>الفوز: <b>${esc(d.win)}</b></li><li>بكل جولة، ${esc(d.w1)} يسوي ${esc(d.w2)}، والباقين ${esc(d.w3)}.</li>${d.more?`<li>${esc(d.more)}</li>`:''}</ul></div><p class="note">نراجع كل اقتراح قبل ما ينضاف.</p>`;
 }
 function save(){
   const g=id=>{const e=$(id);return e?e.value:null};
-  if(g('f_name')!==null)d.name=g('f_name');if(g('f_ans')!==null)d.ans=g('f_ans');
+  if(g('f_name')!==null)d.name=g('f_name');if(g('f_ans')!==null)d.ans=g('f_ans');if(g('f_ahq')!==null)d.ahq=g('f_ahq');
+  dlg.querySelectorAll('[data-ah]').forEach(e=>d.aha[e.dataset.ah]=e.value);dlg.querySelectorAll('[data-tr]').forEach(e=>d.aht[e.dataset.tr]=e.value);
   ['w1','w2','w3','more'].forEach(k=>{const v=g('f_'+k);if(v!==null)d[k]=v});
   dlg.querySelectorAll('[data-q]').forEach(e=>d.qs[e.dataset.q].q=e.value);
   dlg.querySelectorAll('[data-a]').forEach(e=>d.qs[e.dataset.a].a=e.value);
@@ -188,6 +207,7 @@ function check(){
   if(M==='cat'){
     if(st===1&&!t(d.name))return 'اكتب اسم الفئة';
     if(st===2&&d.game==='سين سؤال'&&d.qs.some(x=>!t(x.q)||!t(x.a)))return 'عبّ الأسئلة الثلاثة مع أجوبتها';
+    if(st===2&&d.game==='احسمها'&&(!t(d.ahq)||d.aha.some(x=>!t(x))))return 'اكتب السؤال والإجابات العشر';
     if(st===2&&d.game==='سرد'&&(!t(d.ans)||d.clues.some(c=>!t(c))))return 'اكتب الجواب والمعلومات الخمس';
   }else{
     if(st===0&&!d.type)return 'اختر نوع';if(st===1&&!d.players)return 'اختر طريقة';if(st===2&&!d.win)return 'اختر طريقة الفوز';
@@ -206,7 +226,8 @@ function render(){
 function text(){
   const t=noLink;
   if(M==='cat'){const L=[`النوع: فئة`,`اللعبة: ${d.game}`,`الفئة: ${t(d.name)}`,`اللون: ${d.color}`];
-    if(d.game==='سين سؤال')d.qs.forEach((x,i)=>L.push(`${LV[i][1]}: ${t(x.q)} | الجواب: ${t(x.a)}`));
+    if(d.game==='احسمها'){L.push(`السؤال: ${t(d.ahq)}`);d.aha.forEach((x,i)=>L.push(`${(i+1)*100}: ${t(x)}`));d.aht.filter(x=>x.trim()).forEach(x=>L.push(`فخ: ${t(x)}`))}
+    else if(d.game==='سين سؤال')d.qs.forEach((x,i)=>L.push(`${LV[i][1]}: ${t(x.q)} | الجواب: ${t(x.a)}`));
     else{L.push(`الجواب: ${t(d.ans)}`);d.clues.forEach((c,i)=>L.push(`${[500,400,300,200,100][i]}: ${t(c)}`))}
     return L.join('\n')}
   return [`النوع: لعبة`,d.name&&`الاسم: ${t(d.name)}`,`نوعها: ${d.type}`,`اللاعبين: ${d.players}`,`الفوز: ${d.win}`,`الجولة: بكل جولة، ${t(d.w1)} يسوي ${t(d.w2)}، والباقين ${t(d.w3)}`,d.more&&`إضافة: ${t(d.more)}`].filter(Boolean).join('\n');

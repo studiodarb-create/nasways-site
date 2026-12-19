@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سرد</title>
+<meta name="description" content="لعبة تحدي بين فريقين للديوانية والجمعات: المعلومات تنزل… وأنتم تخمّنون.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ألعاب درب">
+<meta property="og:title" content="سرد">
+<meta property="og:description" content="لعبة تحدي بين فريقين للديوانية والجمعات: المعلومات تنزل… وأنتم تخمّنون.">
+<meta property="og:url" content="https://nasways.com/sard/">
+<meta property="og:image" content="https://nasways.com/sard/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nasways.com/sard/og.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,8 +24,6 @@
 <meta name="application-name" content="سرد">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="لعبة تحدي بين فريقين للديوانية والجمعات: المعلومات تنزل… وأنتم تخمّنون.">
-<meta name="claude:search" content="سرد لعبة تحدي بين فريقين للديوانية والجمعات: معلومات عن دولة تنزل من الأصعب للأسهل والفرق تخمّن. يختار الكباتن ست فئات من القارات، ويلعبون على لوحة تلفزيون بنقاط ومساعدات وشاشة نهاية. بطاقات مرحة على خلفية حليبية منقطة بإطارات كحلية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Changa:wght@800&family=Lalezar&display=swap" rel="stylesheet">
@@ -264,6 +274,10 @@ const FBN=['لاعبين','مدربين','أندية','منتخبات'];
 const ICO={time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',two:'<path d="M2 12.5l4 4 8-9"/><path d="M11 15.5l1 1 8-9"/>',hint:'<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',flag:'<path d="M4 21V4"/><path d="M4 4h12l-2 4 2 4H4"/>',steal:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'};
 const HELPS=[{k:'time',nm:'عطني وقت',d:'30 ثانية زيادة على وقتكم عشان تتشاورون',c:'#3BA9F5'},{k:'two',nm:'جوابين',d:'قولوا جوابين بدل جواب واحد، وإذا واحد منهم صح تاخذون النقاط',c:'#FF5E7E'},{k:'hint',nm:'وضّح لي',d:'تنكشف لكم آخر معلومة (معلومة الـ 100)، وتحتفظون بنقاط المعلومة اللي أنتم عندها',c:'#FFB020'},{k:'steal',nm:'اسرق',d:'بعد أي معلومة تنزل، الفريق الثاني يسرق ويقول جوابه خلال 20 ثانية، وبعدها يرجع الدور. إذا طلع جوابه صح ياخذ نقاط المعلومة اللي سرق عندها',c:'#8E6CF0'}];
 const PTS=[500,400,300,200,100];
+// نقاط كل مستوى (مخفية ورا «؟» عشان محد يعرف قيمة السؤال قبل ما يفتحه)
+// مستويين: 3 أسئلة على 500 (سهلين ومتوسط) و3 على 1000 (متوسط وصعبين)
+const PTSL={500:[500,400,300,200,100],1000:[1000,800,600,400,200]};
+const ptsOf=t=>PTSL[(t&&t.p)||500];
 const TC=['#2457C5','#C84E10'];
 const li=n=>n.startsWith('ال')?'لل'+n.slice(2):'لـ'+n;
 
@@ -289,26 +303,30 @@ hot?.snapshot(()=>S);
 // lv: 1 سهل، 2 متوسط، 3 صعب. لو ما فيه أسئلة بهالمستوى ناخذ من أقرب مستوى.
 const LVO={1:[1,2,3],2:[2,1,3],3:[3,2,1]};
 function draw(k,taken,lv=2){
-  if(k==='world'){for(const L of LVO[lv]){const pool=[];CONTS.forEach(c=>DATA[c].forEach((x,i)=>{if((x.lv||2)===L&&!taken.has(c+i))pool.push([c,i])}));if(pool.length){const [c,i]=pool[Math.random()*pool.length|0];return{c,i}}}
+  if(k==='world'){for(const L of LVO[lv]){const pool=[];CONTS.forEach(c=>DATA[c].forEach((x,i)=>{if((x.lv||2)===L&&!taken.has(c+i)&&!taken.has('n:'+x.n))pool.push([c,i])}));if(pool.length){const [c,i]=pool[Math.random()*pool.length|0];return{c,i}}}
     const c=CONTS[Math.random()*6|0];return{c,i:Math.random()*DATA[c].length|0}}
   const u=LS.get('used2',{});let l=usedIds(k);
   for(const L of LVO[lv]){
-    const ofL=DATA[k].map((_,i)=>i).filter(i=>(DATA[k][i].lv||2)===L&&!taken.has(k+i));if(!ofL.length)continue;
+    const ofL=DATA[k].map((_,i)=>i).filter(i=>(DATA[k][i].lv||2)===L&&!taken.has(k+i)&&!taken.has('n:'+DATA[k][i].n));if(!ofL.length)continue;
     let free=ofL.filter(i=>!l.includes(DATA[k][i].id));
     if(!free.length){const ids=new Set(ofL.map(i=>DATA[k][i].id));l=l.filter(id=>!ids.has(id));free=ofL} // خلصت أسئلة هالمستوى: نبدأ من جديد
+    const fr=free.filter(i=>!DATA[k][i].tr);if(fr.length&&Math.random()<.75)free=fr; // الأسئلة التجريبية تطلع أقل
     const i=free[Math.random()*free.length|0];l.push(DATA[k][i].id);u[k]=l;LS.set('used2',u);syncUp();return{c:k,i};
   }
   const i=Math.random()*DATA[k].length|0;return{c:k,i};
 }
 // 5 معلومات: المعلومات العادية تنقسم مجموعات بالترتيب ونسحب وحدة من كل مجموعة.
 // المعلومات اللي تكاد تكشف الاسم (x) ما تطلع إلا على 100.
-function five(C){const N=C.c,X=C.x||[],m=X.length?4:5,out=[];
-  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m);out.push(N[a+(Math.random()*(b-a)|0)])}
-  if(X.length)out.push(X[Math.random()*X.length|0]);return out}
+// ix = أرقام المعلومات بترتيبها الأصلي بالملف (عشان إحصائيات الصعوبة)
+function five(C){const N=C.c,X=C.x||[],m=X.length?4:5,out=[],ix=[];
+  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m),i=a+(Math.random()*(b-a)|0);out.push(N[i]);ix.push(C.ci?C.ci[i]:i)}
+  if(X.length){const i=Math.random()*X.length|0;out.push(X[i]);ix.push(-1-i)}out.ix=ix;return out}
 function newGame(){
   const st=S.setup,taken=new Set();
-  const tiles=st.picks.flatMap(k=>[1,1,2,2,3,3].map(lv=>{const d=draw(k,taken,lv);taken.add(d.c+d.i);const C=DATA[d.c][d.i];return{k,lv,c:d.c,i:d.i,id:C.id,clues:five(C),w:null,pts:0}})); // 6 أسئلة لكل فئة: سهلين ومتوسطين وصعبين
+  const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const tiles=st.picks.flatMap(k=>mix([[1,500],[1,500],[2,500],[2,1000],[3,1000],[3,1000]]).map(([lv,p])=>{const d=draw(k,taken,lv);taken.add(d.c+d.i);taken.add('n:'+DATA[d.c][d.i].n);const C=DATA[d.c][d.i];return{k,lv,p,c:d.c,i:d.i,id:C.id,...(f=>({clues:f,ix:f.ix}))(five(C)),w:null,pts:0}})); // 6 أسئلة لكل فئة: سهلين ومتوسطين وصعبين
   S.g={names:[st.names[0].trim()||'الفريق الأول',st.names[1].trim()||'الفريق الثاني'],t:st.t,score:[0,0],turn:0,tiles,help:[{},{}],q:null};
+  if(window.NW)NW.logPlay('sard',{ev:'start',cats:S.setup.picks.slice()}).catch(()=>{});
   go('board');
 }
 const remaining=g=>g.tiles.filter(t=>t.w===null).length;
@@ -336,6 +354,11 @@ function vHist(){const h=LS.get('history',[]),u=window.NW&&NW.user,guest=!u||u.g
 /* ================= العرض ================= */
 let timer=null,last=0;
 function go(s){S.screen=s;render();scrollTo(0,0)}
+// زر الرجوع بالجوال (games/tv.js يناديها): true = رجعنا شاشة داخل اللعبة، false = نطلع من الصفحة
+window.darbBack=()=>{if($('#modal').innerHTML){closeModal();return true}
+  const s=S.screen,g=S.g;
+  if(s==='q'){if(g&&g.q&&g.q.ph==='done'){g.q=null;g.turn=1-g.turn;go(remaining(g)?'board':'end')}else go('board');return true}
+  if(s!=='home'){go('home');return true}return false};
 function render(){
   clearInterval(timer);timer=null;LS.set('state',S);
   const tv=['board','q','end'].includes(S.screen);
@@ -353,17 +376,17 @@ document.addEventListener('fullscreenchange',()=>{const b=$('#fsb');if(b)b.setAt
 addEventListener('resize',()=>{fit();if(innerWidth>innerHeight&&document.querySelector('#app .mod'))render()});
 
 function catCard(k,o={}){
-  const fb=false,c=CATS[k];
+  const c=CATS[k];
   const art=map(k);
-  const tag=fb?'<span class="tagx">قريباً</span>':k==='world'?'':`<span class="tagx">باقي ${rounds(k)} جولة</span>`;
-  const info=fb?'':`<span class="info" role="button" tabindex="0" data-info="${k}" aria-label="شرح فئة ${c.nm}">i</span>`;
+  const tag=k==='world'?'':`<span class="tagx">باقي ${rounds(k)} جولة</span>`;
+  const info=`<span class="info" role="button" tabindex="0" data-info="${k}" aria-label="شرح فئة ${c.nm}">i</span>`;
   const face=`<div class="face"><div class="art" style="background:${c.col}">${art}</div><div class="nm">${c.nm}</div></div>`;
   if(o.setup){
     const pk=S.setup.picks,idx=pk.map((x,j)=>x===k?j+1:0).filter(Boolean),sel=idx.length>0,full=pk.length>=6;
-    const dis=fb||(full&&!sel);
+    const dis=full&&!sel;
     return `<div class="catw"><button type="button" class="cat" data-pick="${k}" aria-label="${c.nm}${sel?`، مختارة ${idx.length} ${idx.length>1?'مرات':'مرة'}`:''}" aria-pressed="${sel}" ${dis?'disabled':''}>${sel?`<span class="ring"></span><span class="num" dir="ltr">${idx.length>1?'×'+idx.length:idx[0]}</span>`:''}${tag}${info}${face}${dis?'<span class="veil"></span>':''}</button>${sel?`<button type="button" class="minus" data-unpick="${k}" aria-label="شيل ${c.nm} مرة">−</button>`:''}</div>`;
   }
-  return `<a href="#" class="cat" data-go="setup" data-pre="${fb?'':k}" aria-label="${c.nm}">${tag}${info}${face}${fb?'<span class="veil"></span>':''}</a>`;
+  return `<a href="#" class="cat" data-go="setup" data-pre="${k}" aria-label="${c.nm}">${tag}${info}${face}</a>`;
 }
 const FBK=['fb0','fb1','fb2','fb3'];
 function groups(setup){
@@ -372,12 +395,12 @@ function groups(setup){
 
 function vHome(){
   return `<header><div class="wrap"><a href="#" class="logo s" data-go="home" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></a>
-  <nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a><a href="#" data-go="hist">ألعابي</a>${isAdmin()?'<a href="admin/" style="display:inline">البلاغات</a>':''}<button type="button" class="pillbtn" data-act="login" id="loginBtn">${loginLabel()}</button></nav></div></header>
+  <nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a><a href="#" data-go="hist">ألعابي</a><a href="/games/">كل الألعاب</a>${isAdmin()?'<a href="/games/ops/" style="display:inline">البلاغات</a>':''}<button type="button" class="pillbtn" data-act="login" id="loginBtn">${loginLabel()}</button></nav></div></header>
   <section class="hero dots"><div class="wrap">
     <h1 class="logo l" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></h1>
     <p class="tag">المعلومات تنزل… وأنتم تخمّنون</p>
     <p class="sub">لعبة تحدي بين فريقين للديوانية والجمعات</p>
-    <div class="row" style="gap:18px;margin-top:6px"><a href="#" class="btn" style="background:var(--org)" data-go="setup">ابدأ لعبة</a><a href="#how" class="btn" data-jump="how">طريقة اللعب</a></div>
+    <div class="row" style="gap:18px;margin-top:6px">${S.g&&remaining(S.g)?'<a href="#" class="btn" style="background:var(--yel)" data-go="board">كمّل اللعبة</a>':''}<a href="#" class="btn" style="background:var(--org)" data-go="setup">ابدأ لعبة</a><a href="#how" class="btn" data-jump="how">طريقة اللعب</a></div>
     <span class="free">بدون اشتراك ولا شحن</span>
     <a href="#" class="histlink" data-go="hist">ألعابي${histN()?` (${histN()})`:''}</a>
   </div></section>
@@ -425,7 +448,7 @@ function tcard(t){
   return `<div class="tcard">${starter===t&&S.screen!=='end'?'<span class="now">يبدأ الحين</span>':''}<span class="strip2" style="background:${TC[t]}"></span><div><div class="nmx">${esc(g.names[t])}</div><div class="hl">${hl}</div></div><span class="pts" style="color:${TC[t]}">${g.score[t]}</span></div>`;
 }
 const bar=()=>`<div class="bar">${tcard(0)}${logo('m')}${tcard(1)}</div>`;
-const foot=(rep)=>`<div class="foot"><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button>${rep?`<button type="button" class="report" data-act="report">${ico('flag','#2B2340',18)}بلّغ عن خطأ</button>`:''}</div>`;
+const foot=(rep)=>`<div class="foot"><span style="display:flex;gap:26px"><button type="button" class="ghost" data-go="home">→ الرئيسية</button><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button></span>${rep?`<button type="button" class="report" data-act="report">${ico('flag','#2B2340',18)}بلّغ عن خطأ</button>`:''}</div>`;
 
 // شكل اللوحة: A دوائر مرقمة، B بطاقات صغيرة (التقسيم سهل/متوسط/صعب مخفي عن اللاعبين)
 let BOARD='B';
@@ -447,10 +470,10 @@ function openQ(i){
   g.q={i,st:g.turn,ph:'clues',shown:1,left:g.t,ans:g.turn,secs:0,dbl:remaining(g)===1,hint:false,win:null};
   go('q');
 }
-const qPts=q=>PTS[q.shown-1]*(q.dbl?2:1);
+const qPts=q=>ptsOf(S.g.tiles[q.i])[q.shown-1]*(q.dbl?2:1);
 function vQ(){
   const g=S.g,q=g.q,t=g.tiles[q.i],c=CATS[t.k],C=DATA[t.c][t.i],ph=q.ph;
-  const rows=PTS.map((p,j)=>{const pp=p*(q.dbl?2:1),hv=j===4&&q.hint&&j>=q.shown;return j<q.shown||hv?`<div class="cl${j===q.shown-1&&ph==='clues'?' cur':''}${hv?' hint':''}"><span class="n">${j+1}</span><span class="tx"${t.clues[j].length>52?' style="font-size:19px"':''}>${esc(t.clues[j])}</span><span class="p">${pp}</span></div>`:`<div class="cl closed"><span class="n">${j+1}</span><i></i><span class="p">${pp}</span></div>`}).join('');
+  const rows=ptsOf(t).map((p,j)=>{const pp=p*(q.dbl?2:1),hv=j===4&&q.hint&&j>=q.shown;return j<q.shown||hv?`<div class="cl${j===q.shown-1&&ph==='clues'?' cur':''}${hv?' hint':''}"><span class="n">${j+1}</span><span class="tx"${t.clues[j].length>52?' style="font-size:19px"':''}>${esc(t.clues[j])}</span><span class="p">${pp}</span></div>`:`<div class="cl closed"><span class="n">${j+1}</span><i></i><span class="p">${pp}</span></div>`}).join('');
   const head={clues:['دور '+g.names[q.st],TC[q.st]],A:[g.names[q.ans]+' يجاوبون',TC[q.ans]],B:['دور '+g.names[q.ans],TC[q.ans]],S:[g.names[q.ans]+' يسرقون',TC[q.ans]],reveal:['مين جاوب صح؟','#2B2340'],done:['انتهى السؤال','#2B2340']}[ph];
   let mid,btns;
   if(ph==='clues'||ph==='A'||ph==='B'||ph==='S'){
@@ -503,10 +526,10 @@ function useHelp(k){
 }
 function settle(w){
   // لو الفريق اللي سرق هو اللي جاوب صح، ياخذ نقاط المعلومة اللي سرق عندها
-  const g=S.g,q=g.q,t=g.tiles[q.i],pts=w<2?(w===q.thief?PTS[q.sShown-1]*(q.dbl?2:1):qPts(q)):0;
+  const g=S.g,q=g.q,t=g.tiles[q.i],pts=w<2?(w===q.thief?ptsOf(t)[q.sShown-1]*(q.dbl?2:1):qPts(q)):0;
   q.win=w;q.ph='done';t.w=w;t.pts=pts;if(w<2)g.score[w]+=pts;
   // نسجّل وين انحلّ السؤال عشان نضبط الصعوبة لاحقاً
-  const st=LS.get('stats',[]);st.push({id:t.id,c:t.c,n:DATA[t.c][t.i].n,shown:q.shown,steal:q.ans!==q.st,ok:w<2,at:Date.now()});LS.set('stats',st.slice(-1000));if(window.NW)NW.logPlay('sard',st[st.length-1]).catch(e=>console.warn('[play]',e));
+  const st=LS.get('stats',[]);st.push({id:t.id,c:t.c,n:DATA[t.c][t.i].n,shown:q.shown,steal:q.ans!==q.st,ok:w<2,at:Date.now()});LS.set('stats',st.slice(-1000));AQ.add({q:t.id,s:q.shown,ok:w<2?1:0,st:w<2&&w!==q.st?1:0,h:q.hint?1:0,cl:(t.ix||[]).slice(0,q.shown)});
   render();
 }
 
@@ -520,7 +543,7 @@ function vEnd(){
   <div class="endc">${tie?'':`<svg class="crown" aria-hidden="true" viewBox="0 0 64 44" width="84" height="58"><path d="M6 40 L2 8 L20 22 L32 2 L44 22 L62 8 L58 40 Z" fill="#FFC94D" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="28" r="4.5" fill="${TC[w]}" stroke="#2B2340" stroke-width="2.5"/></svg>`}<span class="pl">${tie?'تعادل':'الفايز'}</span><h1 style="color:${tie?'#2B2340':TC[w]}">${tie?'تعادل!':esc(g.names[w])}</h1>
   <div class="sc"><span style="color:${TC[0]}">${esc(g.names[0])} ${a}</span><i></i><span style="color:${TC[1]}">${esc(g.names[1])} ${b}</span></div></div>
   <div class="minis">${Array.from({length:g.tiles.length/6|0},(_,j)=>{const six=g.tiles.slice(j*6,j*6+6),k=six[0].k,p=[0,1].map(w=>six.filter(x=>x.w===w).reduce((s,x)=>s+x.pts,0));return `<div class="mini" style="background:${CATS[k].col}">${map(k)}<b>${CATS[k].nm}</b><span class="mp2"><i style="background:${TC[0]}" dir="ltr">${p[0]}</i><i style="background:${TC[1]}" dir="ltr">${p[1]}</i></span></div>`}).join('')}</div>
-  <div class="row" style="margin-top:auto;margin-bottom:24px"><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--org);box-shadow:5px 5px 0 var(--ink)" data-act="same">نفس الفريقين مرة ثانية</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;box-shadow:5px 5px 0 var(--ink)" data-act="fresh">لعبة جديدة</button></div>
+  <div class="row" style="margin-top:auto;margin-bottom:24px"><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--org);box-shadow:5px 5px 0 var(--ink)" data-act="same">نفس الفريقين مرة ثانية</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;box-shadow:5px 5px 0 var(--ink)" data-act="fresh">لعبة جديدة</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;box-shadow:5px 5px 0 var(--ink)" data-go="home">الرئيسية</button></div>
   </div>`;
 }
 
@@ -528,7 +551,7 @@ function vEnd(){
 let MT=0;
 function msgModal(tab){
   MT=tab;const q=S.g&&S.g.q&&S.screen==='q'?S.g.q:null;
-  const lab=['وش الغلط؟','وش اقتراحك؟','وش تبي تقول لنا؟'][tab],ph=['مثلاً: العاصمة مكتوبة غلط','مثلاً: فئة عن الأكلات الشعبية','اكتب رسالتك هنا'][tab];
+  const lab=['شنو الغلط؟','شنو اقتراحك؟','شنو تبي تقول لنا؟'][tab],ph=['مثلاً: العاصمة مكتوبة غلط','مثلاً: فئة عن الأكلات الشعبية','اكتب رسالتك هنا'][tab];
   const att=tab===0&&q?(()=>{const t=S.g.tiles[q.i];return `<div class="att"><span style="font-size:16px;font-weight:700;color:var(--mut)">السؤال:</span><span class="H" style="font-size:20px">${esc(DATA[t.c][t.i].n)} · المعلومة ${q.shown}</span><span style="margin-right:auto;font-size:14px;color:var(--mut)">ينضاف تلقائياً من اللعبة</span></div>`})():'';
   modal(`<div class="top"><h2>راسلنا</h2><button type="button" class="x" data-act="close" aria-label="إغلاق">✕</button></div>
   <div class="tabs" role="tablist">${['بلاغ عن خطأ','اقتراح','تواصل'].map((n,i)=>`<button type="button" role="tab" aria-selected="${i===tab}" data-tab="${i}">${n}</button>`).join('')}</div>
@@ -549,7 +572,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-unpick],[data-slot],[data-info],[data-go],[data-jump],[data-fold],[data-pick],[data-t],[data-tile],[data-help],[data-win],[data-tab],[data-msg],[data-act],[data-bg]');if(!el)return;
   const d=el.dataset;
   if(d.bg!==undefined){if(e.target===el)closeModal();return}
-  if(d.info){e.preventDefault();e.stopPropagation();const k=d.info;simple(CATS[k].nm,`<p style="font-size:20px">${INFO[k]}</p>${k==='world'?'':`<p style="color:var(--mut)">باقي ${rounds(k)} جولة قبل ما تتكرر أسئلة ${CATS[k].nm} عندكم.</p>`}<p style="color:var(--mut);font-size:15px">كل فئة فيها سؤالين، وكل سؤال فيه 5 معلومات من الأصعب (500) للأسهل (100).</p>`);return}
+  if(d.info){e.preventDefault();e.stopPropagation();const k=d.info;simple(CATS[k].nm,`<p style="font-size:20px">${INFO[k]}</p>${k==='world'?'':`<p style="color:var(--mut)">باقي ${rounds(k)} جولة قبل ما تتكرر أسئلة ${CATS[k].nm} عندكم.</p>`}<p style="color:var(--mut);font-size:15px">كل فئة فيها 6 أسئلة: 3 على 500 و3 على 1000، ومخفية ورا «؟». وكل سؤال فيه 5 معلومات من الأصعب للأسهل، والنقاط تنزل مع كل معلومة.</p>`);return}
   if(d.go){e.preventDefault();if(d.go==='setup'&&d.pre&&!S.setup.picks.includes(d.pre)&&S.setup.picks.length<6)S.setup.picks.push(d.pre);go(d.go);return}
   if(d.jump){e.preventDefault();document.getElementById(d.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(d.fold){S.folded[d.fold]=!S.folded[d.fold];const y=scrollY;render();scrollTo(0,y);return}
@@ -585,7 +608,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   e.preventDefault();if(e.target.id!=='msg')return;
   const r={type:['بلاغ','اقتراح','تواصل'][MT],text:$('#fm').value,email:$('#fe').value,at:new Date().toISOString()};
-  const q=S.screen==='q'&&S.g&&S.g.q;if(MT===0&&q){const t=S.g.tiles[q.i];r.question={section:SEC(t.k),cat:t.k,answer:DATA[t.c][t.i].n,shown:q.shown,clues:t.clues.slice(0,q.shown)}}
+  const q=S.screen==='q'&&S.g&&S.g.q;if(MT===0&&q){const t=S.g.tiles[q.i];r.question={section:SEC(t.k),cat:t.k,answer:DATA[t.c][t.i].n,shown:q.shown,clues:t.clues.slice(0,q.shown)};AQ.add({q:t.id,rep:1});AQ.flush()}
   const keep=()=>{const l=LS.get('inbox',[]);l.push(r);LS.set('inbox',l)};
   const done=()=>{closeModal();toast('وصلتنا رسالتك، شكراً!')};
   if(!window.NW){keep();return done()}
@@ -597,8 +620,8 @@ document.addEventListener('submit',e=>{
 const isAdmin=()=>{const u=window.NW&&NW.user;return !!(u&&!u.guest&&u.email==='studiodarb@gmail.com')};
 function loginLabel(){const u=window.NW&&NW.user;return u&&!u.guest?esc((u.name||u.email).split(' ')[0]):'ضيف · تسجيل دخول'}
 function loginModal(){const u=window.NW&&NW.user;
-  if(u&&!u.guest)return simple('حسابك',`<p>أنت داخل باسم <b>${esc(u.name||u.email)}</b>${u.email&&u.name?` <span dir="ltr" style="color:var(--mut)">(${esc(u.email)})</span>`:''}.</p><p>تقدمكم ينحفظ بحسابك، وتقدرون تكملون من أي جهاز.</p><div class="row" style="justify-content:flex-start">${isAdmin()?'<a class="btn" style="background:var(--yel);text-decoration:none" href="admin/">صفحة البلاغات</a>':''}<button type="button" class="btn" data-act="logout">تسجيل خروج</button><button type="button" class="btn" data-act="close">تمام</button></div>`);
-  simple('تسجيل دخول',`<p>أنت الحين تلعب <b>كضيف</b>، وتقدمك (الدول اللي طلعت لكم) ينحفظ في هالجهاز.</p><p>تبي تحفظ تقدمك وتكمل من أي جهاز؟ سجّل دخولك، وتقدمك كضيف ينتقل معك:</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn" style="background:#fff" data-act="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:8px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بـ&nbsp;<span dir="ltr">Google</span></button><button type="button" class="btn" data-act="close">الدخول كضيف</button></div>`)}
+  if(u&&!u.guest)return simple('حسابك',`<p>أنت داخل باسم <b>${esc(u.name||u.email)}</b>${u.email&&u.name?` <span dir="ltr" style="color:var(--mut)">(${esc(u.email)})</span>`:''}.</p><p>تقدمكم ينحفظ بحسابك، وتقدرون تكملون من أي جهاز.</p><div class="row" style="justify-content:flex-start">${isAdmin()?'<a class="btn" style="background:var(--yel);text-decoration:none" href="/games/ops/">غرفة العمليات</a>':''}<button type="button" class="btn" data-act="logout">تسجيل خروج</button><button type="button" class="btn" data-act="close">تمام</button></div>`);
+  simple('تسجيل دخول',`<p>أنت الحين تلعب <b>كضيف</b>، وتقدمك (الأسئلة اللي طلعت لكم) ينحفظ في هالجهاز.</p><p>تبي تحفظ تقدمك وتكمل من أي جهاز؟ سجّل دخولك، وتقدمك كضيف ينتقل معك:</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn" style="background:#fff" data-act="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:8px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بـ&nbsp;<span dir="ltr">Google</span></button><button type="button" class="btn" data-act="close">الدخول كضيف</button></div>`)}
 // نجمع تقدم الجهاز مع تقدم الحساب، ونحفظ النسخة المدموجة بالمكانين
 let syncT=0,syncing=false;
 function syncUp(){if(!window.NW||syncing)return;clearTimeout(syncT);syncT=setTimeout(()=>NW.saveGame('sard',{used:LS.get('used2',{}),history:LS.get('history',[])}).catch(e=>console.warn('[sync]',e)),800)}
@@ -610,12 +633,20 @@ let dataReady;const dataP=new Promise(r=>dataReady=r);
 function hookNW(){NW.onUser(u=>{const b=document.getElementById('loginBtn');if(b)b.innerHTML=loginLabel();dataP.then(()=>{if(['home','setup','hist'].includes(S.screen))render()});dataP.then(syncDown)})}
 if(window.NW)hookNW();else window.addEventListener('nw-ready',hookNW,{once:true});
 
-const boot0=d=>{if(!(d&&d.screen&&d.setup)){d=LS.get('state',null);if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id]||!t.lv)||d.g.tiles.length%6){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}if(d&&!(d.g&&['board','q'].includes(d.screen)))d={...d,screen:'home'}}if(d&&d.screen&&d.setup){S=d;S.rot=0}render()};
+const boot0=d=>{if(!(d&&d.screen&&d.setup)){d=LS.get('state',null);if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id]||!t.p)||d.g.tiles.length%6){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}if(d&&!(d.g&&['board','q'].includes(d.screen)))d={...d,screen:'home'}}if(d&&d.screen&&d.setup){S=d;S.rot=0}render()};
 window.__sard=/^(file|http):$/.test(location.protocol)?{S:()=>S,D:()=>DATA,render,go}:undefined;
+// «التطوير الذاتي»: نتيجة كل سؤال تنحفظ بالجهاز وتنرسل دفعات (أرقام بس، بدون بيانات لاعب)
+const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
+  const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
+  return{add(x){const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('sard',()=>window.NW&&(r=>NW.logAnswers('sard',r)));
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-const boot=d=>Promise.all([getJ('data/countries.json'),getJ('data/extra.json')]).then(([a,b])=>{const list=a.concat(b);
+// difficulty.json: تعديلات الصعوبة الأسبوعية. o = ترتيب المعلومات الجديد، off = سؤال منسحب، tr = سؤال تجريبي
+function tune(list,T){const q=(T&&T.q)||{};list.forEach(x=>{const t=q[x.id];if(!t)return;if(t.off)x.h=1;if(t.tr)x.tr=1;
+  if(Array.isArray(t.o)&&t.o.length===x.c.length&&t.o.slice().sort((a,b)=>a-b).every((v,i)=>v===i)){x.ci=t.o;x.c=t.o.map(i=>x.c[i])}})}
+const boot=d=>Promise.all([getJ('data/countries.json'),getJ('data/extra.json'),getJ('difficulty.json').catch(()=>null)]).then(([a,b,T])=>{const list=a.concat(b);tune(list,T);setTimeout(AQ.flush,3000);
   Object.keys(CATS).forEach(k=>{if(k!=='world')DATA[k]=[]});list.filter(x=>!x.h).forEach(x=>{DATA[x.k].push(x);BYID[x.id]=x}); // h = دولة صعبة مخفية من الأسئلة
-  if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id]||!t.lv)||d.g.tiles.length%6){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}
+  if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id]||!t.p)||d.g.tiles.length%6){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}
   boot0(d);dataReady();
 }).catch(()=>{$('#app').innerHTML='<div class="H" style="padding:80px 20px;text-align:center">ما قدرنا نحمّل بيانات الدول. حدّث الصفحة وجرّب مرة ثانية.</div>'});
 hot?.ready?hot.ready(boot):boot(hot?.data??null);

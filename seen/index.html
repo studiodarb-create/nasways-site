@@ -308,7 +308,7 @@ function tcard(t){
   return `<div class="tcard${act&&S.screen!=='end'?' on':''}" style="--tc:${t?'#7FA3D9':'#FFC531'}"><div class="who"><div class="nmx">${esc(g.names[t])}</div>${tag?`<span class="tag">${tag}</span>`:''}</div><div class="hl">${hl}</div><span class="pts">${adj}<b style="color:${TC[t]}">${g.score[t]}</b>${add}</span></div>`;
 }
 const bar=()=>`<div class="bar">${tcard(0)}${logo('s')}${tcard(1)}</div>`;
-const foot=()=>`<div class="foot"><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button><span class="note">أسئلة تجريبية للمعاينة</span>${document.fullscreenEnabled?`<button type="button" class="ghost" data-act="fs">${document.fullscreenElement?'اطلع من ملء الشاشة':'ملء الشاشة'}</button>`:'<span></span>'}</div>`;
+const foot=()=>`<div class="foot"><button type="button" class="ghost" data-act="quit">إنهاء اللعبة</button>${document.fullscreenEnabled?`<button type="button" class="ghost" data-act="fs">${document.fullscreenElement?'اطلع من ملء الشاشة':'ملء الشاشة'}</button>`:'<span></span>'}</div>`;
 
 function vBoard(){
   const g=S.g;

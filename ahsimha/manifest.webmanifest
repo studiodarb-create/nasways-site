@@ -6,7 +6,7 @@
   "dir": "rtl",
   "start_url": "/ahsimha/",
   "scope": "/ahsimha/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#0D3B3F",
   "theme_color": "#0D3B3F",
   "icons": [

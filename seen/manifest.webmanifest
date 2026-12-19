@@ -6,7 +6,7 @@
   "dir": "rtl",
   "start_url": "/seen/",
   "scope": "/seen/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#D7261E",
   "theme_color": "#D7261E",
   "icons": [

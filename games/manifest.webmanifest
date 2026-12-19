@@ -6,7 +6,7 @@
   "dir": "rtl",
   "start_url": "/games/",
   "scope": "/games/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#14213D",
   "theme_color": "#14213D",
   "icons": [

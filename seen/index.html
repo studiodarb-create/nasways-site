@@ -148,12 +148,14 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .ghost{font:700 16px Rubik;background:none;border:0;color:var(--mut);padding:6px 10px;min-height:40px}
 
 .board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 20px;padding:0 24px}
-.blk{display:flex;flex-direction:column;gap:6px;min-height:0;background:#fff;border-radius:22px;padding:8px;box-shadow:0 5px 0 rgba(42,26,26,.12)}
-.ccard{flex:1;min-height:0;border-radius:16px;overflow:hidden;position:relative;display:flex}
+/* الصورة مربعة بجنب الأرقام عشان تطلع كاملة بدون قص، والأرقام عمودين (السؤال الأول والثاني) */
+.blk{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:6px;min-height:0;background:#fff;border-radius:22px;padding:8px;box-shadow:0 5px 0 rgba(42,26,26,.12);container-type:size}
+.ccard{height:100%;aspect-ratio:1;max-width:calc(100cqw - 192px);min-height:0;border-radius:16px;overflow:hidden;position:relative;display:flex}
 .ccard .art{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;background:#EAF2FB}
 .ccard .art svg{width:100%;height:100%}
 .ccard .nm{position:absolute;bottom:8px;right:8px;background:var(--org);color:var(--ink);border-radius:10px;padding:2px 14px;font:800 20px Rubik}
-.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:0 0 46px}
+.col{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;min-height:0}
+.ccard .nm{bottom:6px;right:50%;transform:translateX(50%);white-space:nowrap;font-size:18px;padding:2px 12px}
 .pill{background:var(--pill);border:0;border-radius:12px;font:800 26px/1 Rubik;color:var(--red2);padding:0;display:flex;align-items:center;justify-content:center}
 .pill:hover{background:#F7D98F}
 .pill.done{color:#fff;cursor:default;font-size:19px}
@@ -206,6 +208,7 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .repl{font:700 15px Rubik;background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px}
 @media(max-width:640px){header nav a{display:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;max-width:420px}.catw{width:100%}.cat .nm{font-size:clamp(15px,4.4vw,19px)}.slot{width:50px;height:50px}.slot.f i{height:30px}.slot.f b{font-size:9px}}
 </style>
+<script src="/games/tv.js" defer></script>
 </head>
 <body>
 <div id="app"><div style="padding:80px 20px;text-align:center" class="H">سين سؤال… جاري التحميل</div></div>

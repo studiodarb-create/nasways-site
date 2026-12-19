@@ -93,7 +93,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
 /* setup */
 .strip{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink);margin-top:28px}
 .strip .wrap{padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-inline:16px}
-.slots{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto}
+.slots{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;min-width:0}
 .slot{flex:0 0 auto;width:66px;height:56px;border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
 .slot.f{background:#fff;border:2px solid var(--ink)}
 .slot.f i{height:34px;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:3px}
@@ -190,6 +190,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
 .fld{display:flex;flex-direction:column;gap:8px}.fld label{font-size:18px;font-weight:700}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:14px;z-index:60;font-weight:700}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(max-width:640px){.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px;max-width:420px}.cat{width:100%}.cat .nm{font-size:clamp(15px,4.4vw,19px)}.cat .tagx{font-size:12px;padding:2px 10px;top:-14px}.cat .info{width:34px;height:34px;top:-10px;left:-10px;font-size:16px}.cat .num{width:38px;height:38px;top:-14px;right:-12px;font-size:19px}.slot{width:50px;height:50px}.slot.f i{height:30px}.slot.f b{font-size:9px}.slots{gap:4px}.cards>.cat:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
 </style>
 </head>
 <body>
@@ -285,7 +286,7 @@ function groups(setup){
 
 function vHome(){
   return `<header><div class="wrap"><a href="#" class="logo s" data-go="home" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></a>
-  <nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a><button type="button" class="pillbtn" data-act="login" id="loginBtn">${loginLabel()}</button></nav></div></header>
+  <nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a>${isAdmin()?'<a href="admin/" style="display:inline">البلاغات</a>':''}<button type="button" class="pillbtn" data-act="login" id="loginBtn">${loginLabel()}</button></nav></div></header>
   <section class="hero dots"><div class="wrap">
     <h1 class="logo l" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></h1>
     <p class="tag">المعلومات تنزل… وأنتم تخمّنون</p>
@@ -309,7 +310,7 @@ function vHome(){
     <div class="contact"><h2 class="h2">ساعدنا نطوّر سرد</h2><p class="lead">لقيت معلومة غلط، أو عندك فكرة تحلّي اللعبة؟ قل لنا</p>
     <div class="row" style="margin-top:12px"><button type="button" class="btn" style="background:var(--pink)" data-msg="0">بلّغ عن خطأ</button><button type="button" class="btn" style="background:var(--yel)" data-msg="1">اقترح علينا</button><button type="button" class="btn" data-msg="2">تواصل معنا</button></div></div>
   </div></section>
-  <footer class="wrap"><span>من درب ستوديو</span><span><a href="https://nasways.com" style="color:var(--t0)">nasways.com</a></span></footer>`;
+  <footer class="wrap" style="justify-content:center"><span>من درب ستوديو</span></footer>`;
 }
 
 function vSetup(){
@@ -493,10 +494,11 @@ document.addEventListener('submit',e=>{
 });
 
 // ===== الحساب (Firebase عبر nw.js) =====
-function loginLabel(){const u=window.NW&&NW.user;return u&&!u.guest?esc((u.name||u.email).split(' ')[0]):'تسجيل دخول'}
+const isAdmin=()=>{const u=window.NW&&NW.user;return !!(u&&!u.guest&&u.email==='studiodarb@gmail.com')};
+function loginLabel(){const u=window.NW&&NW.user;return u&&!u.guest?esc((u.name||u.email).split(' ')[0]):'ضيف · تسجيل دخول'}
 function loginModal(){const u=window.NW&&NW.user;
-  if(u&&!u.guest)return simple('حسابك',`<p>أنت داخل باسم <b>${esc(u.name||u.email)}</b>${u.email&&u.name?` <span dir="ltr" style="color:var(--mut)">(${esc(u.email)})</span>`:''}.</p><p>تقدمكم ينحفظ بحسابك، وتقدرون تكملون من أي جهاز.</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn" data-act="logout">تسجيل خروج</button><button type="button" class="btn" data-act="close">تمام</button></div>`);
-  simple('تسجيل دخول',`<p>تقدر تلعب كضيف، وتقدمك (الدول اللي طلعت لكم) ينحفظ في هالجهاز.</p><p>تبي تحفظ تقدمك وتكمل من أي جهاز؟ سجّل دخولك، وتقدمك كضيف ينتقل معك:</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn" style="background:#fff" data-act="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:8px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بجوجل</button></div>`)}
+  if(u&&!u.guest)return simple('حسابك',`<p>أنت داخل باسم <b>${esc(u.name||u.email)}</b>${u.email&&u.name?` <span dir="ltr" style="color:var(--mut)">(${esc(u.email)})</span>`:''}.</p><p>تقدمكم ينحفظ بحسابك، وتقدرون تكملون من أي جهاز.</p><div class="row" style="justify-content:flex-start">${isAdmin()?'<a class="btn" style="background:var(--yel);text-decoration:none" href="admin/">صفحة البلاغات</a>':''}<button type="button" class="btn" data-act="logout">تسجيل خروج</button><button type="button" class="btn" data-act="close">تمام</button></div>`);
+  simple('تسجيل دخول',`<p>أنت الحين تلعب <b>كضيف</b>، وتقدمك (الدول اللي طلعت لكم) ينحفظ في هالجهاز.</p><p>تبي تحفظ تقدمك وتكمل من أي جهاز؟ سجّل دخولك، وتقدمك كضيف ينتقل معك:</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn" style="background:#fff" data-act="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:8px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بـ&nbsp;<span dir="ltr">Google</span></button><button type="button" class="btn" data-act="close">الدخول كضيف</button></div>`)}
 // نجمع تقدم الجهاز مع تقدم الحساب، ونحفظ النسخة المدموجة بالمكانين
 let syncT=0,syncing=false;
 function syncUp(){if(!window.NW||syncing)return;clearTimeout(syncT);syncT=setTimeout(()=>NW.saveGame('sard',{used:LS.get('used2',{})}).catch(e=>console.warn('[sync]',e)),800)}
@@ -504,7 +506,7 @@ async function syncDown(){if(!window.NW)return;syncing=true;try{const r=await NW
   new Set([...Object.keys(loc),...Object.keys(rem)]).forEach(k=>{out[k]=[...new Set([...(rem[k]||[]),...(loc[k]||[])])].filter(id=>BYID[id])});
   LS.set('used2',out);syncing=false;await NW.saveGame('sard',{used:out});if(S.screen==='home'||S.screen==='setup')render()}catch(e){syncing=false;console.warn('[sync]',e)}}
 let dataReady;const dataP=new Promise(r=>dataReady=r);
-function hookNW(){NW.onUser(u=>{const b=document.getElementById('loginBtn');if(b)b.innerHTML=loginLabel();dataP.then(syncDown)})}
+function hookNW(){NW.onUser(u=>{const b=document.getElementById('loginBtn');if(b)b.innerHTML=loginLabel();dataP.then(()=>{if(S.screen==='home'||S.screen==='setup')render()});dataP.then(syncDown)})}
 if(window.NW)hookNW();else window.addEventListener('nw-ready',hookNW,{once:true});
 
 const boot0=d=>{if(!(d&&d.screen&&d.setup)){d=LS.get('state',null);if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id])){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}if(d&&!(d.g&&['board','q'].includes(d.screen)))d={...d,screen:'home'}}if(d&&d.screen&&d.setup){S=d;S.rot=0}render()};

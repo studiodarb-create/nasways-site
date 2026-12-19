@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سرد · البلاغات</title>
+<meta name="claude:search" content="صفحة خاصة لمالك لعبة سرد يشوف فيها البلاغات والاقتراحات ورسائل التواصل اللي توصل من اللاعبين. فيها فلاتر حسب النوع والحالة، وبحث، وتفاصيل السؤال المرفق مع كل بلاغ، وأزرار تم وحذف. بنفس شكل اللعبة: خلفية حليبية وبطاقات بإطارات كحلية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Changa:wght@800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFF7E6;--ink:#2B2340;--t0:#2457C5;--yel:#FFC94D;--mut:#5A5370;--gry:#E9E2D2;--org:#FF8A3D;--pink:#FF5E7E;--grn:#2DBE7E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Almarai,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.H{font-family:Changa,Almarai,sans-serif;font-weight:800}
+h1,h2,h3,p{margin:0}
+button{cursor:pointer;color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--t0);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:20px}
+header{background:#fff;border-bottom:3px solid var(--ink)}
+header .wrap{padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center}
+.logo span{width:40px;height:52px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:9px;font:30px/1 Lalezar,sans-serif;padding-top:.12em}
+.logo span+span{margin-right:-4px}
+.logo span:nth-child(1){background:#fff;transform:translateY(-14%) rotate(-6deg)}
+.logo span:nth-child(2){background:var(--t0);color:#fff;transform:rotate(3deg)}
+.logo span:nth-child(3){background:#C84E10;color:#fff;transform:translateY(14%) rotate(-3deg)}
+.who{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
+.who b{background:var(--gry);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;color:var(--ink);font-size:14px}
+.dots{background-image:radial-gradient(#FFD27A 2px,transparent 2px);background-size:26px 26px;border-bottom:3px solid var(--ink)}
+.top{padding-block:32px 28px;display:flex;flex-direction:column;gap:20px}
+.top h1{font-size:clamp(32px,5vw,44px);line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column}
+.stat b{font:800 38px/1.1 Changa}.stat span{font-size:15px;color:var(--mut);font-weight:700}
+.stat.new{background:var(--yel)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;padding-block:28px 60px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.st button{font-size:16px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px 16px;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.st{display:flex;gap:6px;margin-inline-start:auto}
+.st button[aria-pressed=true]{background:var(--yel);box-shadow:3px 3px 0 var(--ink)}
+.search{flex:1 1 100%;font:16px Almarai,sans-serif;border:2.5px solid var(--ink);border-radius:12px;padding:10px 14px;min-height:46px;background:#fff;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:16px}
+.item{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.item.done{box-shadow:none;border-style:dashed;background:#FFFCF5}
+.item.done .msg{color:var(--mut)}
+.ih{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:1px 12px;font:800 14px Changa}
+.pill.r{background:var(--pink)}.pill.s{background:var(--yel)}.pill.c{background:#fff}
+.pill.new{background:var(--grn);color:#fff}.pill.ok{background:var(--gry)}
+.date{margin-inline-start:auto;font-size:14px;color:var(--mut)}
+.msg{font-size:18px;font-weight:700;line-height:1.6;white-space:pre-wrap}
+.q{background:var(--bg);border:2px dashed var(--ink);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+.q .qh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:0 12px;font:800 14px Changa}
+.q ol{margin:0;padding-inline-start:22px;font-size:15px;color:var(--mut)}
+.q li.last{color:var(--ink);font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts button{font-size:15px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 14px;min-height:44px}
+.acts .ok{background:var(--grn);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.acts .del{border-color:#B3261E;color:#B3261E}
+.acts .sure{background:#B3261E;color:#fff;border-color:#B3261E}
+.mail{font-size:15px;color:var(--mut)}
+.empty{text-align:center;padding:50px 20px;border:3px dashed #B9B1A3;border-radius:18px;color:var(--mut)}
+aside{display:flex;flex-direction:column;gap:20px}
+.box{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:18px;padding:16px 18px}
+.box h3{font-size:20px;margin-bottom:10px}
+.rk{display:flex;flex-direction:column;gap:8px}
+.rk div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:15px;font-weight:700}
+.rk i{grid-column:1/-1;height:10px;border-radius:5px;background:var(--gry);overflow:hidden}
+.rk i u{display:block;height:100%;background:var(--pink)}
+.note{font-size:14px;color:var(--mut);line-height:1.7}
+.sample{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
+.gbtn{font:inherit;font-weight:700;font-size:17px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:14px;padding:10px 20px;cursor:pointer;margin-top:10px}
+.lnk{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;color:inherit;padding:0}
+#me:empty{display:none}
+body.gated .search{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:14px;font-weight:700;z-index:9}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo" role="img" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></span>
+<div class="who">صفحة خاصة <b id="me"></b></div></div></header>
+<section class="dots"><div class="wrap top">
+<h1>البلاغات والرسائل</h1>
+<div class="stats" id="stats"></div>
+</div></section>
+<div class="wrap"><main>
+<section aria-label="الرسائل">
+<div class="bar">
+<div class="tabs" role="group" aria-label="النوع" id="tabs"></div>
+<div class="st" role="group" aria-label="الحالة" id="st"></div>
+<input class="search" id="q" type="search" placeholder="دوّر بدولة، كلمة، أو إيميل" aria-label="بحث">
+</div>
+<div class="list" id="list"></div>
+<p class="sample" id="sample"></p>
+</section>
+<aside>
+<div class="box"><h3>أكثر الفئات بلاغات</h3><div class="rk" id="rankC"></div></div>
+<div class="box"><h3>أكثر الأسئلة بلاغات</h3><div class="rk" id="rank"></div></div>
+<div class="box"><h3>مين يقدر يفتحها</h3><p class="note">أنت بس. الصفحة تطلب دخول بجوجل، وأي حساب غير حسابك ما يشوف شي.</p></div>
+</aside>
+</main></div>
+
+<script src="../nw.js" defer></script>
+<script>
+{
+/* بيانات تجريبية للتصميم. بعد ربط Firebase تنقرا من مجموعة «inbox» في Firestore بنفس الشكل:
+   {id,type:'بلاغ'|'اقتراح'|'تواصل',text,email,at,done,question:{section,cat,answer,shown,clues[]}}
+   الحقول عامة لأي فئة: section = القسم (الدول، كرة القدم…)، cat = الفئة، answer = جواب السؤال. */
+const CATS={af:['أفريقيا','#FF8A3D'],as:['آسيا','#FF5E7E'],eu:['أوروبا','#3BA9F5'],na:['أمريكا الشمالية','#8E6CF0'],sa:['أمريكا الجنوبية','#2DBE7E'],oc:['أوقيانوسيا','#1FB5C2'],world:['كل العالم','#FFB020']};
+const TYPES=[['all','الكل'],['بلاغ','بلاغات'],['اقتراح','اقتراحات'],['تواصل','تواصل']];
+const STS=[['open','الجديدة'],['done','اللي خلصت'],['any','الكل']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let items=[],gate='loading';
+let F={type:'all',st:'open',q:''},sure=null;
+
+const fmt=t=>{const now=Date.now();const d=new Date(t),m=Math.round((now-t)/60000);
+  if(m<60)return `قبل ${Math.max(1,m)} دقيقة`;if(m<1440)return `قبل ${Math.round(m/60)} ساعة`;
+  return '<span dir="ltr">'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kuwait'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuwait'})+'</span>'};
+const cls={'بلاغ':'r','اقتراح':'s','تواصل':'c'};
+
+const GOOG='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-4px;margin-inline-end:8px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function gateHtml(){const u=window.NW&&NW.user;
+  if(gate==='loading')return '<div class="empty"><p class="H" style="font-size:22px">لحظة…</p><p>نجيب الرسائل.</p></div>';
+  if(gate==='login')return `<div class="empty"><p class="H" style="font-size:22px">سجّل دخولك</p><p>الصفحة هذي للمشرف بس.</p><p><button type="button" class="gbtn" data-login>${GOOG}الدخول بجوجل</button></p></div>`;
+  if(gate==='denied')return `<div class="empty"><p class="H" style="font-size:22px">حسابك مو مشرف</p><p>أنت داخل بـ <span dir="ltr">${esc(u&&u.email)}</span>، وهذا الحساب ما له صلاحية على الرسائل.</p><p style="font-size:13px" dir="ltr">${esc(u&&u.uid)}</p><p><button type="button" class="gbtn" data-logout>دخول بحساب ثاني</button></p></div>`;
+  if(gate==='error')return '<div class="empty"><p class="H" style="font-size:22px">ما قدرنا نجيب الرسائل</p><p>تأكد من الإنترنت وحدّث الصفحة.</p></div>';
+}
+async function load(){if(!window.NW){gate='error';return draw()}
+  const u=NW.user;if(!u||u.guest){gate='login';return draw()}
+  gate='loading';draw();
+  try{items=(await NW.listInbox()).map(i=>({...i,at:typeof i.at==='string'?Date.parse(i.at):+i.at||0}));gate='ok'}
+  catch(e){gate=e&&e.code==='permission-denied'?'denied':'error';console.warn(e)}
+  draw()}
+function hook(){NW.onUser(u=>{$('#me').innerHTML=u&&!u.guest?esc(u.name||u.email)+' · <button type="button" class="lnk" data-logout>خروج</button>':'';load()})}
+if(window.NW)hook();else window.addEventListener('nw-ready',hook,{once:true});
+function draw(){
+  document.body.classList.toggle('gated',gate!=='ok');
+  if(gate!=='ok'){$('#stats').innerHTML='';$('#tabs').innerHTML='';$('#st').innerHTML='';$('#list').innerHTML=gateHtml();$('#rankC').innerHTML=$('#rank').innerHTML='<p class="note">—</p>';$('#sample').textContent='';return}
+  const n=t=>items.filter(i=>!i.done&&(t==='all'||i.type===t)).length;
+  $('#stats').innerHTML=[['new','جديدة',n('all')],['','بلاغات جديدة',n('بلاغ')],['','اقتراحات جديدة',n('اقتراح')],['','رسائل تواصل جديدة',n('تواصل')]].map(([c,l,v])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#tabs').innerHTML=TYPES.map(([k,l])=>`<button type="button" data-type="${k}" aria-pressed="${F.type===k}">${l}</button>`).join('');
+  $('#st').innerHTML=STS.map(([k,l])=>`<button type="button" data-st="${k}" aria-pressed="${F.st===k}">${l}</button>`).join('');
+  const q=F.q.trim();
+  const list=items.filter(i=>(F.type==='all'||i.type===F.type)&&(F.st==='any'||(F.st==='done')===!!i.done)&&(!q||[i.text,i.email,i.question?.answer].join(' ').includes(q))).sort((a,b)=>b.at-a.at);
+  $('#list').innerHTML=list.length?list.map(i=>{
+    const qq=i.question,c=qq&&CATS[qq.cat];
+    return `<article class="item${i.done?' done':''}">
+      <div class="ih"><span class="pill ${cls[i.type]}">${i.type}</span>${i.done?'<span class="pill ok">خلص</span>':'<span class="pill new">جديد</span>'}<span class="date">${fmt(i.at)}</span></div>
+      ${qq?`<div class="q"><div class="qh"><span class="chip" style="background:${c?c[1]:'#fff'}">${esc(c?c[0]:qq.cat)}</span><b class="H" style="font-size:19px">${esc(qq.answer)}</b><span class="mail">· وقف عند المعلومة ${qq.shown} من 5</span></div><ol>${(qq.clues||[]).map((t,j,a)=>`<li class="${j===a.length-1?'last':''}">${esc(t)}</li>`).join('')}</ol></div>`:''}
+      ${i.text?`<p class="msg">${esc(i.text)}</p>`:'<p class="msg" style="color:var(--mut);font-weight:400">ما كتب شي، بس بلّغ على السؤال</p>'}
+      <div class="acts">${i.email?`<span class="mail" dir="ltr">${esc(i.email)}</span><button type="button" data-copy="${esc(i.email)}">نسخ الإيميل</button>`:''}
+        <span style="margin-inline-start:auto;display:flex;gap:8px">
+        <button type="button" class="${i.done?'':'ok'}" data-done="${i.id}">${i.done?'رجّعه جديد':'تم'}</button>
+        ${sure===i.id?`<button type="button" class="sure" data-del="${i.id}">أكيد احذفه</button><button type="button" data-cancel>لا</button>`:`<button type="button" class="del" data-ask="${i.id}">احذف</button>`}</span></div>
+    </article>`}).join(''):`<div class="empty"><p class="H" style="font-size:22px">ما فيه شي هنا</p><p>${F.st==='open'?'كل الرسائل خلصت. زين!':'جرّب فلتر ثاني.'}</p></div>`;
+  const rep=items.filter(i=>i.question);
+  const rank=(sel,key)=>{const cnt={};rep.forEach(i=>{const k=key(i.question);cnt[k]=(cnt[k]||0)+1});
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?.[1]||1;
+    $(sel).innerHTML=top.length?top.map(([k,v])=>`<div><span>${esc(k)}</span><span>${v}</span><i><u style="width:${v/mx*100}%"></u></i></div>`).join(''):'<p class="note">ما فيه بلاغات للحين.</p>'};
+  rank('#rankC',q=>(q.section?q.section+' · ':'')+(CATS[q.cat]?.[0]||q.cat));
+  rank('#rank',q=>q.answer);
+  $('#sample').textContent='';
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.type){F.type=d.type;sure=null}
+  else if(d.st){F.st=d.st;sure=null}
+  else if(d.login!==undefined){NW.signInGoogle().catch(e=>{if(e&&e.code!=='auth/popup-closed-by-user')toast('ما ضبط الدخول')});return}
+  else if(d.logout!==undefined){NW.signOut();return}
+  else if(d.done){const i=items.find(x=>x.id===d.done);i.done=!i.done;NW.setDone(i.id,i.done).catch(()=>{i.done=!i.done;draw();toast('ما انحفظ، جرّب مرة ثانية')});toast(i.done?'انتقلت لـ«اللي خلصت»':'رجعت للجديدة')}
+  else if(d.ask)sure=d.ask;
+  else if(d.cancel!==undefined)sure=null;
+  else if(d.del){const id=d.del,old=items;items=items.filter(x=>x.id!==id);sure=null;NW.remove(id).then(()=>toast('انحذفت')).catch(()=>{items=old;draw();toast('ما انحذفت، جرّب مرة ثانية')})}
+  else if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('انسخ الإيميل'),()=>toast(d.copy));return}
+  else return;
+  draw();
+});
+$('#q').addEventListener('input',e=>{F.q=e.target.value;draw()});
+draw();
+}
+</script>
+</body>
+</html>

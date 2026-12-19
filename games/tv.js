@@ -23,7 +23,8 @@
       try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(e){}
     });
   }
-  var css='#darb-tv{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;gap:8px;direction:rtl;font:700 15px/1 Changa,Rubik,Almarai,system-ui,sans-serif}'+
+  var css='html{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}'+
+    '#darb-tv{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:12px;z-index:2147483000;display:flex;gap:8px;direction:rtl;font:700 15px/1 Changa,Rubik,Almarai,system-ui,sans-serif}'+
     '#darb-tv[hidden]{display:none}#darb-tv button{display:flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border:0;border-radius:999px;background:rgba(20,16,32,.78);color:#fff;font:inherit;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'+
     '#darb-tv button[hidden]{display:none}#darb-tv svg{width:18px;height:18px;flex:none}';
   var ICON_FS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';

@@ -1,6 +1,5 @@
 /* ألعاب درب: وضع العرض على التلفزيون (مشترك بين كل الألعاب)
-   1) الجوال بالعرض وشاشته قصيرة (عكس على التلفزيون): نصغّر الصفحة شوي عشان تطلع مثل شاشة كبيرة واضحة،
-      إلا شاشة اللعب (#stage) لأنها تضبط مقاسها بنفسها.
+   1) الصفحة تعبّي مكان كاميرا الجوال بلونها (viewport-fit=cover) بدل شريط أسود.
    2) زر «ملء الشاشة» عائم يخفي شريط الرابط والعلامات، ويتذكر الاختيار: لو انتقلت لصفحة ثانية يرجع ملء الشاشة من أول لمسة.
    3) لو المتصفح يسمح بالتثبيت، يطلع زر «ثبّتها»: تنفتح بعدها من الشاشة الرئيسية بدون أي شريط. */
 (function(){
@@ -12,9 +11,8 @@
   var fsOK=!!(d.fullscreenEnabled&&de.requestFullscreen);
   function hasStage(){return !!d.getElementById('stage')}
   function fit(){
-    var z=1;
-    if(mqShort.matches&&!hasStage())z=Math.max(.62,Math.min(1,innerWidth/1200));
-    de.style.zoom=z===1?'':String(z);
+    // ما نصغّر الصفحات: Nasser يبي البطاقات كبيرة وواضحة على التلفزيون، والتمرير عادي
+    de.style.zoom='';
   }
   function goFS(){
     if(!fsOK||d.fullscreenElement)return Promise.resolve();

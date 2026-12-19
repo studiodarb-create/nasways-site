@@ -63,6 +63,19 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--sand);color:var(--bg);padding:10px 20px;border-radius:14px;font-weight:800;z-index:9}
 body.gated .after{display:none}
+.evo{display:grid;gap:14px}
+.card{background:var(--bg2);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h3{font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card ul{margin:8px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
+.card .why{font-size:13px;color:var(--mut)}
+.chg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.chg:first-of-type{border-top:0}.chg .t{flex:1 1 260px}
+.sbtn{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:4px 14px;min-height:40px}
+.sbtn.ok{background:var(--grn);border-color:var(--grn);color:#fff}.sbtn.no{color:#F2A99A;border-color:#7A4A4A}
+.tag{border-radius:999px;padding:1px 10px;font:800 12px Changa;background:var(--sand);color:var(--bg)}
+.tag.warn{background:var(--red);color:#fff}.tag.gm{background:var(--c);color:#fff}
+.btns{display:flex;gap:8px}
+.dec{font-size:13px;color:var(--sand);font-weight:700}
 </style>
 </head>
 <body>
@@ -76,6 +89,10 @@ body.gated .after{display:none}
     <div class="range chips" id="range"></div>
     <div class="games" id="stats"></div>
     <p class="note">«لعبة» = مرة ضغطوا فيها «ابدأ». «لاعبين» = أجهزة أو حسابات مختلفة. «مسجلين» = دخلوا بحساب جوجل. الإحصائيات تبدأ من يوم تشغيل هالصفحة.</p>
+  </section>
+  <section class="sec"><h2>التطوير الذاتي</h2>
+    <div class="evo" id="evo"></div>
+    <p class="note">التعديلات تنعمل تلقائياً كل أسبوع. «ارجع» و«وافق» و«ارفض» تنسجل الحين وتنطبق بالتشغيل الأسبوعي الجاي. للاستعجال قول لـ Claude بالمحادثة.</p>
   </section>
   <section class="sec"><h2>البلاغات والاقتراحات</h2>
     <div class="bar"><div class="chips" id="gtabs"></div></div>
@@ -93,7 +110,7 @@ const AHS_CATS={flags:'أعلام',maps:'خرائط',geo:'جغرافيا',islam:
 const CATN={sard:SARD_CATS,seen:SEEN_CATS,ahsimha:AHS_CATS};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-let items=[],plays=[],gate='loading',sure=null;
+let items=[],plays=[],answers=[],decs=[],evo=null,gate='loading',sure=null;
 const F={g:'all',t:'all',st:'open',q:'',days:30};
 const fmt=t=>{const m=Math.round((Date.now()-t)/60000);if(m<60)return `قبل ${Math.max(1,m)} دقيقة`;if(m<1440)return `قبل ${Math.round(m/60)} ساعة`;
   const d=new Date(t);return '<span dir="ltr">'+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Kuwait'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kuwait'})+'</span>'};
@@ -108,7 +125,12 @@ async function load(){if(!window.NW){gate='error';return draw()}
   const u=NW.user;if(!u||u.guest){gate='login';return draw()}
   gate='loading';draw();
   try{const [a,b]=await Promise.all([NW.listInbox(1000),NW.listPlays(10000)]);
-    items=a.map(i=>({...i,game:i.game||'sard',at:typeof i.at==='string'?Date.parse(i.at):+i.at||0}));plays=b;gate='ok'}
+    items=a.map(i=>({...i,game:i.game||'sard',at:typeof i.at==='string'?Date.parse(i.at):+i.at||0}));plays=b;gate='ok';
+    // التطوير الذاتي: سجل التغييرات (ملف بالموقع) + قرارات المشرف + نتائج الأسئلة. لو ما اشتغلت، باقي الصفحة يكمل
+    await Promise.all([
+      fetch('changes.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{evo=j}).catch(()=>{}),
+      NW.listDecisions?NW.listDecisions().then(d=>{decs=d}).catch(e=>console.warn('[decisions]',e)):0,
+      NW.listAnswers?NW.listAnswers(90).then(d=>{answers=d}).catch(e=>console.warn('[answers]',e)):0])}
   catch(e){gate=e&&e.code==='permission-denied'?'denied':'error';console.warn(e)}
   draw()}
 function hook(){NW.onUser(u=>{$('#me').innerHTML=u&&!u.guest?esc(u.email)+' · <button type="button" class="lnk" data-logout>خروج</button>':'';load()})}
@@ -122,7 +144,8 @@ function stats(){
     const cats={};st.forEach(p=>(p.cats||[]).forEach(c=>cats[c]=(cats[c]||0)+1));
     const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?.[1]||1;
     const rep=items.filter(i=>i.game===k&&!i.done).length;
-    const extra=k==='sard'?(()=>{const q=ps.filter(p=>!p.ev);if(!q.length)return '';const ok=q.filter(p=>p.ok).length;return `<p class="top5">أسئلة انلعبت: <b>${q.length}</b> · انعرفت: <b>${Math.round(ok/q.length*100)}%</b></p>`})():'';
+    const extra=(()=>{const q=[...ps.filter(p=>!p.ev&&k==='sard'),...answers.filter(a=>a.g===k&&(a.at||0)>=from).flatMap(a=>(a.r||[]).filter(x=>!x.rep))];if(!q.length)return '';
+      const ok=q.filter(x=>k==='ahsimha'?(x.f||[]).length>0:x.ok).length;return `<p class="top5">أسئلة انلعبت: <b>${q.length}</b> · ${k==='ahsimha'?'لقوا إجابة وحدة على الأقل':'انعرفت'}: <b>${Math.round(ok/q.length*100)}%</b></p>`})();
     return `<div class="g" style="--c:${G[k][1]}"><h3>${G[k][0]}<a href="${G[k][2]}" target="_blank" rel="noopener">افتح</a></h3>
       <div class="nums"><div><b>${st.length}</b><span>لعبة</span></div><div><b>${users.size}</b><span>لاعبين</span></div><div><b>${reg.size}</b><span>مسجلين</span></div><div><b>${rep}</b><span>بلاغات جديدة</span></div></div>
       ${extra}${top.length?`<p class="top5">أكثر الفئات</p><div class="bars">${top.map(([c,v])=>`<div><span>${esc(CATN[k][c]||c)}</span><span>${v}</span><i><u style="width:${v/mx*100}%"></u></i></div>`).join('')}</div>`:'<p class="top5">ما فيه ألعاب بهالفترة.</p>'}</div>`}).join('');
@@ -137,7 +160,7 @@ function qBox(i){const q=i.question;
 function draw(){
   const ok=gate==='ok';document.body.classList.toggle('gated',!ok);$('#gate').innerHTML=ok?'':gateHtml();if(!ok)return;
   $('#range').innerHTML=[[1,'اليوم'],[7,'7 أيام'],[30,'30 يوم'],[0,'من البداية']].map(([d,l])=>`<button type="button" data-days="${d}" aria-pressed="${F.days===d}">${l}</button>`).join('');
-  $('#stats').innerHTML=stats();
+  $('#stats').innerHTML=stats();$('#evo').innerHTML=evoHtml();
   const open=g=>items.filter(i=>!i.done&&(g==='all'||i.game===g)).length;
   $('#gtabs').innerHTML=[['all','الكل'],...Object.entries(G).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${F.g===k}">${l} <span dir="ltr">(${open(k)})</span></button>`).join('');
   $('#ttabs').innerHTML=[['all','كل الأنواع'],['بلاغ','بلاغات'],['اقتراح','اقتراحات'],['تواصل','تواصل']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${F.t===k}">${l}</button>`).join('');
@@ -152,6 +175,21 @@ function draw(){
       ${sure===i.id?`<button type="button" class="sure" data-del="${i.id}">أكيد احذفه</button><button type="button" data-cancel>لا</button>`:`<button type="button" class="del" data-ask="${i.id}">احذف</button>`}</span></div></article>`}).join('')
     :`<div class="empty"><p class="H" style="font-size:20px">ما فيه شي هنا</p></div>`;
 }
+// قسم «التطوير الذاتي»: طابور المراجعة (فئات جديدة وأسئلة إسلامية)، وسجل التغييرات الأسبوعية مع زر «ارجع»
+const decOf=ref=>decs.find(d=>d.ref===ref);
+const decTxt={approve:'وافقت، تنضاف بالتشغيل الجاي',reject:'رفضت، ما تنضاف',revert:'طلبت ترجع، ينطبق بالتشغيل الجاي'};
+function evoHtml(){
+  if(!evo)return '<div class="empty"><p>ما فيه تشغيل أسبوعي للحين. أول تقرير يطلع هنا بعد أول تشغيل.</p></div>';
+  const gg=k=>G[k]||[k,'#777'];
+  const queue=(evo.queue||[]).filter(p=>!p.done);
+  const qh=queue.length?`<div class="card"><h3>تنتظر موافقتك <span class="tag warn" dir="ltr">${queue.length}</span></h3>${queue.map(p=>{const d=decOf(p.id);return `<div class="chg" style="--c:${gg(p.game)[1]}"><div class="t"><span class="tag gm">${esc(gg(p.game)[0])}</span> <b>${esc(p.kind)}: ${esc(p.title)}</b>${p.note?`<div class="why">${esc(p.note)}</div>`:''}${(p.items||[]).length?`<ul>${p.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>
+    ${d?`<span class="dec">${decTxt[d.act]}</span>`:`<span class="btns"><button type="button" class="sbtn ok" data-dec="approve" data-ref="${esc(p.id)}">وافق</button><button type="button" class="sbtn no" data-dec="reject" data-ref="${esc(p.id)}">ارفض</button></span>`}</div>`}).join('')}</div>`:'';
+  const runs=(evo.runs||[]).slice(0,4).map(r=>`<div class="card"><h3>تشغيل <span dir="ltr">${esc(r.date)}</span>${(r.flags||[]).length?`<span class="tag warn">${r.flags.length} تنبيه</span>`:''}</h3>
+    ${(r.points||[]).length?`<ul>${r.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${(r.flags||[]).length?`<ul>${r.flags.map(x=>`<li style="color:#F2A99A">${esc(x)}</li>`).join('')}</ul>`:''}
+    <div style="margin-top:8px">${(r.changes||[]).map(c=>{const d=decOf(c.id);return `<div class="chg" style="--c:${gg(c.game)[1]}"><div class="t"><span class="tag gm">${esc(gg(c.game)[0])}</span> ${esc(c.what)}${c.why?`<div class="why">${esc(c.why)}</div>`:''}</div>${c.undo===false?'':d?`<span class="dec">${decTxt[d.act]}</span>`:`<button type="button" class="sbtn" data-dec="revert" data-ref="${esc(c.id)}">ارجع</button>`}</div>`}).join('')||'<p class="why">ما فيه تغييرات بهالتشغيل.</p>'}</div></div>`).join('');
+  return qh+runs;
+}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.login!==undefined){NW.signInGoogle().catch(e=>{if(e&&e.code!=='auth/popup-closed-by-user')toast('ما ضبط الدخول')});return}
@@ -161,6 +199,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.done){const i=items.find(x=>x.id===d.done);i.done=!i.done;NW.setDone(i.id,i.done).catch(()=>{i.done=!i.done;draw();toast('ما انحفظ')});toast(i.done?'تم':'رجع جديد')}
   else if(d.ask)sure=d.ask;else if(d.cancel!==undefined)sure=null;
   else if(d.del){const id=d.del,old=items;items=items.filter(x=>x.id!==id);sure=null;NW.remove(id).then(()=>toast('انحذف')).catch(()=>{items=old;draw();toast('ما انحذف')})}
+  else if(d.dec){if(decOf(d.ref))return;const x={act:d.dec,ref:d.ref,at:Date.now()};decs.unshift(x);NW.decide(x).then(()=>toast('انسجل')).catch(e=>{decs=decs.filter(y=>y!==x);draw();toast('ما انسجل')})}
   else if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('انسخ'));return}
   else return;
   draw()});

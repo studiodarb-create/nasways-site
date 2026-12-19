@@ -296,16 +296,18 @@ function draw(k,taken){
   const u=LS.get('used2',{});let l=usedIds(k);
   let free=DATA[k].map((_,i)=>i).filter(i=>!l.includes(DATA[k][i].id)&&!taken.has(k+i)&&!taken.has('n:'+DATA[k][i].n));
   if(!free.length){l=[];free=DATA[k].map((_,i)=>i).filter(i=>!taken.has(k+i)&&!taken.has('n:'+DATA[k][i].n));if(!free.length)free=DATA[k].map((_,i)=>i).filter(i=>!taken.has(k+i))} // خلصت القارة: نبدأ من جديد
+  const fr=free.filter(i=>!DATA[k][i].tr);if(fr.length&&Math.random()<.75)free=fr; // الأسئلة التجريبية تطلع أقل
   const i=free[Math.random()*free.length|0];l.push(DATA[k][i].id);u[k]=l;LS.set('used2',u);syncUp();return{c:k,i};
 }
 // 5 معلومات: المعلومات العادية تنقسم مجموعات بالترتيب ونسحب وحدة من كل مجموعة.
 // المعلومات اللي تكاد تكشف الاسم (x) ما تطلع إلا على 100.
-function five(C){const N=C.c,X=C.x||[],m=X.length?4:5,out=[];
-  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m);out.push(N[a+(Math.random()*(b-a)|0)])}
-  if(X.length)out.push(X[Math.random()*X.length|0]);return out}
+// ix = أرقام المعلومات بترتيبها الأصلي بالملف (عشان إحصائيات الصعوبة)
+function five(C){const N=C.c,X=C.x||[],m=X.length?4:5,out=[],ix=[];
+  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m),i=a+(Math.random()*(b-a)|0);out.push(N[i]);ix.push(C.ci?C.ci[i]:i)}
+  if(X.length){const i=Math.random()*X.length|0;out.push(X[i]);ix.push(-1-i)}out.ix=ix;return out}
 function newGame(){
   const st=S.setup,taken=new Set();
-  const tiles=st.picks.flatMap(k=>[0,1].map(()=>{const d=draw(k,taken);taken.add(d.c+d.i);taken.add('n:'+DATA[d.c][d.i].n);const C=DATA[d.c][d.i];return{k,c:d.c,i:d.i,id:C.id,clues:five(C),w:null,pts:0}})); // سؤالين لكل فئة
+  const tiles=st.picks.flatMap(k=>[0,1].map(()=>{const d=draw(k,taken);taken.add(d.c+d.i);taken.add('n:'+DATA[d.c][d.i].n);const C=DATA[d.c][d.i];return{k,c:d.c,i:d.i,id:C.id,...(f=>({clues:f,ix:f.ix}))(five(C)),w:null,pts:0}})); // سؤالين لكل فئة
   S.g={names:[st.names[0].trim()||'الفريق الأول',st.names[1].trim()||'الفريق الثاني'],t:st.t,score:[0,0],turn:0,tiles,help:[{},{}],q:null};
   if(window.NW)NW.logPlay('sard',{ev:'start',cats:S.setup.picks.slice()}).catch(()=>{});
   go('board');
@@ -499,7 +501,7 @@ function settle(w){
   const g=S.g,q=g.q,t=g.tiles[q.i],pts=w<2?qPts(q):0;
   q.win=w;q.ph='done';t.w=w;t.pts=pts;if(w<2)g.score[w]+=pts;
   // نسجّل وين انحلّ السؤال عشان نضبط الصعوبة لاحقاً
-  const st=LS.get('stats',[]);st.push({id:t.id,c:t.c,n:DATA[t.c][t.i].n,shown:q.shown,steal:q.ans!==q.st,ok:w<2,at:Date.now()});LS.set('stats',st.slice(-1000));if(window.NW)NW.logPlay('sard',st[st.length-1]).catch(e=>console.warn('[play]',e));
+  const st=LS.get('stats',[]);st.push({id:t.id,c:t.c,n:DATA[t.c][t.i].n,shown:q.shown,steal:q.ans!==q.st,ok:w<2,at:Date.now()});LS.set('stats',st.slice(-1000));AQ.add({q:t.id,s:q.shown,ok:w<2?1:0,st:w<2&&w!==q.st?1:0,h:q.hint?1:0,cl:(t.ix||[]).slice(0,q.shown)});
   render();
 }
 
@@ -577,7 +579,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   e.preventDefault();if(e.target.id!=='msg')return;
   const r={type:['بلاغ','اقتراح','تواصل'][MT],text:$('#fm').value,email:$('#fe').value,at:new Date().toISOString()};
-  const q=S.screen==='q'&&S.g&&S.g.q;if(MT===0&&q){const t=S.g.tiles[q.i];r.question={section:SEC(t.k),cat:t.k,answer:DATA[t.c][t.i].n,shown:q.shown,clues:t.clues.slice(0,q.shown)}}
+  const q=S.screen==='q'&&S.g&&S.g.q;if(MT===0&&q){const t=S.g.tiles[q.i];r.question={section:SEC(t.k),cat:t.k,answer:DATA[t.c][t.i].n,shown:q.shown,clues:t.clues.slice(0,q.shown)};AQ.add({q:t.id,rep:1});AQ.flush()}
   const keep=()=>{const l=LS.get('inbox',[]);l.push(r);LS.set('inbox',l)};
   const done=()=>{closeModal();toast('وصلتنا رسالتك، شكراً!')};
   if(!window.NW){keep();return done()}
@@ -604,8 +606,16 @@ if(window.NW)hookNW();else window.addEventListener('nw-ready',hookNW,{once:true}
 
 const boot0=d=>{if(!(d&&d.screen&&d.setup)){d=LS.get('state',null);if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id])){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}if(d&&!(d.g&&['board','q'].includes(d.screen)))d={...d,screen:'home'}}if(d&&d.screen&&d.setup){S=d;S.rot=0}render()};
 window.__sard=/^(file|http):$/.test(location.protocol)?{S:()=>S,D:()=>DATA,render,go}:undefined;
+// «التطوير الذاتي»: نتيجة كل سؤال تنحفظ بالجهاز وتنرسل دفعات (أرقام بس، بدون بيانات لاعب)
+const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
+  const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
+  return{add(x){const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('sard',()=>window.NW&&(r=>NW.logAnswers('sard',r)));
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
-const boot=d=>Promise.all([getJ('data/countries.json'),getJ('data/extra.json')]).then(([a,b])=>{const list=a.concat(b);
+// difficulty.json: تعديلات الصعوبة الأسبوعية. o = ترتيب المعلومات الجديد، off = سؤال منسحب، tr = سؤال تجريبي
+function tune(list,T){const q=(T&&T.q)||{};list.forEach(x=>{const t=q[x.id];if(!t)return;if(t.off)x.h=1;if(t.tr)x.tr=1;
+  if(Array.isArray(t.o)&&t.o.length===x.c.length&&t.o.slice().sort((a,b)=>a-b).every((v,i)=>v===i)){x.ci=t.o;x.c=t.o.map(i=>x.c[i])}})}
+const boot=d=>Promise.all([getJ('data/countries.json'),getJ('data/extra.json'),getJ('difficulty.json').catch(()=>null)]).then(([a,b,T])=>{const list=a.concat(b);tune(list,T);setTimeout(AQ.flush,3000);
   Object.keys(CATS).forEach(k=>{if(k!=='world')DATA[k]=[]});list.filter(x=>!x.h).forEach(x=>{DATA[x.k].push(x);BYID[x.id]=x}); // h = دولة صعبة مخفية من الأسئلة
   if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id])){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}
   boot0(d);dataReady();

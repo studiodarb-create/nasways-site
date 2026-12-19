@@ -241,7 +241,15 @@ const li=n=>n.startsWith('ال')?'لل'+n.slice(2):'لـ'+n;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const LS={get(k,d){try{const v=localStorage.getItem('seen.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('seen.'+k,JSON.stringify(v))}catch(e){}}};
-const QS=(window.QS||[]).map((r,i)=>({id:i,k:r[0],v:r[1],q:r[2],a:r[3],l:r[4]}));
+// «التطوير الذاتي»: نتيجة كل سؤال تنحفظ بالجهاز وتنرسل دفعات (أرقام بس، بدون بيانات لاعب)
+const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
+  const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
+  return{add(x){const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('seen',()=>window.NW&&(r=>NW.logAnswers('seen',r)));
+const QS=(window.QS||[]).map((r,i)=>({id:i,k:r[0],v:r[1],q:r[2],a:r[3],l:r[4],h:hid(r[2]+'|'+r[3])}));
+// difficulty.json: تعديلات الصعوبة الأسبوعية. v = النقاط الجديدة، off = سؤال منسحب، tr = سؤال تجريبي
+fetch('difficulty.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(T=>{const t=(T&&T.q)||{};QS.forEach(x=>{const d=t[x.h];if(!d)return;if([200,400,600].includes(d.v))x.v=d.v;if(d.off)x.off=1;if(d.tr)x.tr=1})}).catch(()=>{});
+setTimeout(()=>AQ.flush(),4000);
 const LET='ابتثجحخدذرزسشصضطعغفقكلمنهوي'.split('');
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -253,7 +261,7 @@ function newGame(){
   const st=S.setup,names=st.names.map((n,i)=>n.trim()||(i?'الفريق الثاني':'الفريق الأول'));
   const used=LS.get('used',[]),taken=new Set();
   // سؤال لكل خانة: نفضّل اللي ما طلع قبل
-  const pickQ=(k,v)=>{let pool=QS.filter(x=>x.k===k&&x.v===v&&!taken.has(x.id));const fresh=pool.filter(x=>!used.includes(x.id));const x=shuf(fresh.length?fresh:pool)[0];if(x)taken.add(x.id);return x?x.id:null};
+  const pickQ=(k,v)=>{let pool=QS.filter(x=>x.k===k&&x.v===v&&!x.off&&!taken.has(x.id));let fresh=pool.filter(x=>!used.includes(x.id));const fr=fresh.filter(x=>!x.tr);if(fr.length&&Math.random()<.75)fresh=fr; /* التجريبية تطلع أقل */const x=shuf(fresh.length?fresh:pool)[0];if(x)taken.add(x.id);return x?x.id:null};
   const cats=st.picks.slice(0,6).map(k=>({k,cells:[0,1].map(()=>VALS.map(v=>({v,q:pickQ(k,v),w:null})))}));
   S.g={names,t:st.t,cats,score:[0,0],turn:0,help:[{},{}],taken:[...taken],q:null};
   if(window.NW)NW.logPlay('seen',{ev:'start',cats:st.picks.slice(0,6)}).catch(()=>{});
@@ -348,7 +356,7 @@ function openQ(ci,s,j){
   const g=S.g;g.q={ci,s,j,st:g.turn,ans:g.turn,ph:'ask',secs:g.t,run:!!g.t,call:0,win:null};go('q');
 }
 const cell=q=>S.g.cats[q.ci].cells[q.s][q.j];
-function spare(){const g=S.g,q=g.q;if(!q)return null;const c=cell(q),k=g.cats[q.ci].k;return QS.find(x=>x.k===k&&x.v===c.v&&!g.taken.includes(x.id))||null}
+function spare(){const g=S.g,q=g.q;if(!q)return null;const c=cell(q),k=g.cats[q.ci].k;return QS.find(x=>x.k===k&&x.v===c.v&&!x.off&&!g.taken.includes(x.id))||null}
 function vQ(){
   const g=S.g,q=g.q,c=cell(q),k=g.cats[q.ci].k,Q=QS[c.q],ph=q.ph;
   const head={ask:['دور '+g.names[q.ans],TC[q.ans]],steal:['فرصة '+g.names[q.ans],TC[q.ans]],reveal:['مين جاوب صح؟','#2B2340'],done:['انتهى السؤال','#2B2340']}[ph];
@@ -397,6 +405,7 @@ function useHelp(k){
 }
 function settle(w){
   const g=S.g,q=g.q,c=cell(q);q.win=w;q.ph='done';c.w=w;if(w<2)g.score[w]+=c.v;
+  if(QS[c.q]){AQ.add({q:QS[c.q].h,v:c.v,ok:w<2?1:0,st:w<2&&w!==q.st?1:0});if(!cellsLeft(g))AQ.flush()}
   const u=LS.get('used',[]);u.push(c.q);LS.set('used',u.slice(-500));render();
 }
 
@@ -429,7 +438,7 @@ function repModal(){const Q=curQ();
   <div class="row" style="justify-content:flex-start"><button type="submit" class="btn red">أرسل</button><button type="button" class="btn" data-act="close">إلغاء</button></div></form>`);
   setTimeout(()=>{const t=$('#rt');t&&t.focus()},0)}
 document.addEventListener('submit',e=>{if(e.target.id!=='rep')return;e.preventDefault();
-  const Q=curQ(),r={type:'بلاغ',text:$('#rt').value.trim(),email:$('#re').value.trim()};if(Q)r.question=Q;
+  const Q=curQ(),r={type:'بلاغ',text:$('#rt').value.trim(),email:$('#re').value.trim()};if(Q){r.question=Q;AQ.add({q:QS[Q.id].h,rep:1});AQ.flush()}
   const done=()=>{closeModal();toast('وصلنا بلاغك، شكراً!')};
   if(!r.text)return;if(!window.NW){done();return}
   const b=e.target.querySelector('[type=submit]');if(b)b.disabled=true;

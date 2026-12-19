@@ -349,7 +349,23 @@ if(ROLE==='host'&&S.screen==='play'&&!S.G)S.screen='home';
 let skew=0,U=[],bc=null,qrCache={};
 const save=()=>{if(ROLE==='host')LS.set('host',S)};
 const pts=i=>(i+1)*100;
-const Q=G=>QS[G.qs[G.qi]];
+// «التطوير الذاتي»: نتيجة كل سؤال تنحفظ بالجهاز وتنرسل دفعات (أرقام بس، بدون بيانات لاعب)
+const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
+  const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
+  return{add(x){const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('ahsimha',()=>window.RM&&RM.logAnswers&&(r=>RM.logAnswers(r)));
+// كل سؤال له رقم ثابت من نصه. difficulty.json يرتب الإجابات (o) حسب اللي ينعرف أكثر، أو يسحب السؤال (off)، أو يعلّمه تجريبي (tr)
+QS.forEach(q=>{q.id=hid(q.c+'|'+q.q+'|'+q.a[0][0])});
+let TUNE={};
+fetch('difficulty.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(T=>{TUNE=(T&&T.q)||{};QS.forEach(q=>{const t=TUNE[q.id];if(t){if(t.off)q.off=1;if(t.tr)q.tr=1}})}).catch(()=>{});
+setTimeout(()=>AQ.flush(),4000);
+const okPerm=(o,n)=>Array.isArray(o)&&o.length===n&&o.slice().sort((a,b)=>a-b).every((v,i)=>v===i);
+// نسخة السؤال بترتيب الإجابات المعدّل. تنحفظ داخل الجولة عشان التلفزيون والحكم يشوفون نفس الترتيب
+function tq(q){const t=TUNE[q.id],o=t&&okPerm(t.o,q.a.length)?t.o:null;if(!o)return{...q};return{...q,o,a:o.map(i=>q.a[i]),h:q.h?o.map(i=>q.h[i]):q.h}}
+const Q=G=>G.qq?G.qq[G.qi]:QS[G.qs[G.qi]];
+function logQ(G){if(!G||!G.started||S.demo)return;const q=Q(G);if(!q||!q.id)return;
+  const f=Object.entries(G.rev).filter(([,t])=>t>=0).map(([i])=>q.o?q.o[+i]:+i);
+  AQ.add({q:q.id,f,tr:Object.keys(G.trap).length,hi:Object.keys(G.hint).length})}
 const rid=()=>Math.random().toString(36).slice(2,10);
 const code=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.random()*a.length|0];return s};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -421,9 +437,9 @@ function showFlash(f){OV.innerHTML=`<div class="fl ${f.k}"><b>${esc(f.b)}</b>${f
 /* ---------- منطق اللعبة ---------- */
 function makeGame(){
   const st=S.setup,used=new Set();
-  const qs=st.picks.map(c=>{const pool=QS.map((q,i)=>i).filter(i=>QS[i].c===c&&!used.has(i));const i=pool[Math.random()*pool.length|0];used.add(i);return i});
+  const qs=st.picks.map(c=>{let pool=QS.map((q,i)=>i).filter(i=>QS[i].c===c&&!QS[i].off&&!used.has(i));const fr=pool.filter(i=>!QS[i].tr);if(fr.length&&Math.random()<.75)pool=fr;const i=pool[Math.random()*pool.length|0];used.add(i);return i});
   const G={id:rid(),room:code(),teams:st.t.map(n=>({n:n.trim()||'فريق',s:0,h:2})),secs:st.secs,qs,qi:0,started:false,judge:false,over:false,ver:1,at:Date.now(),fx:null,flash:null,var:false};
-  startQ(G);return G;
+  G.qq=qs.map(i=>tq(QS[i]));startQ(G);return G;
 }
 function startQ(G){G.rev={};G.hint={};G.trap={};G.turn=G.qi%2;G.order=shuffle([...Array(10).keys()]);clockSet(G,false)}
 const other=G=>G.teams[1-G.turn].n;
@@ -436,7 +452,7 @@ const A={
   wrong:()=>act(G=>{G.flash={k:'bad',b:'✗ غلط',s:'الدور على '+other(G)};sw(G)},'bad'),
   hint:()=>{const G=S.G,t=G.teams[G.turn];if(t.h<=0)return;let i=-1;for(let k=0;k<10;k++)if(G.rev[k]==null&&!G.hint[k]){i=k;break}if(i<0)return;act(G=>{G.hint[i]=1;G.teams[G.turn].h--;G.flash={k:'hint',b:'تلميح',s:Q(G).h[i]}},'hint')},
   give:()=>act(G=>{for(let k=0;k<10;k++)if(G.rev[k]==null)G.rev[k]=-1;G.clock.run=false;G.clock.left=0},'reveal'),
-  next:()=>act(G=>{if(G.qi+1>=G.qs.length){G.over=true;G.clock.run=false;return}G.qi++;startQ(G);clockSet(G,true)},S.G.qi+1>=S.G.qs.length?'win':'next'),
+  next:()=>{logQ(S.G);if(S.G&&S.G.qi+1>=S.G.qs.length)setTimeout(AQ.flush,500);act(G=>{if(G.qi+1>=G.qs.length){G.over=true;G.clock.run=false;return}G.qi++;startQ(G);clockSet(G,true)},S.G.qi+1>=S.G.qs.length?'win':'next')},
   pause:()=>act(G=>{const c=G.clock;if(c.run){c.left=left(G);c.run=false}else{c.end=Date.now()+c.left*1000;c.run=true}}),
   reset:()=>act(G=>clockSet(G,true)),
   plus:(k,d)=>act(G=>{G.teams[k].s+=d}),
@@ -656,7 +672,7 @@ function repOpen(){repClose();const q=ROLE==='judge'?repQ():null,m=document.crea
   m.addEventListener('click',e=>{if(e.target===m)repClose()});document.body.appendChild(m);m.querySelector('textarea').focus()}
 function rtoast(t){const d=document.createElement('div');d.className='rtoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 document.addEventListener('submit',e=>{if(e.target.id!=='repf')return;e.preventDefault();
-  const q=ROLE==='judge'?repQ():null,r={type:'بلاغ',text:$('#rpt').value.trim(),email:$('#rpe').value.trim()};if(q)r.question=q;if(!r.text)return;
+  const q=ROLE==='judge'?repQ():null,r={type:'بلاغ',text:$('#rpt').value.trim(),email:$('#rpe').value.trim()};if(!r.text)return;if(q){r.question=q;const x=Q(S.G);if(x&&x.id){AQ.add({q:x.id,rep:1});AQ.flush()}}
   const done=()=>{repClose();rtoast('وصلنا بلاغك، شكراً!')};
   if(!window.RM||!RM.report){done();return}
   const b=e.target.querySelector('[type=submit]');b.disabled=true;

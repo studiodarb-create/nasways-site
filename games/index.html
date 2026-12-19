@@ -161,10 +161,10 @@ function body(){
     }
     return summary();
   }
-  if(st===0)return `<p class="hint">وش أقرب شي لفكرتك؟</p>${chips('type',GT)}`;
+  if(st===0)return `<p class="hint">شنو أقرب شي لفكرتك؟</p>${chips('type',GT)}`;
   if(st===1)return `<p class="hint">كيف يتقسمون اللاعبين؟</p>${chips('players',PL)}`;
   if(st===2)return `<p class="hint">مين يفوز بالنهاية؟</p>${chips('win',WIN)}`;
-  if(st===3)return `<p class="hint">كمّل الجملة بكلماتك، ولو بسيطة:</p><div class="sent"><span>بكل جولة،</span><input id="f_w1" maxlength="80" value="${esc(d.w1)}" placeholder="مين؟ مثل: لاعب من الفريق"><span>يسوي</span><input id="f_w2" maxlength="160" value="${esc(d.w2)}" placeholder="وش يسوي؟ مثل: يمثّل كلمة بدون ما يتكلم"><span>والباقين</span><input id="f_w3" maxlength="160" value="${esc(d.w3)}" placeholder="وش يسوون؟ مثل: يخمّنونها قبل 60 ثانية"></div><label>شي ثاني تبي تضيفه؟ (اختياري)<textarea id="f_more" maxlength="500" rows="2">${esc(d.more)}</textarea></label>`;
+  if(st===3)return `<p class="hint">كمّل الجملة بكلماتك، ولو بسيطة:</p><div class="sent"><span>بكل جولة،</span><input id="f_w1" maxlength="80" value="${esc(d.w1)}" placeholder="مين؟ مثل: لاعب من الفريق"><span>يسوي</span><input id="f_w2" maxlength="160" value="${esc(d.w2)}" placeholder="شنو يسوي؟ مثل: يمثّل كلمة بدون ما يتكلم"><span>والباقين</span><input id="f_w3" maxlength="160" value="${esc(d.w3)}" placeholder="شنو يسوون؟ مثل: يخمّنونها قبل 60 ثانية"></div><label>شي ثاني تبي تضيفه؟ (اختياري)<textarea id="f_more" maxlength="500" rows="2">${esc(d.more)}</textarea></label>`;
   return `<label>اسم اللعبة (اختياري)<input id="f_name" maxlength="40" value="${esc(d.name)}"></label>`+summary();
 }
 const prevName=()=>`<div class="pv"><span class="pvc" style="background:${d.color}">${esc(d.name)||'اسم الفئة'}</span></div>`;
@@ -191,7 +191,7 @@ function check(){
     if(st===2&&d.game==='سرد'&&(!t(d.ans)||d.clues.some(c=>!t(c))))return 'اكتب الجواب والمعلومات الخمس';
   }else{
     if(st===0&&!d.type)return 'اختر نوع';if(st===1&&!d.players)return 'اختر طريقة';if(st===2&&!d.win)return 'اختر طريقة الفوز';
-    if(st===3&&!t(d.w2))return 'اكتب على الأقل وش يسوي اللاعب';
+    if(st===3&&!t(d.w2))return 'اكتب على الأقل شنو يسوي اللاعب';
   }
   return '';
 }

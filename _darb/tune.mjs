@@ -1,4 +1,4 @@
-// «التطوير الذاتي» لألعاب درب: ضبط الصعوبة الأسبوعي.
+// «التطوير الذاتي» لألعاب خلطبيصة: ضبط الصعوبة الأسبوعي.
 // يقرا نتائج الأسئلة من Firestore (مجموعة answers) وقرارات المشرف (decisions)، ويحدّث:
 //   sard/difficulty.json, seen/difficulty.json, ahsimha/difficulty.json, games/ops/changes.json, _darb/stats.json
 // ويطبع ملخص JSON للتقرير الأسبوعي. ما يلمس أي ملف ثاني.

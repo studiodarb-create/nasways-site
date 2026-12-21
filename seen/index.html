@@ -50,6 +50,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .logo .q{width:1.15em;height:1.15em;border-radius:.28em;background:var(--yel);color:var(--ink);font:400 1em/1 Lalezar,sans-serif;display:flex;align-items:center;justify-content:center;padding-top:.15em;transform:rotate(8deg);box-shadow:0 .07em 0 var(--ink)}
 .logo.s{font-size:34px}
 .logo.l{font-size:clamp(72px,16vw,120px);padding:8px 0}
+/* شريط العائلة: يرجع لصفحة «خلطبيصة» */
+.fam{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:#14213D;color:#FBF3E4;text-decoration:none;font:400 25px/1 Lalezar,sans-serif}
+.fam svg{width:24px;height:24px;flex:none}.fam span{padding-top:.15em}.fam b{font-weight:400;color:#E9C46A}.fam small{font:700 15px Rubik,sans-serif;color:#AEB8CF;margin-inline-start:6px}
 header{background:var(--red);color:#fff}
 header .wrap{padding-block:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 header nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -192,6 +195,12 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .endc h1{font:900 84px/1.1 Rubik;max-width:900px;text-align:center}
 .endc .sc{display:flex;align-items:center;gap:28px;font:800 28px Rubik}
 .endc .sc i{width:3px;height:28px;background:var(--pill)}
+/* ملخص الفئات بشاشة الفوز */
+.minis{position:relative;width:960px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mini{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 3px 0 #E6DDCF}
+.mini .art{flex:none;width:84px;height:84px;border-radius:12px;overflow:hidden}.mini .art img,.mini .art svg{width:100%;height:100%;object-fit:cover;display:block}
+.mini .nm{font:800 21px/1.2 Rubik;margin-bottom:8px}
+.mp2{display:flex;gap:6px}.mp2 i{font:800 19px/1 Rubik;color:#fff;border-radius:999px;padding:5px 14px}
 .crown{position:absolute;top:-44px;left:50%;transform:translateX(-50%) rotate(-6deg)}
 .conf{position:absolute;top:-40px;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(800px) rotate(540deg)}}
@@ -305,7 +314,7 @@ function catCard(k,setup){
 }
 
 function vHome(){
-  return `<header><div class="wrap">${logo('s','a')}<nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a><a href="/games/">كل الألعاب</a></nav></div></header>
+  return `<a class="fam" href="/games/" aria-label="خلطبيصة، كل الألعاب"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="5" width="26" height="26" rx="6" fill="#2457C5" transform="rotate(-8 17 18)"/><rect x="34" y="3" width="26" height="26" rx="6" fill="#E63946" transform="rotate(10 47 16)"/><rect x="5" y="34" width="26" height="26" rx="6" fill="#FFC23D" transform="rotate(12 18 47)"/><rect x="34" y="35" width="26" height="26" rx="6" fill="#2A9D8F" transform="rotate(-6 47 48)"/></svg><span>خلط<b>بيصة</b></span><small>كل الألعاب</small></a><header><div class="wrap">${logo('s','a')}<nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a></nav></div></header>
   <section class="hero dots"><div class="wrap">
     <h1>${logo('l')}</h1>
     <p class="tag">اختاروا الفئة… وجاوبوا قبل الوقت</p>
@@ -425,6 +434,7 @@ function vEnd(){
   <div style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:30px">
   <div class="endc">${tie?'':`<svg class="crown" aria-hidden="true" viewBox="0 0 64 44" width="84" height="58"><path d="M6 40 L2 8 L20 22 L32 2 L44 22 L62 8 L58 40 Z" fill="#FFC94D" stroke="#2B2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="28" r="4.5" fill="${TC[w]}" stroke="#2B2340" stroke-width="2.5"/></svg>`}<span class="pl">${tie?'تعادل':'الفايز'}</span><h1 style="color:${tie?'#2B2340':TC[w]}">${tie?'تعادل!':esc(g.names[w])}</h1>
   <div class="sc"><span style="color:${TC[0]}">${esc(g.names[0])} ${a}</span><i></i><span style="color:${TC[1]}">${esc(g.names[1])} ${b}</span></div></div>
+  <div class="minis">${g.cats.map(c=>{const all=c.cells.flat(),p=[0,1].map(w=>all.filter(x=>x.w===w).reduce((s,x)=>s+x.v,0));return `<div class="mini"><div class="art">${art(c.k)}</div><div><div class="nm">${CATS[c.k].nm}</div><span class="mp2"><i style="background:${TC[0]}">${p[0]}</i><i style="background:${TC[1]}">${p[1]}</i></span></div></div>`}).join('')}</div>
   <div class="row" style="margin-top:auto;margin-bottom:30px"><button type="button" class="btn red" style="font-size:26px;min-height:60px;padding:10px 34px" data-act="same">نفس الفريقين مرة ثانية</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--pill)" data-act="fresh">لعبة جديدة</button><button type="button" class="btn" style="font-size:26px;min-height:60px;padding:10px 34px;background:var(--pill)" data-go="home">الرئيسية</button></div>
   </div>`;
 }

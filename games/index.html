@@ -116,6 +116,19 @@ dialog::backdrop{background:rgba(8,14,28,.7)}
 .mine .acts2{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .mine .btn.ghost{color:var(--cream)}
 footer{position:relative;z-index:1;text-align:center;color:var(--mut);font-size:15px;padding-top:44px}
+/* التلفزيون والشاشات العريضة: البطاقات تحت بعض بعرض الشاشة، الغلاف يمين والشرح يسار */
+@media(min-width:900px),(orientation:landscape) and (max-height:540px){
+main{max-width:1240px}header{padding:28px 0 22px;gap:8px}
+.list{max-width:none;gap:26px}
+.stop{display:grid;grid-template-columns:46% 1fr;min-height:264px}.stop .num{left:auto;right:14px}
+.cover{height:auto}.tiles,.slogo,.thumbs,.c-ahs .stamp{zoom:1.15}.c-sard small,.c-ahs small,.c-mine small{font-size:20px}
+.c-sard::after,.c-ahs::after{top:0;right:auto;width:12px;height:auto}
+.c-sard::after{background:repeating-linear-gradient(180deg,#2457C5 0 26px,#2B2340 26px 30px,#C84E10 30px 56px,#2B2340 56px 60px)}
+.c-ahs::after{background:repeating-linear-gradient(180deg,#FFC23D 0 14px,transparent 14px 26px)}
+.c-mine{border-bottom:0;border-left:3px dashed rgba(233,196,106,.5)}
+.body{justify-content:center;padding:22px 34px}.body h2{font-size:40px}.body p{font-size:22px}
+.play,.mine .btn{font-size:24px;padding:10px 36px}
+}
 @media(prefers-reduced-motion:reduce){.stop{transition:none}}
 </style>
 <script src="/games/tv.js" defer></script>

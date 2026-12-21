@@ -95,6 +95,8 @@ footer.f button{font:inherit;background:none;border:0;color:var(--deep);text-dec
 .ttl{text-align:center;margin:28px 0 18px}.ttl h1{font-size:34px;color:var(--deep)}.ttl p{color:var(--mut);margin-top:4px}
 /* شاشة الربط */
 .link{min-height:100%;background:radial-gradient(900px 500px at 50% 0,var(--deep3),var(--deep) 55%,var(--deep2));color:#fff;text-align:center;padding:30px 18px 40px}
+@media(orientation:landscape){.link{padding-block:14px 16px}.link h1{margin:10px 0}.link .qr{width:250px}}
+body:has(.link){background:var(--deep2)}
 .link h1{color:var(--gold);font-size:26px;margin:22px 0 16px}
 .qr{background:#fff;border-radius:22px;padding:14px;width:min(320px,80vw);margin:0 auto;border:5px solid var(--gold)}
 .qr img{width:100%;display:block;aspect-ratio:1}
@@ -140,7 +142,7 @@ footer.f button{font:inherit;background:none;border:0;color:var(--deep);text-dec
 .clock.low{border-color:var(--bad);animation:shake .5s infinite}.clock.low b{color:var(--bad)}
 .clock.stop b{color:#9FC2BD}
 @keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
-.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;z-index:1;min-height:0}
+.mid{flex:1;display:flex;align-items:center;justify-content:center;gap:16px;position:relative;z-index:1;min-height:0}
 .mos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:rgba(0,0,0,.25);padding:12px;border-radius:20px;border:2px solid rgba(255,255,255,.12)}
 .tile{position:relative;width:136px;height:102px;border-radius:12px;overflow:hidden;background:#fff;display:grid;place-items:center}
 .tile.mp{background:#F5F1E6}
@@ -151,13 +153,13 @@ footer.f button{font:inherit;background:none;border:0;color:var(--deep);text-dec
 .tile.rb{outline:5px solid var(--t2);outline-offset:-5px}.tile.rb .tg{background:var(--t2)}
 .tile.rg{outline:5px solid #8aa;outline-offset:-5px}.tile.rg .tg{background:#678}
 .bigq{background:var(--paper);color:var(--deep);font-size:44px;font-weight:700;border-radius:24px;padding:26px 44px;text-align:center;max-width:900px;line-height:1.4;box-shadow:0 8px 0 var(--deep2)}
-.hints{display:flex;flex-direction:column;gap:8px;align-items:center}.hints span{background:var(--paper);color:var(--deep);border:3px solid var(--gold);border-radius:16px;padding:6px 18px 6px 8px;font-size:22px;font-weight:600;display:flex;align-items:center;gap:10px}.hints b{background:var(--gold);color:var(--deep2);border-radius:10px;min-width:34px;height:34px;display:grid;place-items:center}
-.traps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.traps span{background:rgba(226,59,59,.18);border:1px solid var(--bad);color:#FFB4B4;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:600}
-.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;z-index:1}
+.mid .nt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:stretch}.mid .nt.many{gap:4px}.mid .hints.many span{font-size:16px;line-height:1.2;padding:3px 6px 3px 10px;border-width:2px}.mid .traps.many span{font-size:15px;padding:2px 10px}.mid>.mos,.mid>.bigq{flex:none}.mid.has>.bigq{max-width:660px;font-size:38px}.hints span{line-height:1.3;background:var(--paper);color:var(--deep);border:3px solid var(--gold);border-radius:16px;padding:6px 8px 6px 12px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}.hints b{background:var(--gold);color:var(--deep2);border-radius:10px;flex:none;min-width:34px;height:34px;display:grid;place-items:center}
+.traps span{background:rgba(226,59,59,.18);border:1px solid var(--bad);color:#FFB4B4;border-radius:12px;padding:4px 12px;font-size:17px;line-height:1.25;font-weight:600}.traps span .num{border:0;background:none;padding:0;color:#fff}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;z-index:1}
 .slot{height:60px;border-radius:16px;background:var(--paper);color:var(--deep);display:flex;align-items:center;gap:10px;padding:0 10px 0 16px;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:background .3s}
 .slot .n{width:36px;height:36px;border-radius:11px;background:var(--deep);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
-.slot .t{flex:1;font-weight:700;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .t.lg{white-space:normal;font-size:17px;line-height:1.15}.slot .t.xs{font-size:12.5px}.slot{min-width:0}
+.slot .t{flex:1;min-width:0;font-weight:700;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot .t.h{color:#9AAFAD;letter-spacing:3px}
 .slot .t.hint{color:var(--gold2);letter-spacing:0;font-size:19px}
 .slot .p{font-weight:700;font-size:19px;color:var(--deep3)}
@@ -354,7 +356,7 @@ const pts=i=>(i+1)*100;
 const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
   const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
-  return{add(x){const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('ahsimha',()=>window.RM&&RM.logAnswers&&(r=>RM.logAnswers(r)));
+  return{add(x){if(navigator.webdriver)return; /* تجارب الروبوت ما تنحسب بالإحصائيات */const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('ahsimha',()=>window.RM&&RM.logAnswers&&(r=>RM.logAnswers(r)));
 // كل سؤال له رقم ثابت من نصه. difficulty.json يرتب الإجابات (o) حسب اللي ينعرف أكثر، أو يسحب السؤال (off)، أو يعلّمه تجريبي (tr)
 QS.forEach(q=>{q.id=hid(q.c+'|'+q.q+'|'+q.a[0][0])});
 let TUNE={};
@@ -364,7 +366,9 @@ const okPerm=(o,n)=>Array.isArray(o)&&o.length===n&&o.slice().sort((a,b)=>a-b).e
 // نسخة السؤال بترتيب الإجابات المعدّل. تنحفظ داخل الجولة عشان التلفزيون والحكم يشوفون نفس الترتيب
 function tq(q){const t=TUNE[q.id],o=t&&okPerm(t.o,q.a.length)?t.o:null;if(!o)return{...q};return{...q,o,a:o.map(i=>q.a[i]),h:q.h?o.map(i=>q.h[i]):q.h}}
 const Q=G=>G.qq?G.qq[G.qi]:QS[G.qs[G.qi]];
+let lastLog='';
 function logQ(G){if(!G||!G.started||S.demo)return;const q=Q(G);if(!q||!q.id)return;
+  const lk=G.id+':'+G.qi;if(lk===lastLog)return;lastLog=lk; // «تراجع» بعد «السؤال التالي» ما يحسب السؤال مرتين
   const f=Object.entries(G.rev).filter(([,t])=>t>=0).map(([i])=>q.o?q.o[+i]:+i);
   AQ.add({q:q.id,f,tr:Object.keys(G.trap).length,hi:Object.keys(G.hint).length})}
 const rid=()=>Math.random().toString(36).slice(2,10);
@@ -431,9 +435,9 @@ function snd(k){
     var:()=>{tone(300,0,.15,'square',.08);tone(300,.25,.15,'square',.08);tone(300,.5,.15,'square',.08)}
   }[k]||(()=>{}))()
 }
-function fx(k,fl){snd(k);if(fl&&['ok','bad','trap','hint'].includes(k))showFlash(fl)}
+function fx(k,fl){snd(k);if(fl&&['ok','bad','trap','hint'].includes(k))showFlash(fl);else if(k==='next'||k==='win')OV.innerHTML=''}
 const OV=document.createElement('div');OV.className='ov';
-function showFlash(f){OV.innerHTML=`<div class="fl ${f.k}"><b>${esc(f.b)}</b>${f.s?`<span>${esc(f.s)}</span>`:''}</div>`;clearTimeout(showFlash.t);showFlash.t=setTimeout(()=>OV.innerHTML='',2100)}
+function showFlash(f){OV.innerHTML=`<div class="fl ${f.k}"><b>${esc(f.b).replace(/[+-]?\d+/g,'<bdi dir="ltr">$&</bdi>')}</b>${f.s?`<span>${esc(f.s)}</span>`:''}</div>`;clearTimeout(showFlash.t);showFlash.t=setTimeout(()=>OV.innerHTML='',2100)}
 
 /* ---------- منطق اللعبة ---------- */
 function makeGame(){
@@ -542,7 +546,7 @@ function vLink(){
 }
 function slotHtml(G,i){
   const q=Q(G),r=G.rev[i],cls=r===0?'ra':r===1?'rb':r===-1?'rg':'';
-  let t;if(r!=null)t=`<span class="t">${esc(q.a[i][0])}</span>`;else if(G.hint[i])t='<span class="t hint">تلميح</span>';else t='<span class="t h">؟؟؟</span>';
+  let t;if(r!=null)t=`<span class="t${Math.max(...q.a[i][0].split(' ').map(w=>w.length))>10?' lg xs':q.a[i][0].length>7?' lg':''}">${esc(q.a[i][0])}</span>`;else if(G.hint[i])t='<span class="t hint">تلميح</span>';else t='<span class="t h">؟؟؟</span>';
   return `<div class="slot ${cls}" data-slot="${i}"><span class="n num">${i+1}</span>${t}<span class="p num">+${pts(i)}</span></div>`;
 }
 function vTV(){
@@ -560,14 +564,15 @@ function vTV(){
   if(q.img){mid=`<div class="mos">${G.order.map(i=>{const r=G.rev[i],c=r===0?'ra':r===1?'rb':r===-1?'rg':'';return `<div class="tile ${q.img==='map'?'mp':''} ${c}">${q.img==='flag'?flagSvg(q.a[i][1]):mapSvg(q.a[i][1])}${r!=null?`<span class="tg num">${i+1}</span>`:''}</div>`}).join('')}</div>`}
   else mid=`<div class="bigq">${esc(q.q)}</div>`;
   const hs=Object.keys(G.hint).filter(i=>G.rev[i]==null);
-  if(hs.length)mid+=`<div class="hints">${hs.map(i=>`<span><b class="num">${+i+1}</b>${esc(q.h[i])}</span>`).join('')}</div>`;
+  // التلميحات يمين والفخاخ يسار، عشان ما تركب على الإجابات ولا على الوقت
+  mid=`<div class="nt hints${hs.length>2?' many':''}">${hs.map(i=>`<span><b class="num">${+i+1}</b>${esc(q.h[i])}</span>`).join('')}</div>`+mid;
   const hit=Object.keys(G.trap);
-  if(hit.length)mid+=`<div class="traps">${hit.map(i=>`<span>فخ: ${esc(q.tr[i][0])} <span class="num">${q.tr[i][1]}</span></span>`).join('')}</div>`;
+  mid+=`<div class="nt traps${hit.length>4?' many':''}">${hit.map(i=>`<span>فخ: ${esc(q.tr[i][0])} <span class="num">${q.tr[i][1]}</span></span>`).join('')}</div>`;
   const c=G.clock,l=left(G);
   return `<div class="tbar">${logo('m')}${tools}</div>
     <div class="qhead"><span class="pill">سؤال <span class="num">${G.qi+1}</span> من <span class="num">${G.qs.length}</span></span><h1>${esc(q.q)}</h1><span class="cn">${CATS[q.c].n}</span></div>
     <div class="trow">${team(0)}<div class="clock ${c.run?'':'stop'}"><div><small>الوقت</small><b class="num" data-clock>${String(l).padStart(2,'0')}</b></div></div>${team(1)}</div>
-    <div class="mid">${mid}</div>
+    <div class="mid${hs.length||hit.length?' has':''}">${mid}</div>
     <div class="slots">${[...Array(10).keys()].map(i=>slotHtml(G,i)).join('')}</div>
     ${!G.started?`<div class="varov" style="background:rgba(8,42,45,.8)"><div><b style="font-size:54px;color:var(--gold)">جاهزين؟</b><span>الحكم يبدأ اللعبة من جواله</span></div></div>`:''}
     ${G.var?`<div class="varov"><div class="box"><b>VAR</b><span>الحكم يراجع…</span></div></div>`:''}
@@ -656,7 +661,7 @@ document.addEventListener('click',e=>{
   if(d.pick){S.setup.picks.push(d.pick);save();render();return}
   if(d.unpick){const p=S.setup.picks,i=p.lastIndexOf(d.unpick);if(i>=0)p.splice(i,1);save();render();return}
   if('rand' in d){const pool=[];QS.forEach(q=>pool.push(q.c));S.setup.picks=shuffle(pool).slice(0,6);save();render();return}
-  if('create' in d){if(window.RM&&RM.logPlay)RM.logPlay({ev:'start',cats:S.setup.picks.slice(0,6)}).catch(()=>{});S.G=makeGame();S.screen='link';S.demo=false;S.qr=false;U=[];bus(S.G.room);post({t:'state',g:S.G});save();render();return}
+  if('create' in d){if(window.RM&&RM.logPlay&&!navigator.webdriver)RM.logPlay({ev:'start',cats:S.setup.picks.slice(0,6)}).catch(()=>{});S.G=makeGame();S.screen='link';S.demo=false;S.qr=false;U=[];bus(S.G.room);post({t:'state',g:S.G});save();render();scrollTo(0,0);return}
   if('demo' in d){S.demo=true;S.screen='play';save();render();return}
   if('undemo' in d){e.preventDefault();S.demo=false;save();render();return}
   if('tvqr' in d){S.qr=!S.qr;save();render();return}

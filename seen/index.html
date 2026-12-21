@@ -218,6 +218,7 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 @media(max-width:640px){header nav a{display:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;max-width:420px}.catw{width:100%}.cat .nm{font-size:clamp(15px,4.4vw,19px)}.slot{width:50px;height:50px}.slot.f i{height:30px}.slot.f b{font-size:9px}}
 </style>
 <script src="/games/tv.js" defer></script>
+<script src="/games/acct.js" defer></script>
 </head>
 <body>
 <div id="app"><div style="padding:80px 20px;text-align:center" class="H">سين سؤال… جاري التحميل</div></div>
@@ -425,7 +426,7 @@ function useHelp(k){
 function settle(w){
   const g=S.g,q=g.q,c=cell(q);q.win=w;q.ph='done';c.w=w;if(w<2)g.score[w]+=c.v;
   if(QS[c.q]){AQ.add({q:QS[c.q].h,v:c.v,ok:w<2?1:0,st:w<2&&w!==q.st?1:0});if(!cellsLeft(g))AQ.flush()}
-  const u=LS.get('used',[]);u.push(c.q);LS.set('used',u.slice(-500));render();
+  const u=LS.get('used',[]);u.push(c.q);LS.set('used',u.slice(-500));cloudUp();render();
 }
 
 function vEnd(){
@@ -505,6 +506,14 @@ document.addEventListener('click',e=>{
   else if(a==='same'){S.setup.names=g.names.slice();S.setup.picks=[];go('setup')}
   else if(a==='fresh'){S.setup={picks:[],t:S.setup.t,names:['','']};S.g=null;go('setup')}
 });
+
+// الأسئلة اللي طلعت تمشي مع الحساب (للمسجل بس). نحفظها ببصمة السؤال (h) لأن id يتغير إذا تغير ترتيب الملف
+const signedIn=()=>!!(window.NW&&NW.user&&!NW.user.guest);
+let cloudT=0,cloudSeen=[];
+function cloudUp(){if(!signedIn())return;clearTimeout(cloudT);cloudT=setTimeout(()=>{const mine=LS.get('used',[]).map(id=>QS[id]&&QS[id].h).filter(Boolean);NW.saveGame('seen',{used:[...new Set([...cloudSeen,...mine])].slice(-500)}).catch(e=>console.warn('[sync]',e))},800)}
+async function cloudDown(){cloudSeen=[];if(!signedIn())return;try{const r=await NW.loadGame('seen');cloudSeen=(r&&r.used)||[];const by=new Map(QS.map(q=>[q.h,q.id])),ids=cloudSeen.map(h=>by.get(h)).filter(i=>i!==undefined);LS.set('used',[...new Set([...ids,...LS.get('used',[])])].slice(-500));cloudUp()}catch(e){console.warn('[sync]',e)}}
+const hookNW=()=>NW.onUser(cloudDown);
+if(window.NW)hookNW();else addEventListener('nw-ready',hookNW,{once:true});
 
 const boot=d=>{if(!(d&&d.screen&&d.setup))d=LS.get('state',null);if(d&&d.screen&&d.setup){S=d;S.rot=0;if(!S.g&&['board','q','end'].includes(S.screen))S.screen='home'}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);

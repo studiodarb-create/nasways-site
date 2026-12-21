@@ -53,6 +53,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .logo.l span{width:clamp(88px,22vw,130px);height:clamp(112px,28vw,165px);font-size:clamp(62px,16vw,100px);border-width:4px;box-shadow:8px 8px 0 var(--ink)}
 .logo.l span+span{margin-right:-12px}
 
+/* شريط العائلة: يرجع لصفحة «خلطبيصة» */
+.fam{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:#14213D;color:#FBF3E4;text-decoration:none;font:400 25px/1 Lalezar,sans-serif}
+.fam svg{width:24px;height:24px;flex:none}.fam span{padding-top:.15em}.fam b{font-weight:400;color:#E9C46A}.fam small{font:700 15px Almarai,sans-serif;color:#AEB8CF;margin-inline-start:6px}
 /* header */
 header{background:#fff;border-bottom:3px solid var(--ink)}
 header .wrap{padding-block:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -394,8 +397,8 @@ function groups(setup){
 }
 
 function vHome(){
-  return `<header><div class="wrap"><a href="#" class="logo s" data-go="home" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></a>
-  <nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a><a href="#" data-go="hist">ألعابي</a><a href="/games/">كل الألعاب</a>${isAdmin()?'<a href="/games/ops/" style="display:inline">البلاغات</a>':''}<button type="button" class="pillbtn" data-act="login" id="loginBtn">${loginLabel()}</button></nav></div></header>
+  return `<a class="fam" href="/games/" aria-label="خلطبيصة، كل الألعاب"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="5" width="26" height="26" rx="6" fill="#2457C5" transform="rotate(-8 17 18)"/><rect x="34" y="3" width="26" height="26" rx="6" fill="#E63946" transform="rotate(10 47 16)"/><rect x="5" y="34" width="26" height="26" rx="6" fill="#FFC23D" transform="rotate(12 18 47)"/><rect x="34" y="35" width="26" height="26" rx="6" fill="#2A9D8F" transform="rotate(-6 47 48)"/></svg><span>خلط<b>بيصة</b></span><small>كل الألعاب</small></a><header><div class="wrap"><a href="#" class="logo s" data-go="home" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></a>
+  <nav><a href="#cats" data-jump="cats">الفئات</a><a href="#helps" data-jump="helps">المساعدات</a><a href="#how" data-jump="how">طريقة اللعب</a><a href="#" data-go="hist">ألعابي</a>${isAdmin()?'<a href="/games/ops/" style="display:inline">البلاغات</a>':''}<button type="button" class="pillbtn" data-act="login" id="loginBtn">${loginLabel()}</button></nav></div></header>
   <section class="hero dots"><div class="wrap">
     <h1 class="logo l" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></h1>
     <p class="tag">المعلومات تنزل… وأنتم تخمّنون</p>

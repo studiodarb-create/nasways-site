@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://nasways.com/ahsimha/og.jpg">
 <meta name="theme-color" content="#0D3B3F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@700&family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--deep:#0D3B3F;--deep2:#082A2D;--deep3:#124A4F;--gold:#FFC23D;--gold2:#E9A514;--paper:#F5F1E6;--mint:#EAF3EF;--ink:#0F2A2C;--t1:#3FA9F5;--t2:#FF5E5B;--ok:#22C07F;--bad:#E23B3B;--mut:#5D7A78}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,8 +35,11 @@ input{font:inherit}
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 /* الشعار: ختم ذهبي */
 .logo{font-family:Lemonada,serif;font-weight:700;display:inline-block;background:var(--deep);color:var(--gold);border:3px double var(--gold);border-radius:12px;padding:.02em .45em .12em;transform:rotate(-3deg);line-height:1.25;letter-spacing:.5px;box-shadow:0 3px 0 var(--deep2)}
-.logo.s{font-size:18px}.logo.m{font-size:24px}.logo.l{font-size:68px;padding:.05em .5em .2em;border-width:6px;border-radius:22px;box-shadow:0 8px 0 var(--deep2)}
+.logo.s{font-size:18px}.logo.m{font-size:24px}.logo.l{font-size:clamp(40px,13.4vw,68px);padding:.05em .5em .2em;border-width:6px;border-radius:22px;box-shadow:0 8px 0 var(--deep2)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+/* شريط العائلة: يرجع لصفحة «خلطبيصة» */
+.fam{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;background:#14213D;color:#FBF3E4;text-decoration:none;font:400 25px/1 Lalezar,sans-serif}
+.fam svg{width:24px;height:24px;flex:none}.fam span{padding-top:.15em}.fam b{font-weight:400;color:#E9C46A}.fam small{font:500 15px 'Readex Pro',sans-serif;color:#AEB8CF;margin-inline-start:6px}
 header.top{background:var(--deep);padding:12px 0}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header.top nav{display:flex;gap:16px}
@@ -493,7 +496,7 @@ const logo=(s='m')=>`<span class="logo ${s}">احسمها</span>`;
 /* ---------- الشاشات ---------- */
 function vHome(){
   const counts={};QS.forEach(q=>counts[q.c]=(counts[q.c]||0)+1);
-  return `<header class="top"><div class="wrap">${logo('s')}<nav><a href="#how" data-jump="how">طريقة اللعب</a><a href="#cats" data-jump="cats">الفئات</a><a href="../games/">كل الألعاب</a></nav></div></header>
+  return `<a class="fam" href="/games/" aria-label="خلطبيصة، كل الألعاب"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="5" width="26" height="26" rx="6" fill="#2457C5" transform="rotate(-8 17 18)"/><rect x="34" y="3" width="26" height="26" rx="6" fill="#E63946" transform="rotate(10 47 16)"/><rect x="5" y="34" width="26" height="26" rx="6" fill="#FFC23D" transform="rotate(12 18 47)"/><rect x="34" y="35" width="26" height="26" rx="6" fill="#2A9D8F" transform="rotate(-6 47 48)"/></svg><span>خلط<b>بيصة</b></span><small>كل الألعاب</small></a><header class="top"><div class="wrap">${logo('s')}<nav><a href="#how" data-jump="how">طريقة اللعب</a><a href="#cats" data-jump="cats">الفئات</a></nav></div></header>
   <section class="hero"><div class="wrap">
     <h1>${logo('l')}</h1>
     <p class="tag">10 إجابات مخفية… وفخاخ بالطريق</p>

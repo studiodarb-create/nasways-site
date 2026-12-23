@@ -51,7 +51,7 @@
     var land=innerWidth>innerHeight||hasStage();
     var showFS=fsOK&&coarse&&land&&!installed&&!d.fullscreenElement&&!own;
     bFS.hidden=!showFS;bIn.hidden=!(deferred&&land&&!installed&&!d.fullscreenElement&&!hasStage());
-    box.hidden=bFS.hidden&&bIn.hidden;
+    box.hidden=(bFS.hidden&&bIn.hidden)||!!(rot&&!rot.hidden);
   }
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;sync()});
   addEventListener('appinstalled',function(){deferred=null;sync()});
@@ -74,6 +74,26 @@
     var done=false;try{done=typeof window.darbBack==='function'&&window.darbBack()}catch(e){}
     if(done){try{history.pushState({darb:1},'')}catch(e){}}else history.back();
   });
-  function start(){build();sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
+  // الجوال بالطول: شاشة «لف جوالك» بحركة جوال يلف لليسار، واللعبة تنفتح أول ما يصير بالعرض (السؤال ياخذ الشاشة كاملة).
+  // بس بالألعاب نفسها، مو بصفحة الألعاب ولا بجوال الحكم (احسمها ?j=) لأنه ينمسك بالطول.
+  var rotGame=/^\/(seen|sard|ahsimha)\//.test(location.pathname)&&!new URLSearchParams(location.search).get('j');
+  var rot;
+  function buildRot(){
+    var tc=(d.querySelector('meta[name=theme-color]')||{}).content||'';
+    // لون اللعبة لو غامق، وإذا فاتح (مثل سرد) كحلي عشان الكلام الأبيض يبين
+    var m=/^#?([0-9a-f]{6})$/i.exec(tc.trim()),lum=m?(function(n){return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255})(parseInt(m[1],16)):1;
+    if(lum>.6)tc='#2B2340';
+    var st=d.createElement('style');st.textContent='#darb-rot{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;color:#fff;background:'+tc+';font:800 24px/1.4 Changa,Rubik,Almarai,system-ui,sans-serif;direction:rtl}'+
+      '#darb-rot[hidden]{display:none}#darb-rot svg{width:120px;height:120px;animation:darbRot 2.4s cubic-bezier(.6,0,.3,1) infinite}'+
+      '#darb-rot small{font:400 16px/1.6 Almarai,Rubik,system-ui,sans-serif;opacity:.85;max-width:300px}'+
+      '@keyframes darbRot{0%,15%{transform:rotate(0)}45%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}'+
+      '@media (prefers-reduced-motion:reduce){#darb-rot svg{animation:none;transform:rotate(-90deg)}}';
+    d.head.appendChild(st);
+    rot=d.createElement('div');rot.id='darb-rot';rot.hidden=true;rot.setAttribute('role','alert');
+    rot.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="rgba(255,255,255,.14)"/><path d="M28 51h8"/></svg><div>لف جوالك بالعرض</div><small>اللعبة تنعرض بالعرض عشان تطلع كاملة على الشاشة والتلفزيون</small>';
+    d.body.appendChild(rot);
+  }
+  function syncRot(){if(!rot)return;var on=coarse&&innerHeight>innerWidth;rot.hidden=!on;if(box&&on)box.hidden=true}
+  function start(){build();if(rotGame){buildRot();syncRot();addEventListener('resize',syncRot);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',function(){setTimeout(syncRot,80)})}sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start();
 })();

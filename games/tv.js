@@ -94,7 +94,11 @@
     rot.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="rgba(255,255,255,.14)"/><path d="M28 51h8"/></svg><div>لف جوالك بالعرض</div><small>اللعبة تنعرض بالعرض عشان تطلع كاملة على الشاشة والتلفزيون</small>';
     d.body.appendChild(rot);
   }
-  function syncRot(){if(!rot)return;var on=coarse&&innerHeight>innerWidth&&hasStage();rot.hidden=!on;if(box&&on)box.hidden=true}
+  var wasPortrait=innerHeight>innerWidth;
+  function syncRot(){if(!rot)return;
+    // لف الجوال للعرض يفتح ملء الشاشة على طول (كروم يسمح إذا اللاعب لمس الشاشة قبلها بثواني، مثل ضغطة «ابدأ اللعب»)
+    var port=innerHeight>innerWidth;if(wasPortrait&&!port&&coarse&&!installed)goFS().catch(function(){});wasPortrait=port;
+    var on=coarse&&port&&hasStage();rot.hidden=!on;if(box&&on)box.hidden=true}
   function start(){build();if(rotGame){buildRot();syncRot();addEventListener('resize',syncRot);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',function(){setTimeout(syncRot,80)})}sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start();
 })();

@@ -46,7 +46,7 @@
     box.appendChild(bFS);box.appendChild(bIn);d.body.appendChild(box);
   }
   function sync(){
-    fit();if(!box)return;
+    fit();syncRot();if(!box)return;
     var own=!!d.querySelector('[data-act="fs"],[data-fs],[data-full]');
     var land=innerWidth>innerHeight||hasStage();
     var showFS=fsOK&&coarse&&land&&!installed&&!d.fullscreenElement&&!own;
@@ -58,7 +58,8 @@
   // رجعنا من صفحة كانت بملء الشاشة: أول لمسة ترجعها
   d.addEventListener('pointerup',function(){
     var want=false;try{want=sessionStorage.getItem(KEY)==='1'}catch(e){}
-    if(want&&coarse&&!installed)goFS().catch(function(){});
+    // بالألعاب: أول لمسة تفتح ملء الشاشة بروحها (المتصفح ما يسمح بدون لمسة)
+    if((want||rotGame)&&coarse&&!installed)goFS().catch(function(){});
   },true);
   d.addEventListener('fullscreenchange',function(){
     if(!d.fullscreenElement&&d.visibilityState==='visible'){try{sessionStorage.removeItem(KEY)}catch(e){}}
@@ -74,7 +75,7 @@
     var done=false;try{done=typeof window.darbBack==='function'&&window.darbBack()}catch(e){}
     if(done){try{history.pushState({darb:1},'')}catch(e){}}else history.back();
   });
-  // الجوال بالطول: شاشة «لف جوالك» بحركة جوال يلف لليسار، واللعبة تنفتح أول ما يصير بالعرض (السؤال ياخذ الشاشة كاملة).
+  // شاشات اللعب (#stage) والجوال بالطول: شاشة «لف جوالك» بحركة جوال يلف لليسار، واللعبة تنفتح أول ما يصير بالعرض (السؤال ياخذ الشاشة كاملة).
   // بس بالألعاب نفسها، مو بصفحة الألعاب ولا بجوال الحكم (احسمها ?j=) لأنه ينمسك بالطول.
   var rotGame=/^\/(seen|sard|ahsimha)\//.test(location.pathname)&&!new URLSearchParams(location.search).get('j');
   var rot;
@@ -93,7 +94,7 @@
     rot.innerHTML='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="rgba(255,255,255,.14)"/><path d="M28 51h8"/></svg><div>لف جوالك بالعرض</div><small>اللعبة تنعرض بالعرض عشان تطلع كاملة على الشاشة والتلفزيون</small>';
     d.body.appendChild(rot);
   }
-  function syncRot(){if(!rot)return;var on=coarse&&innerHeight>innerWidth;rot.hidden=!on;if(box&&on)box.hidden=true}
+  function syncRot(){if(!rot)return;var on=coarse&&innerHeight>innerWidth&&hasStage();rot.hidden=!on;if(box&&on)box.hidden=true}
   function start(){build();if(rotGame){buildRot();syncRot();addEventListener('resize',syncRot);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',function(){setTimeout(syncRot,80)})}sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start();
 })();

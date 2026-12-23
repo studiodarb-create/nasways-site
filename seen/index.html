@@ -283,6 +283,7 @@ function newGame(){
   go('board');
 }
 // زر الرجوع بالجوال (وزر «→ الرئيسية»): يرجع شاشة وحدة داخل اللعبة بدل ما يطلع من الموقع
+window.darbIsQ=()=>S.screen==='q';
 window.darbBack=()=>{const g=S.g,q=g&&g.q;
   if(S.screen==='setup'||S.screen==='end'||S.screen==='board'){closeModal?.();go('home');return true}
   if(S.screen==='q'){if(q.ph==='ask'){g.q=null;go('board')}else if(q.ph==='done'){g.q=null;g.turn=1-g.turn;go(cellsLeft(g)?'board':'end')}return true}
@@ -494,7 +495,7 @@ document.addEventListener('click',e=>{
   if(a==='close')closeModal();
   else if(a==='rotok'){S.rot=1;render()}
   else if(a==='fs'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'})).then(()=>screen.orientation?.lock?.('landscape').catch(()=>{})).catch(()=>toast('ملء الشاشة مو متاح بهالمتصفح'));}
-  else if(a==='start'){keep();if(document.fullscreenEnabled&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});newGame()}
+  else if(a==='start'){keep();newGame()}
   else if(a==='pause'){q.run=!q.run;if(q.run&&q.secs<=0)q.secs=g.t;render()}
   else if(a==='callend')callEnd();
   else if(a==='restart'){q.secs=q.ph==='ask'?g.t:Math.min(30,g.t);q.run=true;render()}

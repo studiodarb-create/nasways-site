@@ -1,4 +1,5 @@
 /* خلطبيصة: وضع العرض على التلفزيون (مشترك بين كل الألعاب)
+   0) ملء الشاشة التلقائي بالألعاب بشاشة السؤال بس (أول ما تنفتح، أو لف الجوال، أو أول لمسة فيها).
    1) الجوال بالعرض: نصغّر الصفحة على قد ارتفاع الشاشة عشان يطلع صفين بطاقات كاملين (مو على قد جوال معيّن)، والشاشات الكبيرة تتكبّر،
       والصفحة تعبّي مكان الكاميرا بلونها (viewport-fit=cover) بدل شريط أسود.
    2) زر «ملء الشاشة» عائم يخفي شريط الرابط والعلامات، ويتذكر الاختيار: لو انتقلت لصفحة ثانية يرجع ملء الشاشة من أول لمسة.
@@ -45,8 +46,14 @@
     bIn.addEventListener('click',function(e){e.stopPropagation();if(!deferred)return;deferred.prompt();deferred.userChoice.finally(function(){deferred=null;sync()})});
     box.appendChild(bFS);box.appendChild(bIn);d.body.appendChild(box);
   }
+  // شاشة السؤال: اللعبة تقدر تعرّف window.darbIsQ، وإلا نعرفها من شكل الشاشة (احسمها .qhead، سرد .cl)
+  function isQ(){try{if(typeof window.darbIsQ==='function')return !!window.darbIsQ()}catch(e){}return !!d.querySelector('#stage .qhead,#stage .cl')}
+  var lastQ=false;
   function sync(){
-    fit();syncRot();if(!box)return;
+    fit();syncRot();
+    // أول ما تنفتح شاشة السؤال (بعد لمسة اختيار السؤال) تصير ملء الشاشة على طول
+    var q=rotGame&&isQ();if(q&&!lastQ&&coarse&&!installed&&innerWidth>innerHeight)goFS().catch(function(){});lastQ=q;
+    if(!box)return;
     var own=!!d.querySelector('[data-act="fs"],[data-fs],[data-full]');
     var land=innerWidth>innerHeight||hasStage();
     var showFS=fsOK&&coarse&&land&&!installed&&!d.fullscreenElement&&!own;
@@ -58,8 +65,8 @@
   // رجعنا من صفحة كانت بملء الشاشة: أول لمسة ترجعها
   d.addEventListener('pointerup',function(){
     var want=false;try{want=sessionStorage.getItem(KEY)==='1'}catch(e){}
-    // بالألعاب: أول لمسة تفتح ملء الشاشة بروحها (المتصفح ما يسمح بدون لمسة)
-    if((want||rotGame)&&coarse&&!installed)goFS().catch(function(){});
+    // بالألعاب: ملء الشاشة التلقائي بشاشة السؤال بس (Nasser 2026-12-23)، مو باختيار الفئات ولا الرئيسية
+    if(coarse&&!installed&&(rotGame?isQ():want))goFS().catch(function(){});
   },true);
   d.addEventListener('fullscreenchange',function(){
     if(!d.fullscreenElement&&d.visibilityState==='visible'){try{sessionStorage.removeItem(KEY)}catch(e){}}
@@ -97,7 +104,7 @@
   var wasPortrait=innerHeight>innerWidth;
   function syncRot(){if(!rot)return;
     // لف الجوال للعرض يفتح ملء الشاشة على طول (كروم يسمح إذا اللاعب لمس الشاشة قبلها بثواني، مثل ضغطة «ابدأ اللعب»)
-    var port=innerHeight>innerWidth;if(wasPortrait&&!port&&coarse&&!installed)goFS().catch(function(){});wasPortrait=port;
+    var port=innerHeight>innerWidth;if(wasPortrait&&!port&&coarse&&!installed&&isQ())goFS().catch(function(){});wasPortrait=port;
     var on=coarse&&port&&hasStage();rot.hidden=!on;if(box&&on)box.hidden=true}
   function start(){build();if(rotGame){buildRot();syncRot();addEventListener('resize',syncRot);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',function(){setTimeout(syncRot,80)})}sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start();

@@ -31,7 +31,7 @@ function questions() {
   const html = fs.readFileSync('ahsimha/index.html', 'utf8');
   const blk = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(b => b.includes('window.QS'));
   const w2 = {}; vm.runInNewContext(blk, { window: w2 });
-  const ahsimha = w2.QS.map(q => ({ id: hid(q.c + '|' + q.q + '|' + q.a[0][0]), k: q.c, name: q.q + ' (' + q.a[0][0] + '…)', a: q.a.map(x => x[0]) }));
+  const ahsimha = w2.QS.map(q => ({ id: q.k || hid(q.c + '|' + q.q + '|' + q.a[0][0]), seq: !!q.seq, k: q.c, name: q.q + ' (' + q.a[0][0] + '…)', a: q.a.map(x => x[0]) }));
   return { sard, seen, ahsimha };
 }
 
@@ -114,7 +114,7 @@ function rules(game, Q, stats, tune, changes, flags) {
         if (o.join() !== ord.join()) cand.push({ pr: s.n, id, next: { ...t, o }, what: `${q.name}: معلومة كانت تكشفها بدري صارت متأخرة`, why: easy.map(ci => `«${q.clues[ci]}» انعرفت عندها ${pct(s.e[ci][1] / s.e[ci][0])}`).join('، '), sard: true });
       }
     }
-    if (game === 'ahsimha' && s.n >= 15 && s.f) {
+    if (game === 'ahsimha' && !q.seq && s.n >= 15 && s.f) { // أسئلة «أول/آخر» ترتيبها بالتسلسل، ما يتغير (قرار Nasser)
       const na = q.a.length, cur = Array.isArray(t.o) && t.o.length === na ? t.o : [...Array(na).keys()];
       const rate = i => (s.f[i] || 0) / s.n;
       const want = cur.slice().sort((a, b) => rate(b) - rate(a) || cur.indexOf(a) - cur.indexOf(b)); // الأكثر انعرافاً = 100

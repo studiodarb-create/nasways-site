@@ -295,7 +295,7 @@ const ART=Object.fromEntries(Object.entries(Object.assign({"kw": "<svg aria-hidd
 const SEC=k=>k.startsWith('fb')?'كرة القدم':['kw','an','hi','is','gs'].includes(k)?'منوعات':['ct','lm','fd','iv','br'].includes(k)?'ثقافة عامة':'الدول';
 const rounds=k=>{const u=usedIds(k);return Math.max(1,Math.min(...[1,2,3].map(L=>{const a=DATA[k].filter(x=>(x.lv||2)===L);return a.length?Math.floor(a.filter(x=>!u.includes(x.id)).length/2):99})))};
 const IMG=new Set(['af','as','eu','na','sa','oc','world','ct','lm','fd','iv','br','kw','an','hi','is','gs','fb0','fb1','fb2','fb3']);
-const map=(k,fill='#FFFFFF')=>IMG.has(k)?`<img class="cimg" src="art/${k}.webp?v=1" alt="" loading="lazy" decoding="async">`:ART[k]||`<svg aria-hidden="true" viewBox="0 0 300 180"><use href="#m-${k}" fill="${fill}"/></svg>`;
+const map=(k,fill='#FFFFFF')=>IMG.has(k)?`<img class="cimg" src="art/${k}.webp?v=2" alt="" loading="lazy" decoding="async">`:ART[k]||`<svg aria-hidden="true" viewBox="0 0 300 180"><use href="#m-${k}" fill="${fill}"/></svg>`;
 const ico=(k,col='#FFFFFF',s=20)=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
 const logo=sz=>`<span class="logo ${sz}" role="img" aria-label="سرد"><span>س</span><span>ر</span><span>د</span></span>`;
 const usedIds=k=>(LS.get('used2',{})[k]||[]).filter(id=>BYID[id]);
@@ -402,7 +402,7 @@ function catCard(k,o={}){
 }
 const FBK=['fb0','fb1','fb2','fb3'];
 function groups(setup){
-  return [['dol','الدول',[...CONTS,'world']],['ga','ثقافة عامة',['ct','lm','fd','iv','br']],['mn','منوعات',['kw','an','hi','is','gs']],['fb','كرة القدم',FBK]].map(([id,nm,ks])=>`<div class="group${S.folded[id]&&!setup?' closed':''}"><h3>${nm}</h3>${setup?'':`<button type="button" class="fold" data-fold="${id}" aria-label="${S.folded[id]?'افتح':'طي'} قسم ${nm}">${S.folded[id]?'+':'−'}</button>`}<div class="cards">${ks.map(k=>catCard(k,{setup})).join('')}</div></div>`).join('');
+  return [['ga','ثقافة عامة',['ct','lm','fd','iv','br']],['mn','منوعات',['kw','an','hi','is','gs']],['dol','الدول',[...CONTS,'world']],['fb','كرة القدم',FBK]].map(([id,nm,ks])=>`<div class="group${S.folded[id]&&!setup?' closed':''}"><h3>${nm}</h3>${setup?'':`<button type="button" class="fold" data-fold="${id}" aria-label="${S.folded[id]?'افتح':'طي'} قسم ${nm}">${S.folded[id]?'+':'−'}</button>`}<div class="cards">${ks.map(k=>catCard(k,{setup})).join('')}</div></div>`).join('');
 }
 
 function vHome(){

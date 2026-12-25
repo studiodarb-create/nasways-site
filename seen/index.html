@@ -270,7 +270,7 @@ const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.im
 const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
   const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
   return{add(x){if(navigator.webdriver)return; /* تجارب الروبوت ما تنحسب بالإحصائيات */const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('seen',()=>window.NW&&(r=>NW.logAnswers('seen',r)));
-const QS=(window.QS||[]).map((r,i)=>({id:i,k:r[0],v:r[1],q:r[2],a:r[3],l:r[4],h:hid(r[2]+'|'+r[3])}));
+const QS=(window.QS||[]).map((r,i)=>({id:i,k:r[0],v:r[1],q:r[2],a:r[3],l:r[4],h:r[5]||hid(r[2]+'|'+r[3])}));
 // difficulty.json: تعديلات الصعوبة الأسبوعية. v = النقاط الجديدة، off = سؤال منسحب، tr = سؤال تجريبي
 fetch('difficulty.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(T=>{const t=(T&&T.q)||{};QS.forEach(x=>{const d=t[x.h];if(!d)return;if([200,400,600].includes(d.v))x.v=d.v;if(d.off)x.off=1;if(d.tr)x.tr=1})}).catch(()=>{});
 setTimeout(()=>AQ.flush(),4000);

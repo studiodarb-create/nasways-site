@@ -27,7 +27,7 @@ function questions() {
   const sard = [...rd('sard/data/countries.json', []), ...rd('sard/data/extra.json', [])]
     .map(x => ({ id: x.id, name: x.n, k: x.k, nc: x.c.length, clues: x.c, hidden: !!x.h }));
   const w1 = {}; vm.runInNewContext(fs.readFileSync('seen/data.js', 'utf8'), { window: w1 });
-  const seen = w1.QS.map(r => ({ id: hid(r[2] + '|' + r[3]), k: r[0], v: r[1], name: r[2], a: r[3] }));
+  const seen = w1.QS.map(r => ({ id: r[5] || hid(r[2] + '|' + r[3]), k: r[0], v: r[1], name: r[2], a: r[3] }));
   const html = fs.readFileSync('ahsimha/index.html', 'utf8');
   const blk = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(b => b.includes('window.QS'));
   const w2 = {}; vm.runInNewContext(blk, { window: w2 });

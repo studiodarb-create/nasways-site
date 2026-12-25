@@ -665,13 +665,13 @@ document.addEventListener('click',e=>{
   if('rep' in d){repOpen();return}
   if('repx' in d){repClose();return}
   if('undo' in d){undo();return}
-  if(d.go){e.preventDefault();S.screen=d.go;save();render();scrollTo(0,0);return}
+  if(d.go){e.preventDefault();if(d.go==='setup'&&S.screen!=='setup')S.setup.picks=[];S.screen=d.go;save();render();scrollTo(0,0);return}
   if(d.jump){e.preventDefault();document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'});return}
   if(d.secs){S.setup.secs=+d.secs;save();render();return}
-  if(d.pick){S.setup.picks.push(d.pick);save();render();return}
+  if(d.pick){if(S.setup.picks.length>=6)return;S.setup.picks.push(d.pick);save();render();return}
   if(d.unpick){const p=S.setup.picks,i=p.lastIndexOf(d.unpick);if(i>=0)p.splice(i,1);save();render();return}
   if('rand' in d){const pool=[];QS.forEach(q=>pool.push(q.c));S.setup.picks=shuffle(pool).slice(0,6);save();render();return}
-  if('create' in d){if(window.RM&&RM.logPlay&&!navigator.webdriver)RM.logPlay({ev:'start',cats:S.setup.picks.slice(0,6)}).catch(()=>{});S.G=makeGame();S.screen='link';S.demo=false;S.qr=false;U=[];bus(S.G.room);post({t:'state',g:S.G});save();render();scrollTo(0,0);return}
+  if('create' in d){if(window.RM&&RM.logPlay&&!navigator.webdriver)RM.logPlay({ev:'start',cats:S.setup.picks.slice(0,6)}).catch(()=>{});S.G=makeGame();S.setup.picks=[];S.screen='link';S.demo=false;S.qr=false;U=[];bus(S.G.room);post({t:'state',g:S.G});save();render();scrollTo(0,0);return}
   if('demo' in d){S.demo=true;S.screen='play';save();render();return}
   if('undemo' in d){e.preventDefault();S.demo=false;save();render();return}
   if('tvqr' in d){S.qr=!S.qr;save();render();return}

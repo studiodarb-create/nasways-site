@@ -454,9 +454,20 @@ const OV=document.createElement('div');OV.className='ov';
 function showFlash(f){OV.innerHTML=`<div class="fl ${f.k}"><b>${esc(f.b).replace(/[+-]?\d+/g,'<bdi dir="ltr">$&</bdi>')}</b>${f.s?`<span>${esc(f.s)}</span>`:''}</div>`;clearTimeout(showFlash.t);showFlash.t=setTimeout(()=>OV.innerHTML='',2100)}
 
 /* ---------- منطق اللعبة ---------- */
+/* ذاكرة الأسئلة: على الجهاز، وللمسجل بحسابه بعد (نفس طريقة «سين سؤال») */
+const signedIn=()=>!!(window.NW&&NW.user&&!NW.user.guest);
+let seenT=0,seenCloud=[];
+function seenUp(){if(!signedIn())return;clearTimeout(seenT);seenT=setTimeout(()=>{NW.saveGame('ahsimha',{seen:[...new Set([...seenCloud,...LS.get('seenQ',[])])].slice(-500)}).catch(e=>console.warn('[sync]',e))},800)}
+async function seenDown(){seenCloud=[];if(!signedIn())return;try{const r=await NW.loadGame('ahsimha');seenCloud=(r&&r.seen)||[];LS.set('seenQ',[...new Set([...seenCloud,...LS.get('seenQ',[])])].slice(-500));seenUp()}catch(e){console.warn('[sync]',e)}}
+if(ROLE==='host'){const hk=()=>NW.onUser(seenDown);if(window.NW)hk();else addEventListener('nw-ready',hk,{once:true})}
 function makeGame(){
-  const st=S.setup,used=new Set();
-  const qs=st.picks.map(c=>{let pool=QS.map((q,i)=>i).filter(i=>QS[i].c===c&&!QS[i].off&&!used.has(i));const fr=pool.filter(i=>!QS[i].trial);if(fr.length&&Math.random()<.75)pool=fr;const i=pool[Math.random()*pool.length|0];used.add(i);return i});
+  const st=S.setup,used=new Set(),seen=new Set(LS.get('seenQ',[]));
+  // نفضّل الأسئلة اللي ما طلعت بألعاب قبل؛ لما تخلص الفئة تبدأ من جديد
+  const qs=st.picks.map(c=>{let pool=QS.map((q,i)=>i).filter(i=>QS[i].c===c&&!QS[i].off&&!used.has(i));const fresh=pool.filter(i=>!seen.has(QS[i].id));if(fresh.length)pool=fresh;const fr=pool.filter(i=>!QS[i].trial);if(fr.length&&Math.random()<.75)pool=fr;const i=pool[Math.random()*pool.length|0];used.add(i);return i});
+  qs.forEach(i=>{if(QS[i])seen.add(QS[i].id)});
+  // فئة خلصت كل أسئلتها: نشيل أسئلتها من الذاكرة عشان الدورة الجاية تبدأ من جديد
+  [...new Set(st.picks)].forEach(c=>{const ids=QS.filter(q=>q.c===c&&!q.off).map(q=>q.id);if(ids.length&&ids.every(x=>seen.has(x)))ids.forEach(x=>{if(!qs.some(i=>QS[i].id===x))seen.delete(x)})});
+  LS.set('seenQ',[...seen].slice(-500));seenUp();
   const G={id:rid(),room:code(),teams:st.t.map(n=>({n:n.trim()||'فريق',s:0,h:2})),secs:st.secs,qs,qi:0,started:false,judge:false,over:false,ver:1,at:Date.now(),fx:null,flash:null,var:false};
   G.qq=qs.map(i=>tq(QS[i]));startQ(G);return G;
 }

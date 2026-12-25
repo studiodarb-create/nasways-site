@@ -142,6 +142,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
 .foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ghost{font:800 17px Changa;background:none;border:0;color:var(--mut);padding:6px 10px;min-height:44px}
 .grid6{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:24px}
+.stage.pt{padding:22px 22px 16px}.stage.pt .grid6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:18px}.stage.pt .bar{gap:12px}.stage.pt .bar>.logo{display:none}.stage.pt .tcard{flex:1;min-width:0}.stage.pt .ccard .ch{flex:none;height:96px}.stage.pt .tks{flex:1;grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;padding:18px 16px}.stage.pt .tk{height:auto}.stage.pt .tk b{font-size:44px}
 .tile{position:relative;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;padding:0;font:inherit;text-align:center}
 .tile .mp{flex:1;padding:14px;display:flex;align-items:center;justify-content:center;min-height:0;border-bottom:3px solid var(--ink)}
 .tile .mp svg{width:100%;height:100%}
@@ -331,6 +332,7 @@ function newGame(){
   const tiles=st.picks.flatMap(k=>mix([[1,500],[1,500],[2,500],[2,1000],[3,1000],[3,1000]]).map(([lv,p])=>{const d=draw(k,taken,lv);taken.add(d.c+d.i);taken.add('n:'+DATA[d.c][d.i].n);const C=DATA[d.c][d.i];return{k,lv,p,c:d.c,i:d.i,id:C.id,...(f=>({clues:f,ix:f.ix}))(five(C)),w:null,pts:0}})); // 6 أسئلة لكل فئة: سهلين ومتوسطين وصعبين
   S.g={names:[st.names[0].trim()||'الفريق الأول',st.names[1].trim()||'الفريق الثاني'],t:st.t,score:[0,0],turn:0,tiles,help:[{},{}],q:null};
   if(window.NW&&!navigator.webdriver)NW.logPlay('sard',{ev:'start',cats:S.setup.picks.slice()}).catch(()=>{});
+  S.setup.picks=[]; // الاختيار يبدأ فاضي باللعبة الجاية (Nasser: يبي يختار الفئات وحدة وحدة)
   go('board');
 }
 const remaining=g=>g.tiles.filter(t=>t.w===null).length;
@@ -359,6 +361,7 @@ function vHist(){const h=LS.get('history',[]),u=window.NW&&NW.user,guest=!u||u.g
 let timer=null,last=0;
 function go(s){S.screen=s;render();scrollTo(0,0)}
 // زر الرجوع بالجوال (games/tv.js يناديها): true = رجعنا شاشة داخل اللعبة، false = نطلع من الصفحة
+window.darbIsQ=()=>S.screen==='q'; // games/tv.js: ملء الشاشة التلقائي بشاشة السؤال بس
 window.darbBack=()=>{if($('#modal').innerHTML){closeModal();return true}
   const s=S.screen,g=S.g;
   if(s==='q'){if(g&&g.q&&g.q.ph==='done'){g.q=null;g.turn=1-g.turn;go(remaining(g)?'board':'end')}else go('board');return true}
@@ -367,11 +370,15 @@ function render(){
   clearInterval(timer);timer=null;LS.set('state',S);
   const tv=['board','q','end'].includes(S.screen);
   $('#app').innerHTML=tv?`<div class="tv"><div class="stage" id="stage">${({board:vBoard,q:vQ,end:vEnd})[S.screen]()}</div>${fsOK()?`<button type="button" class="fsb${S.screen==='end'?' fsb2':''}" id="fsb" data-act="fs" data-fs aria-pressed="${!!document.fullscreenElement}" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`:''}</div>`:({home:vHome,setup:vSetup,hist:vHist})[S.screen]()+(fsOK()?`<button type="button" class="fsb fsb2" id="fsb" data-act="fs" data-fs aria-pressed="${!!document.fullscreenElement}" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`:'');
-  if(tv){fit();if(innerHeight>innerWidth&&innerWidth<760&&!S.rot)$('#app').insertAdjacentHTML('beforeend',`<div class="mod"><div class="dlg" style="align-items:center;text-align:center"><svg aria-hidden="true" viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#2B2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M17 3l2 2-2 2"/><path d="M7 5h12"/></svg><h2 style="font-size:28px">اقلبوا الجوال بالعرض</h2><p>شاشة اللعب مصممة بالعرض، مثل التلفزيون.</p><button type="button" class="btn" data-act="rotok">كمّل كذا</button></div></div>`)}
+  if(tv){fit();/* «اقلبوا الجوال» صارت من games/tv.js وقت السؤال بس */}
   if(S.screen==='q'){last=performance.now();timer=setInterval(tick,100)}
 }
 // الشاشة تتمدد على عرض أو طول الجهاز عشان تعبّي التلفزيون كامل (بدون أشرطة على الجوانب)
-function fit(){const st=$('#stage');if(!st)return;const r=Math.min(Math.max(innerWidth/innerHeight,1.25),2.4);
+function fit(){const st=$('#stage');if(!st)return;
+  // اللوحة والجوال بالطول: نعرضها بالطول بعمودين بدل مسرح مصغّر (السؤال يبقى بالعرض)
+  const pt=S.screen==='board'&&innerHeight>innerWidth;st.classList.toggle('pt',pt);
+  if(pt){const W=780,H=Math.max(1100,Math.round(W*innerHeight/innerWidth)),s=innerWidth/W;st.style.width=W+'px';st.style.height=H+'px';st.style.transform=`translate(0px,${(innerHeight-H*s)/2}px) scale(${s})`;return}
+  const r=Math.min(Math.max(innerWidth/innerHeight,1.25),2.4);
   const W=Math.max(1280,Math.round(720*r)),H=Math.max(720,Math.round(1280/r)),s=Math.min(innerWidth/W,innerHeight/H);
   st.style.width=W+'px';st.style.height=H+'px';st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`}
 const fsOK=()=>document.fullscreenEnabled&&!matchMedia('(display-mode: standalone)').matches;

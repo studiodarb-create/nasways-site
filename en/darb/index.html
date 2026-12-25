@@ -4,24 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Darb Studio — درب ستوديو</title>
-<meta name="description" content="Darb Studio is an independent game studio from Kuwait.">
+<meta name="description" content="Darb Studio is an independent game studio from Kuwait: Rahhal's Tale, Darb: Around the World, and the Khaltabeesa party games.">
 <link rel="canonical" href="https://nasways.com/en/darb/">
 <link rel="alternate" hreflang="ar" href="https://nasways.com/darb/">
 <link rel="alternate" hreflang="en" href="https://nasways.com/en/darb/">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:title" content="Darb Studio — درب ستوديو">
-<meta property="og:description" content="Darb Studio is an independent game studio from Kuwait.">
+<meta property="og:description" content="Darb Studio is an independent game studio from Kuwait: Rahhal's Tale, Darb: Around the World, and the Khaltabeesa party games.">
 <meta property="og:image" content="https://nasways.com/assets/img/rahhal-feature.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lemonada:wght@700&family=Marhey:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+/* صفحة الاستوديو فقط: ما تلمس site.css ولا صفحات الألعاب */
+.hero .wrap{padding-block:64px 60px}
+.games .wrap{gap:26px;padding-block:60px 72px}
+.games .head+*{margin-bottom:34px}
+.games .grid+.head{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.g{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(20,34,74,.10)}
+.g>img,.g>a>img{display:block;width:100%;aspect-ratio:1024/500;object-fit:cover}
+.g .in{flex:1;padding:20px 24px 14px;display:flex;flex-direction:column;gap:12px}
+.g .id{display:flex;align-items:center;gap:14px}
+.g .id img{width:60px;height:60px;border-radius:15px;flex:none}
+.g h3{margin:0;font-size:24px}
+.g .id span{display:block;color:var(--mut);font-size:15px;line-height:1.5}
+.g p{margin:0;color:var(--mut);font-size:16.5px;line-height:1.75}
+.g .do{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:4px}
+.when{background:#FFF1C7;color:#5B4300;font-weight:700;font-size:15px;padding:8px 16px;border-radius:12px}
+.now{background:#D9F5E4;color:#0E5A34;font-weight:700;font-size:15px;padding:4px 14px;border-radius:12px}
+.more{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:var(--gold);font-weight:700;font-size:15px;padding:0 20px;border-radius:12px;text-decoration:none}
+.g .leg{display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.g .leg a{display:inline-flex;align-items:center;min-height:44px}
+/* خلطبيصة: مجموعة مستقلة بهويتها */
+.mix{background:#14213D;color:#FBF3E4;border-radius:24px;padding:30px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px 34px;align-items:center;box-shadow:0 10px 30px rgba(20,34,74,.18);margin-bottom:0!important}
+.mix .who{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.mix .mk{display:flex;align-items:center;gap:12px}
+.mix .mk svg{width:54px;height:54px;flex:none}
+.mix h3{margin:0;font:400 54px/1 Lalezar,Changa,sans-serif;padding-top:.12em}
+.mix h3 b{color:#E9C46A;font-weight:400}
+.mix p{margin:0;color:#C3CCDF;font-size:16.5px;line-height:1.75}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.t{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#FBF3E4;color:#14213D;text-decoration:none}
+.t .cv{height:120px;display:flex;align-items:center;justify-content:center}
+.t .tx{flex:1;display:flex;flex-direction:column;gap:4px;padding:12px 16px 16px}
+.t strong{font:800 21px/1.3 Changa,sans-serif}
+.t small{font-size:15px;line-height:1.6;color:#4A4E63}
+.t em{margin-top:auto;padding-top:8px;font:700 16px Changa,sans-serif;color:#1B47A0}
+.s1{background:#FFE3A3 radial-gradient(#F5B744 2px,transparent 2px) 0 0/22px 22px}
+.s1 b{display:flex;align-items:center;justify-content:center;width:46px;height:58px;border:3px solid #2B2340;box-shadow:3px 3px 0 #2B2340;border-radius:9px;font:400 34px/1 Lalezar,sans-serif;padding-top:.12em}
+.s2{background:#B5172F radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px) 0 0/20px 20px;color:#fff;gap:10px}
+.s2 i{font:700 34px/1.3 Marhey,Changa,sans-serif;font-style:normal}
+.s2 u{width:46px;height:46px;border-radius:12px;background:#F2A516;color:#2A1A1A;font:400 36px/1 Lalezar,sans-serif;text-decoration:none;display:flex;align-items:center;justify-content:center;padding-top:.15em;transform:rotate(8deg)}
+.s3{background:linear-gradient(#0D3B3F,#082A2D)}
+.s3 i{font:700 27px/1.3 Lemonada,Changa,sans-serif;font-style:normal;color:#FFC23D;padding:2px 16px 7px;border:3px solid #FFC23D;border-radius:10px;transform:rotate(-3deg)}
+@media(max-width:900px){.mix{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.hero .art{display:none}
+.hero .wrap{padding-block:34px 38px}
+.hero .txt{gap:14px}
+.hero p{font-size:17px}
+.hero .acts .btn{flex:1 1 150px;padding-inline:14px}
+.games .wrap{padding-block:36px 48px;gap:18px}
+.games h2{font-size:30px}
+.grid,.tri{grid-template-columns:minmax(0,1fr)}
+.g .in{padding:18px 18px 10px}
+.mix{padding:24px 18px 18px}
+.t{flex-direction:row}
+.t .cv{width:128px;height:auto;min-height:124px;flex:none}
+.s1 b{width:36px;height:48px;font-size:27px}
+.s2{gap:6px;flex-direction:row}.s2 i{font-size:25px}.s2 u{width:34px;height:34px;font-size:26px;border-radius:9px}
+.s3 i{font-size:17px;padding:2px 9px 5px;border-width:2px}
+}
+</style>
 </head>
 <body lang="en">
 <header class="top"><div class="wrap">
 <a class="brand" href="/en/darb/"><img src="/assets/img/darb-logo.png" alt="" width="44" height="44">Darb Studio</a>
 <nav class="nav" aria-label="Menu">
 <a href="/en/darb/" aria-current="page">Studio</a>
-<a href="/en/darb/rahhal/">Rahhal's Tale</a>
+<a href="#games">Our games</a>
 <a href="/en/darb/contact/">Contact</a>
 <a class="lang" href="/darb/" lang="ar" aria-label="العربية">ع</a>
 </nav>
@@ -32,27 +95,32 @@
 <span class="kicker">Independent game studio · Kuwait</span>
 <h1>Games that take you down a new path</h1>
 <p>Darb Studio is an independent studio from Kuwait that designs light, fun games that blend learning and play.</p>
-<div class="acts"><a class="btn gold" href="#games">Explore our games</a><a class="btn line" href="/en/darb/contact/">Contact</a></div>
+<div class="acts"><a class="btn gold" href="/games/">Play now in your browser</a><a class="btn line" href="#games">All our games</a></div>
 </div>
 <div class="art"><div class="disc"><img src="/assets/img/darb-logo.png" alt="Darb Studio logo"></div></div>
 </div></section>
 <section class="games" id="games"><div class="wrap">
-<div class="head"><h2>Our games</h2><span>One game so far, with more on the way</span></div>
-<div class="cards">
-<a class="card" href="/en/darb/rahhal/">
-<img src="/assets/img/rahhal-feature.webp" alt="Rahhal's Tale" width="1024" height="500">
-<div class="row"><img src="/assets/img/rahhal-icon.webp" alt="" width="60" height="60">
-<div class="meta"><b>Rahhal's Tale</b><span>حكاية رحّال · A geography game · Coming soon on Android</span></div>
-<span class="go">Details</span></div>
-</a>
-<div class="soon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A97B5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-<b>Next game</b><span>We are working on our next project</span></div>
+<div class="head"><h2>Mobile games</h2></div>
+<div class="grid">
+<article class="g"><a href="/en/darb/rahhal/" tabindex="-1" aria-hidden="true"><img src="/assets/img/rahhal-feature.webp" alt="" width="1024" height="500"></a>
+<div class="in"><div class="id"><img src="/assets/img/rahhal-icon.webp" alt="" width="60" height="60"><div><h3>Rahhal's Tale</h3><span>حكاية رحّال · A geography game</span></div></div>
+<p>Travel the world with Rahhal, guess each country from the clues, and collect stamps in your passport.</p>
+<div class="do"><span class="when">Coming soon on Android</span><a class="more" href="/en/darb/rahhal/">Game details</a></div>
+<div class="leg"><a href="/darb/rahhal/privacy/#en">Privacy Policy</a><a href="/darb/rahhal/terms/#en">Terms of Use</a></div></div></article>
+<article class="g"><img src="/assets/img/world-feature.webp" alt="" width="1024" height="500">
+<div class="in"><div class="id"><img src="/assets/img/world-icon.webp" alt="" width="60" height="60"><div><h3>Darb: Around the World</h3><span>درب: حول العالم · Geography puzzles, in Arabic</span></div></div>
+<p>Travel the world map with Darb: match landmarks, sort flags, link capitals and piece maps together.</p>
+<div class="do"><span class="when">Coming soon on Android</span></div>
+<div class="leg"><a href="/darb/world/privacy/#en">Privacy Policy</a></div></div></article>
 </div>
+<div class="head"><h2>Browser games</h2><span>Available now, no subscription</span></div>
+<div class="mix"><div class="who"><div class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="5" width="26" height="26" rx="6" fill="#2457C5" transform="rotate(-8 17 18)"/><rect x="34" y="3" width="26" height="26" rx="6" fill="#E63946" transform="rotate(10 47 16)"/><rect x="5" y="34" width="26" height="26" rx="6" fill="#FFC23D" transform="rotate(12 18 47)"/><rect x="34" y="35" width="26" height="26" rx="6" fill="#2A9D8F" transform="rotate(-6 47 48)"/></svg><h3 lang="ar" dir="rtl">خلط<b>بيصة</b></h3></div><p>Khaltabeesa: Arabic party games for gatherings, played straight from the browser with nothing to download.</p><a class="btn gold" href="/games/">Open Khaltabeesa</a></div>
+<div class="tri"><a class="t" href="/sard/"><span class="cv s1" aria-hidden="true" dir="rtl"><b style="background:#fff;color:#2B2340;transform:rotate(-6deg)">س</b><b style="background:#2457C5;color:#fff;transform:rotate(4deg)">ر</b><b style="background:#C84E10;color:#fff;transform:rotate(-3deg)">د</b></span><span class="tx"><strong>Sard</strong><small>Clues go from hardest to easiest while your team guesses.</small><em>Play</em></span></a><a class="t" href="/seen/"><span class="cv s2" aria-hidden="true" dir="rtl"><i>سؤال</i><u>؟</u></span><span class="tx"><strong>Seen Soal</strong><small>A board of categories with questions worth 200, 400 and 600.</small><em>Play</em></span></a><a class="t" href="/ahsimha/"><span class="cv s3" aria-hidden="true" dir="rtl"><i>احسمها</i></span><span class="tx"><strong>Ahsimha</strong><small>Two teams and a referee: 10 hidden answers per question, plus traps.</small><em>Play</em></span></a></div></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <span>© 2026 Darb Studio · part of nasways.com</span>
-<nav aria-label="Links"><a href="/darb/rahhal/privacy/#en">Privacy Policy</a><a href="/darb/rahhal/terms/#en">Terms of Use</a><a href="/en/darb/contact/">studiodarb@gmail.com</a></nav>
+<nav aria-label="Links"><a href="/en/darb/contact/">studiodarb@gmail.com</a></nav>
 </div></footer>
 </body>
 </html>

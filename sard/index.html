@@ -315,22 +315,22 @@ function draw(k,taken,lv=2){
   for(const L of LVO[lv]){
     const ofL=DATA[k].map((_,i)=>i).filter(i=>(DATA[k][i].lv||2)===L&&!taken.has(k+i)&&!taken.has('n:'+DATA[k][i].n));if(!ofL.length)continue;
     let free=ofL.filter(i=>!l.includes(DATA[k][i].id));
-    if(!free.length){const ids=new Set(ofL.map(i=>DATA[k][i].id));l=l.filter(id=>!ids.has(id));free=ofL} // خلصت أسئلة هالمستوى: نبدأ من جديد
+    let rp=false;if(!free.length){const ids=new Set(ofL.map(i=>DATA[k][i].id));l=l.filter(id=>!ids.has(id));free=ofL;rp=true} // خلصت أسئلة هالمستوى: نبدأ من جديد
     const fr=free.filter(i=>!DATA[k][i].tr);if(fr.length&&Math.random()<.75)free=fr; // الأسئلة التجريبية تطلع أقل
-    const i=free[Math.random()*free.length|0];l.push(DATA[k][i].id);u[k]=l;LS.set('used2',u);syncUp();return{c:k,i};
+    const i=free[Math.random()*free.length|0];l.push(DATA[k][i].id);u[k]=l;LS.set('used2',u);syncUp();return{c:k,i,rep:rp||!!(LS.get('seenc',{})[DATA[k][i].id||(k+':'+DATA[k][i].n)])};
   }
-  const i=Math.random()*DATA[k].length|0;return{c:k,i};
+  const i=Math.random()*DATA[k].length|0;return{c:k,i,rep:true};
 }
 // 5 معلومات: المعلومات العادية تنقسم مجموعات بالترتيب ونسحب وحدة من كل مجموعة.
 // المعلومات اللي تكاد تكشف الاسم (x) ما تطلع إلا على 100.
 // ix = أرقام المعلومات بترتيبها الأصلي بالملف (عشان إحصائيات الصعوبة)
-function five(C){const N=C.c,X=C.x||[],m=X.length?4:5,out=[],ix=[];
-  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m),i=a+(Math.random()*(b-a)|0);out.push(N[i]);ix.push(C.ci?C.ci[i]:i)}
+function five(C,seen=[]){const N=C.c,X=C.x||[],m=X.length?4:5,out=[],ix=[];
+  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m);let ok=[];for(let i=a;i<b;i++)if(!seen.includes(i))ok.push(i);if(!ok.length)for(let i=a;i<b;i++)ok.push(i);const i=ok[Math.random()*ok.length|0];out.push(N[i]);ix.push(C.ci?C.ci[i]:i);out.si=(out.si||[]).concat(i)}
   if(X.length){const i=Math.random()*X.length|0;out.push(X[i]);ix.push(-1-i)}out.ix=ix;return out}
 function newGame(){
   const st=S.setup,taken=new Set();
   const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-  const tiles=st.picks.flatMap(k=>mix([[1,500],[1,500],[2,500],[2,1000],[3,1000],[3,1000]]).map(([lv,p])=>{const d=draw(k,taken,lv);taken.add(d.c+d.i);taken.add('n:'+DATA[d.c][d.i].n);const C=DATA[d.c][d.i];return{k,lv,p,c:d.c,i:d.i,id:C.id,...(f=>({clues:f,ix:f.ix}))(five(C)),w:null,pts:0}})); // 6 أسئلة لكل فئة: سهلين ومتوسطين وصعبين
+  const tiles=st.picks.flatMap(k=>mix([[1,500],[1,500],[2,500],[2,1000],[3,1000],[3,1000]]).map(([lv,p])=>{const d=draw(k,taken,lv);taken.add(d.c+d.i);taken.add('n:'+DATA[d.c][d.i].n);const C=DATA[d.c][d.i],sc=LS.get('seenc',{}),key=C.id||(d.c+':'+C.n),f=five(C,sc[key]||[]);sc[key]=[...new Set([...(sc[key]||[]),...f.si])];LS.set('seenc',sc);return{k,lv,p,c:d.c,i:d.i,id:C.id,rep:!!d.rep,clues:f,ix:f.ix,w:null,pts:0}})); // 6 أسئلة لكل فئة: سهلين ومتوسطين وصعبين
   S.g={names:[st.names[0].trim()||'الفريق الأول',st.names[1].trim()||'الفريق الثاني'],t:st.t,score:[0,0],turn:0,tiles,help:[{},{}],q:null};
   if(window.NW&&!navigator.webdriver)NW.logPlay('sard',{ev:'start',cats:S.setup.picks.slice()}).catch(()=>{});
   S.setup.picks=[]; // الاختيار يبدأ فاضي باللعبة الجاية (Nasser: يبي يختار الفئات وحدة وحدة)
@@ -492,7 +492,7 @@ function vQ(){
     const max=ph==='clues'?g.t:(ph==='A'?30:20)+(q.extra||0),stl=ph==='S',secs=ph==='clues'?q.left:q.secs,timed=ph!=='clues'||g.t>0;
     const off=timed?314*(1-Math.max(0,secs)/max):0;
     const note=ph==='clues'?(g.t?(q.shown<5?`المعلومة الجاية بعد ${Math.ceil(q.left)} ثواني`:`بعد ${Math.ceil(q.left)} ثواني ينتقل الجواب لكم`):'بدون وقت: نزّلوا المعلومات يدوي'):secs>0?`عندكم ${Math.ceil(secs)} ثانية للجواب`:'خلص الوقت';
-    mid=`${q.dbl?'<span class="dblp">آخر سؤال · النقاط دبل</span>':''}<span class="lab">نقاط السؤال الحين</span><span class="val">${qPts(q)}</span>
+    mid=`${q.dbl?'<span class="dblp">آخر سؤال · النقاط دبل</span>':''}${t.rep?'<span class="dblp" style="background:#2B2340;color:#FFF7E6">سؤال معاد بمعلومات جديدة</span>':''}<span class="lab">نقاط السؤال الحين</span><span class="val">${qPts(q)}</span>
     ${timed?`<div class="ringw"><svg aria-hidden="true" viewBox="0 0 120 120" width="88" height="88"><circle cx="60" cy="60" r="50" fill="#FFFFFF" stroke="#EDE5D4" stroke-width="12"/><circle id="rg" cx="60" cy="60" r="50" fill="none" stroke="${ph==='clues'?TC[q.st]:TC[q.ans]}" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="56" fill="none" stroke="#2B2340" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="none" stroke="#2B2340" stroke-width="3"/></svg><span id="sc">${Math.ceil(Math.max(0,secs))}</span></div>`:''}
     <span class="note" id="nt">${note}</span>`;
     btns=ph==='clues'?`<button type="button" class="btn" data-act="next" ${q.shown>=5?'disabled':''}>المعلومة التالية</button><button type="button" class="btn" style="background:var(--org)" data-act="buzz">بجاوب</button>`
@@ -640,7 +640,7 @@ function hookNW(){NW.onUser(u=>{dataP.then(()=>{if(['home','setup','hist'].inclu
 if(window.NW)hookNW();else window.addEventListener('nw-ready',hookNW,{once:true});
 
 const boot0=d=>{if(!(d&&d.screen&&d.setup)){d=LS.get('state',null);if(d&&d.g){if(d.g.tiles.some(t=>!BYID[t.id]||!t.p)||d.g.tiles.length%6){d.g=null;d.screen='home'}else d.g.tiles.forEach(t=>{const x=BYID[t.id];t.c=x.k;t.i=DATA[x.k].indexOf(x)})}if(d&&!(d.g&&['board','q'].includes(d.screen)))d={...d,screen:'home'}}if(d&&d.screen&&d.setup){S=d;S.rot=0}render()};
-window.__sard=/^(file|http):$/.test(location.protocol)?{S:()=>S,D:()=>DATA,render,go}:undefined;
+window.__sard=/^(file|http):$/.test(location.protocol)?{S:()=>S,D:()=>DATA,render,go,newGame}:undefined;
 // «التطوير الذاتي»: نتيجة كل سؤال تنحفظ بالجهاز وتنرسل دفعات (أرقام بس، بدون بيانات لاعب)
 const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;

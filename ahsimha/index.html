@@ -359,6 +359,8 @@ const ROLE=JROOM?'judge':'host';
 const defSetup=()=>({t:['الفريق الأول','الفريق الثاني'],secs:30,picks:[]});
 let S=ROLE==='host'?Object.assign({screen:'home',setup:defSetup(),G:null,demo:false,snd:true,qr:false},LS.get('host',{})):{screen:'judge',G:null,snd:false};
 if(ROLE==='host'&&S.screen==='play'&&!S.G)S.screen='home';
+// حفظ قديم من قبل تصليح الاختيار: الفئات ما تنفتح مختارة من جولة سابقة
+if(ROLE==='host'&&S.setup&&(S.screen!=='setup'||(S.setup.picks||[]).length>=6))S.setup.picks=[];
 let skew=0,U=[],bc=null,qrCache={};
 const save=()=>{if(ROLE==='host')LS.set('host',S)};
 const pts=i=>(i+1)*100;

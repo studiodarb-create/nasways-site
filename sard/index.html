@@ -584,7 +584,8 @@ document.addEventListener('click',e=>{
   const d=el.dataset;
   if(d.bg!==undefined){if(e.target===el)closeModal();return}
   if(d.info){e.preventDefault();e.stopPropagation();const k=d.info;simple(CATS[k].nm,`<p style="font-size:20px">${INFO[k]}</p>${k==='world'?'':`<p style="color:var(--mut)">باقي ${rounds(k)} جولة قبل ما تتكرر أسئلة ${CATS[k].nm} عندكم.</p>`}<p style="color:var(--mut);font-size:15px">كل فئة فيها 6 أسئلة: 3 على 500 و3 على 1000، ومخفية ورا «؟». وكل سؤال فيه 5 معلومات من الأصعب للأسهل، والنقاط تنزل مع كل معلومة.</p>`);return}
-  if(d.go){e.preventDefault();if(d.go==='setup'&&d.pre&&!S.setup.picks.includes(d.pre)&&S.setup.picks.length<6)S.setup.picks.push(d.pre);go(d.go);return}
+  if(d.go){e.preventDefault();if(d.go==='setup'&&S.screen!=='setup')S.setup.picks=[]; // كل مرة تفتح الاختيار يبدأ فاضي، حتى لو فيه حفظ قديم
+    if(d.go==='setup'&&d.pre&&!S.setup.picks.includes(d.pre)&&S.setup.picks.length<6)S.setup.picks.push(d.pre);go(d.go);return}
   if(d.jump){e.preventDefault();document.getElementById(d.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(d.fold){S.folded[d.fold]=!S.folded[d.fold];const y=scrollY;render();scrollTo(0,y);return}
   if(d.unpick){const p=S.setup.picks,i=p.lastIndexOf(d.unpick);if(i>=0)p.splice(i,1);keep();const y=scrollY;render();scrollTo(0,y);return}

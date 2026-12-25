@@ -102,7 +102,7 @@ footer.f button{font:inherit;background:none;border:0;color:var(--deep);text-dec
 .chip{padding:10px 18px;border-radius:999px;border:2px solid #D6E6E1;font-weight:600;background:#fff}
 .chip[aria-pressed=true]{background:var(--deep);color:var(--gold);border-color:var(--deep)}
 .stick{position:sticky;bottom:0;z-index:6;background:linear-gradient(transparent,var(--mint) 30%);padding:22px 0 18px;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap}
-.stat{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 0;max-width:460px;background:#fff;border-radius:20px;padding:16px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08);color:var(--deep);font-weight:700}.stat b{font-size:34px;color:var(--deep)}.stat span{font-size:16px}.stat i{width:2px;height:34px;background:rgba(0,0,0,.12);margin:0 10px}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:26px auto 0;max-width:460px;background:#fff;border-radius:20px;padding:16px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08);color:var(--deep);font-weight:700}.stat b{font-size:34px;color:var(--deep)}.stat span{font-size:16px}.stat i{width:2px;height:34px;background:rgba(0,0,0,.12);margin:0 10px}
 .pickn{font-weight:700;color:var(--deep)}
 .ttl{text-align:center;margin:28px 0 18px}.ttl h1{font-size:34px;color:var(--deep)}.ttl p{color:var(--mut);margin-top:4px}
 /* شاشة الربط */
@@ -582,7 +582,7 @@ function vHome(){
     <div class="row">${S.G&&!S.G.over?`<button class="btn" data-go="${S.G.started?'play':'link'}">كمّل الجولة</button>`:''}<button class="btn" data-go="setup">▶ ابدأ جولة</button><button class="btn ghost" data-jump="how">طريقة اللعب</button></div>
   </div></section>
   <div class="wrap">
-    <div class="stat"><b class="num">${Object.keys(CATS).length}</b><span>فئة متنوعة</span><i></i><b class="num">${QS.filter(q=>!q.off).length}</b><span>سؤال</span></div>
+    <div class="stat"><b class="num">${Object.keys(CATS).length}</b><span>فئة متنوعة</span></div>
     <h2 class="sec" id="cats">الفئات</h2>
     <div class="cats">${(()=>{const cn={};QS.forEach(q=>{if(!q.off)cn[q.c]=(cn[q.c]||0)+1});return Object.keys(CATS).map(c=>`<div class="catw"><button class="cat" data-go="setup"><span class="cnt num" title="عدد الأسئلة">${cn[c]||0}</span><div class="ic">${catIcon(c)}</div><div class="nm">${CATS[c].n}</div><div class="ct">${esc(CATS[c].d||'')}</div></button><button class="info" data-info aria-label="عن الفئة">i</button><div class="desc">${esc(CATS[c].d||'')}</div></div>`).join('')})()}</div>
     <h2 class="sec" id="how">طريقة اللعب</h2>

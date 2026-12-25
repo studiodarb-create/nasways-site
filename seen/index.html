@@ -491,7 +491,7 @@ document.addEventListener('click',e=>{
   const d=el.dataset;
   if(d.bg!==undefined){if(e.target===el)closeModal();return}
   if(d.info){e.preventDefault();e.stopPropagation();infoModal(d.info);return}
-  if(d.go){e.preventDefault();if(d.pre&&!S.setup.picks.includes(d.pre)&&S.setup.picks.length<6)S.setup.picks.push(d.pre);go(d.go);return}
+  if(d.go){e.preventDefault();if(d.go==='setup'&&S.screen!=='setup')S.setup.picks=[];if(d.pre&&!S.setup.picks.includes(d.pre)&&S.setup.picks.length<6)S.setup.picks.push(d.pre);go(d.go);return}
   if(d.jump){e.preventDefault();document.getElementById(d.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(d.unpick){const p=S.setup.picks,i=p.lastIndexOf(d.unpick);if(i>=0)p.splice(i,1);keep();stay();return}
   if(d.slot!==undefined){S.setup.picks.splice(+d.slot,1);keep();stay();return}
@@ -528,7 +528,7 @@ async function cloudDown(){cloudSeen=[];if(!signedIn())return;try{const r=await 
 const hookNW=()=>NW.onUser(cloudDown);
 if(window.NW)hookNW();else addEventListener('nw-ready',hookNW,{once:true});
 
-const boot=d=>{if(!(d&&d.screen&&d.setup))d=LS.get('state',null);if(d&&d.screen&&d.setup){S=d;S.rot=0;if(S.screen!=='setup')S.setup.picks=[];if(!S.g&&['board','q','end'].includes(S.screen))S.screen='home'}render()};
+const boot=d=>{if(!(d&&d.screen&&d.setup))d=LS.get('state',null);if(d&&d.screen&&d.setup){S=d;S.rot=0;S.setup.picks=[];if(S.screen==='setup')S.screen='home';if(!S.g&&['board','q','end'].includes(S.screen))S.screen='home'}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>

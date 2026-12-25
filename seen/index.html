@@ -218,6 +218,15 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .rq{background:#FFF1E8;border-radius:16px;padding:12px 14px;font-size:15px}
 .repl{font:700 15px Rubik;background:none;border:0;color:var(--mut);text-decoration:underline;padding:8px}
 @media(max-width:640px){header nav a{display:none}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;max-width:420px}.catw{width:100%}.cat .nm{font-size:clamp(15px,4.4vw,19px)}.slot{width:50px;height:50px}.slot.f i{height:30px}.slot.f b{font-size:9px}}
+/* الجوال بالطول */
+.port .bar{flex-wrap:wrap;justify-content:center;padding:12px 16px;row-gap:10px}.port .bar .logo{order:-1;flex:0 0 100%;display:flex;justify-content:center}
+.port .tcard{width:405px;height:auto;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;row-gap:8px;padding:10px 12px}.port .tcard .who{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}.port .tcard .hl{justify-self:start}.port .tcard .pts{justify-self:end}
+.port .blk{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto}
+.port .ccard{grid-column:1/-1;width:100%;max-width:none;height:100%;aspect-ratio:auto}
+.port .col{grid-template-rows:repeat(3,54px)}
+.port .board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));padding:0 16px;gap:16px}
+.port .foot{flex-wrap:wrap;padding:0 16px}
+.port .minis{width:calc(100% - 32px);grid-template-columns:repeat(2,minmax(0,1fr))}.port .endc{transform:scale(1.25);transform-origin:top center;margin-bottom:40px}
 </style>
 <script src="/games/tv.js" defer></script>
 <script src="/games/acct.js" defer></script>
@@ -302,11 +311,11 @@ function render(){
 }
 // الشاشة تعبّي العرض كامل (مهم لما يعكسون الجوال على التلفزيون): نمدّ المسرح بدل ما نحط أشرطة فاضية
 function fit(){const st=$('#stage');if(!st)return;
-  // الجوال بالطول: نلف الشاشة 90 درجة عشان تطلع دايماً بالعرض وتعبّي الشاشة كاملة
-  const rot=innerHeight>innerWidth,vw=rot?innerHeight:innerWidth,vh=rot?innerWidth:innerHeight;
-  const r=vw/vh,W=Math.max(1280,720*r),H=Math.max(720,1280/r),sc=vw/W;
-  st.style.width=W+'px';st.style.height=H+'px';
-  st.style.transform=rot?`translate(${innerWidth}px,0) rotate(90deg) scale(${sc})`:`scale(${sc})`}
+  // الجوال بالطول: اللوحة والنهاية تنعرض بالطول (عمودين)، والسؤال تطلع عليه شاشة «لف جوالك» من tv.js
+  const port=innerHeight>innerWidth;st.classList.toggle('port',port);
+  if(port){const W=860,H=W*innerHeight/innerWidth,sc=innerWidth/W;st.style.width=W+'px';st.style.height=H+'px';st.style.transform=`scale(${sc})`;return}
+  const r=innerWidth/innerHeight,W=Math.max(1280,720*r),H=Math.max(720,1280/r),sc=innerWidth/W;
+  st.style.width=W+'px';st.style.height=H+'px';st.style.transform=`scale(${sc})`}
 document.addEventListener('fullscreenchange',()=>setTimeout(render,50));
 addEventListener('resize',fit);
 

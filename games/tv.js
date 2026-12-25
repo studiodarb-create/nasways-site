@@ -55,7 +55,7 @@
     var q=rotGame&&isQ();if(q&&!lastQ&&coarse&&!installed&&innerWidth>innerHeight)goFS().catch(function(){});lastQ=q;
     if(!box)return;
     var own=!!d.querySelector('[data-act="fs"],[data-fs],[data-full]');
-    var land=innerWidth>innerHeight||hasStage();
+    var land=innerWidth>innerHeight;
     var showFS=fsOK&&coarse&&land&&!installed&&!d.fullscreenElement&&!own;
     bFS.hidden=!showFS;bIn.hidden=!(deferred&&land&&!installed&&!d.fullscreenElement&&!hasStage());
     box.hidden=(bFS.hidden&&bIn.hidden)||!!(rot&&!rot.hidden);
@@ -105,7 +105,7 @@
   function syncRot(){if(!rot)return;
     // لف الجوال للعرض يفتح ملء الشاشة على طول (كروم يسمح إذا اللاعب لمس الشاشة قبلها بثواني، مثل ضغطة «ابدأ اللعب»)
     var port=innerHeight>innerWidth;if(wasPortrait&&!port&&coarse&&!installed&&isQ())goFS().catch(function(){});wasPortrait=port;
-    var on=coarse&&port&&hasStage();rot.hidden=!on;if(box&&on)box.hidden=true}
+    var on=coarse&&port&&hasStage()&&isQ(); /* «لف جوالك» وقت السؤال بس (Nasser 2026-12-25) */rot.hidden=!on;if(box&&on)box.hidden=true}
   function start(){build();if(rotGame){buildRot();syncRot();addEventListener('resize',syncRot);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',function(){setTimeout(syncRot,80)})}sync();new MutationObserver(function(){clearTimeout(start.t);start.t=setTimeout(sync,30)}).observe(d.body,{childList:true,subtree:true})}
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start);else start();
 })();

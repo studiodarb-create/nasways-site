@@ -417,7 +417,7 @@ const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localS
 // كل سؤال له رقم ثابت من نصه. difficulty.json يرتب الإجابات (o) حسب اللي ينعرف أكثر، أو يسحب السؤال (off)، أو يعلّمه تجريبي (tr)
 QS.forEach(q=>{q.id=q.k||hid(q.c+'|'+q.q+'|'+q.a[0][0])});
 let TUNE={};
-fetch('difficulty.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(T=>{TUNE=(T&&T.q)||{};QS.forEach(q=>{const t=TUNE[q.id];if(t){if(t.off)q.off=1;if(t.tr)q.trial=1}})}).catch(()=>{});
+fetch('difficulty.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(T=>{TUNE=(T&&T.q)||{};QS.forEach(q=>{const t=TUNE[q.id];if(t){if(t.off)q.off=1;if(t.tr)q.trial=1}});if(ROLE!=='judge'&&(S.screen==='home'||!S.screen)){const y=scrollY;render();scrollTo(0,y)}}).catch(()=>{});
 setTimeout(()=>AQ.flush(),4000);
 const okPerm=(o,n)=>Array.isArray(o)&&o.length===n&&o.slice().sort((a,b)=>a-b).every((v,i)=>v===i);
 // نسخة السؤال بترتيب الإجابات المعدّل. تنحفظ داخل الجولة عشان التلفزيون والحكم يشوفون نفس الترتيب

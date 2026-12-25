@@ -289,6 +289,7 @@ function newGame(){
   const cats=st.picks.slice(0,6).map(k=>({k,cells:[0,1].map(()=>VALS.map(v=>({v,q:pickQ(k,v),w:null})))}));
   S.g={names,t:st.t,cats,score:[0,0],turn:0,help:[{},{}],taken:[...taken],q:null};
   if(window.NW&&!navigator.webdriver)NW.logPlay('seen',{ev:'start',cats:st.picks.slice(0,6)}).catch(()=>{});
+  st.picks=[]; // اللعبة الجاية تبدأ بشاشة اختيار فاضية (طلب Nasser)
   go('board');
 }
 // زر الرجوع بالجوال (وزر «→ الرئيسية»): يرجع شاشة وحدة داخل اللعبة بدل ما يطلع من الموقع
@@ -527,7 +528,7 @@ async function cloudDown(){cloudSeen=[];if(!signedIn())return;try{const r=await 
 const hookNW=()=>NW.onUser(cloudDown);
 if(window.NW)hookNW();else addEventListener('nw-ready',hookNW,{once:true});
 
-const boot=d=>{if(!(d&&d.screen&&d.setup))d=LS.get('state',null);if(d&&d.screen&&d.setup){S=d;S.rot=0;if(!S.g&&['board','q','end'].includes(S.screen))S.screen='home'}render()};
+const boot=d=>{if(!(d&&d.screen&&d.setup))d=LS.get('state',null);if(d&&d.screen&&d.setup){S=d;S.rot=0;if(S.screen!=='setup')S.setup.picks=[];if(!S.g&&['board','q','end'].includes(S.screen))S.screen='home'}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>

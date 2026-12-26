@@ -65,6 +65,7 @@ h2.sec{font-size:28px;text-align:center;margin:44px 0 20px;color:var(--deep)}
 .how p{color:var(--mut);line-height:1.7;font-size:15px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .cat{position:relative;background:#fff;border-radius:20px;border:3px solid #D6E6E1;padding:14px 12px 12px;text-align:center;transition:transform .12s,border-color .12s;width:100%}
+.cat .ic img.art{width:100%;height:100%;object-fit:cover;display:block}
 .cat .ic{height:92px;display:grid;place-items:center;background:var(--deep);border-radius:14px;margin-bottom:10px;overflow:hidden}
 .cat .ic svg{max-height:74px;max-width:80%}
 .cat .nm{font-weight:700;font-size:19px;color:var(--deep)}
@@ -539,7 +540,9 @@ const A={
 const flagSvg=c=>FLAGS[c].replace('<svg','<svg preserveAspectRatio="xMidYMid slice"');
 const mapSvg=id=>`<svg viewBox="0 0 100 100"><path d="${MAPS[id]}" fill="#0D3B3F" stroke="#0D3B3F" stroke-width=".6" stroke-linejoin="round"/></svg>`;
 function logoSvg(k){const l=(window.LOGOS||{})[k];return l?`<svg viewBox="0 0 24 24"><path fill="#${l[0]}" d="${l[1]}"/></svg>`:''}
+const ART=new Set(["flags", "maps", "geo", "islam", "sci", "fb", "hist", "sport", "brand", "letters", "kw", "sa", "car", "gulf", "logo", "bdo", "mix", "lineup", "lineup_it", "lineup_en", "lineup_es", "lineup_ucl"]);
 function catIcon(c){
+  if(ART.has(c))return `<img class="art" src="art/${c}.webp?v=1" alt="" loading="lazy" decoding="async">`;
   if(c==='flags')return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;width:116px">${['kw','jp','br','de'].map(f=>`<div style="height:38px;border-radius:5px;overflow:hidden">${flagSvg(f)}</div>`).join('')}</div>`;
   if(c==='fb')return `<svg viewBox="0 0 100 100" style="height:80px"><circle cx="50" cy="50" r="36" fill="#fff" stroke="#FFC23D" stroke-width="4"/><path d="M50 34l13 9-5 16H42l-5-16z" fill="#0D3B3F"/><path d="M50 34V18M63 43l14-6M58 59l9 13M42 59l-9 13M37 43l-14-6" stroke="#0D3B3F" stroke-width="3"/></svg>`;
   if(c==='maps')return `<svg viewBox="0 0 100 100" style="height:80px"><path d="${MAPS['380']}" fill="#FFC23D"/></svg>`;

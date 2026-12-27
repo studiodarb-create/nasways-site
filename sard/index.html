@@ -325,7 +325,7 @@ function draw(k,taken,lv=2){
 // المعلومات اللي تكاد تكشف الاسم (x) ما تطلع إلا على 100.
 // ix = أرقام المعلومات بترتيبها الأصلي بالملف (عشان إحصائيات الصعوبة)
 function five(C,seen=[]){const N=C.c,X=C.x||[],m=X.length?4:5,out=[],ix=[];
-  for(let j=0;j<m;j++){const a=Math.floor(j*N.length/m),b=Math.floor((j+1)*N.length/m);let ok=[];for(let i=a;i<b;i++)if(!seen.includes(i))ok.push(i);if(!ok.length)for(let i=a;i<b;i++)ok.push(i);const i=ok[Math.random()*ok.length|0];out.push(N[i]);ix.push(C.ci?C.ci[i]:i);out.si=(out.si||[]).concat(i)}
+  for(let j=0;j<m;j++){const a=Math.min(Math.floor(j*N.length/m),N.length-1),b=Math.max(a+1,Math.floor((j+1)*N.length/m));let ok=[];for(let i=a;i<b;i++)if(!seen.includes(i))ok.push(i);if(!ok.length)for(let i=a;i<b;i++)ok.push(i);const i=ok[Math.random()*ok.length|0];out.push(N[i]);ix.push(C.ci?C.ci[i]:i);out.si=(out.si||[]).concat(i)}
   if(X.length){const i=Math.random()*X.length|0;out.push(X[i]);ix.push(-1-i)}out.ix=ix;return out}
 function newGame(){
   const st=S.setup,taken=new Set();

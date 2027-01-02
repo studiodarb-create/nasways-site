@@ -175,6 +175,7 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .ans{background:#E6F5E8;border-radius:18px;padding:10px 18px;text-align:center}
 .ans small{display:block;font:700 15px Rubik;color:#2E7A3A}
 .ans b{font:800 38px/1.2 Rubik;color:#1F5E2A}
+.ans .why{display:block;margin-top:6px;font:600 22px/1.45 Rubik;color:#2E5A33}
 .side{flex:0 0 290px;display:flex;flex-direction:column;gap:10px}
 .head{color:#fff;border-radius:999px;padding:8px;text-align:center;font:800 21px Rubik}
 .mid{flex:1;min-height:0;background:var(--ink);color:#fff;border-radius:26px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
@@ -274,7 +275,7 @@ const hid=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.im
 const AQ=((g,send)=>{const K='darb.ans.'+g,get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}},put=a=>{try{localStorage.setItem(K,JSON.stringify(a.slice(-300)))}catch(e){}};let busy=false;
   const flush=()=>{const a=get(),f=send();if(!a.length||busy||!f)return;busy=true;const part=a.slice(0,40);f(part).then(()=>put(get().slice(part.length))).catch(e=>console.warn('[ans]',e)).finally(()=>{busy=false})};
   return{add(x){if(navigator.webdriver)return; /* تجارب الروبوت ما تنحسب بالإحصائيات */const a=get();a.push(x);put(a);if(a.length>=12)flush()},flush}})('seen',()=>window.NW&&(r=>NW.logAnswers('seen',r)));
-const QS=(window.QS||[]).map((r,i)=>({id:i,k:r[0],v:r[1],q:r[2],a:r[3],l:r[4],h:r[5]||hid(r[2]+'|'+r[3])}));
+const QS=(window.QS||[]).map((r,i)=>({id:i,k:r[0],v:r[1],q:r[2],a:r[3],l:r[4],h:r[5]||hid(r[2]+'|'+r[3]),y:(window.QWHY||{})[r[2]]||r[6]||''}));
 // difficulty.json: تعديلات الصعوبة الأسبوعية. v = النقاط الجديدة، off = سؤال منسحب، tr = سؤال تجريبي
 fetch('difficulty.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(T=>{const t=(T&&T.q)||{};QS.forEach(x=>{const d=t[x.h];if(!d)return;if([200,400,600].includes(d.v))x.v=d.v;if(d.off)x.off=1;if(d.tr)x.tr=1})}).catch(()=>{});
 setTimeout(()=>AQ.flush(),4000);
@@ -413,7 +414,7 @@ function vQ(){
   return `${bar()}<div class="qwrap">
    <div class="qbox"><span class="chip">${CATS[k].nm}</span><span class="ptag">${c.v} نقطة</span>
    <div class="qt" style="${Q.l?'font-size:32px;flex:0 0 auto':`font-size:${Q.q.length>70?40:Q.q.length>45?48:56}px;line-height:1.4`}">${esc(Q.q).replace(/((?:\uD83C[\uDDE6-\uDDFF]){2})/g,'<span style="display:block;font-size:3.2em;line-height:1.15">$1</span>')}</div>${Q.l?lgrid(Q):''}
-   ${showA?`<div class="ans"><small>الإجابة</small><b>${esc(Q.a)}</b></div>`:''}</div>
+   ${showA?`<div class="ans"><small>الإجابة</small><b>${esc(Q.a)}</b>${Q.y?`<span class="why">${esc(Q.y)}</span>`:''}</div>`:''}</div>
    <div class="side"><div class="head" style="background:${head[1]}">${esc(head[0])}</div><div class="mid">${mid}</div><div style="display:flex;flex-direction:column;gap:10px">${btns}</div></div>
   </div>${foot()}`;
 }

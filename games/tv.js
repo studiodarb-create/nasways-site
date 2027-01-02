@@ -23,8 +23,13 @@
     fit.v=v;de.style.zoom=v;
     dispatchEvent(new Event('resize')); // شاشة اللعب تعيد حساب مقاسها بعد تغيير التكبير
   }
+  // الكتابة (بلاغ أو اقتراح): سفاري بالآيباد والآيفون ما يفتح الكيبورد وهو بملء الشاشة، فنطلع منه ونوقف الرجوع التلقائي لين يخلص
+  function vis(el){return !!(el&&(el.offsetWidth||el.offsetHeight||el.getClientRects().length))}
+  function typing(){var a=d.activeElement;if(a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&/^(text|email|search|)$/.test(a.type))))return true;
+    var t=d.querySelectorAll('textarea');for(var i=0;i<t.length;i++)if(vis(t[i]))return true;return false}
+  function leaveFS(){if(d.fullscreenElement&&d.exitFullscreen){try{d.exitFullscreen().catch(function(){})}catch(e){}}}
   function goFS(){
-    if(!fsOK||d.fullscreenElement)return Promise.resolve();
+    if(!fsOK||d.fullscreenElement||typing())return Promise.resolve();
     return de.requestFullscreen({navigationUI:'hide'}).then(function(){
       try{sessionStorage.setItem(KEY,'1')}catch(e){}
       try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(e){}
@@ -68,6 +73,8 @@
     // بالألعاب: ملء الشاشة التلقائي بشاشة السؤال بس (Nasser 2026-12-23)، مو باختيار الفئات ولا الرئيسية
     if(coarse&&!installed&&(rotGame?isQ():want))goFS().catch(function(){});
   },true);
+  d.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'))leaveFS()},true);
+  if(window.MutationObserver)new MutationObserver(function(){if(d.fullscreenElement&&typing())leaveFS()}).observe(d.documentElement,{childList:true,subtree:true});
   d.addEventListener('fullscreenchange',function(){
     if(!d.fullscreenElement&&d.visibilityState==='visible'){try{sessionStorage.removeItem(KEY)}catch(e){}}
     setTimeout(sync,60);

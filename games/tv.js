@@ -75,6 +75,10 @@
   },true);
   d.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'))leaveFS()},true);
   if(window.MutationObserver)new MutationObserver(function(){if(d.fullscreenElement&&typing())leaveFS()}).observe(d.documentElement,{childList:true,subtree:true});
+  // الآيباد بملء الشاشة: سفاري يحط زر إغلاق (X) فوق على اليسار، فنعلّم الصفحة عشان الألعاب تخلي الزاوية فاضية
+  var ipad=/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  function ipadFS(){de.classList.toggle('darb-ipadfs',!!(ipad&&d.fullscreenElement))}
+  d.addEventListener('fullscreenchange',ipadFS);
   d.addEventListener('fullscreenchange',function(){
     if(!d.fullscreenElement&&d.visibilityState==='visible'){try{sessionStorage.removeItem(KEY)}catch(e){}}
     setTimeout(sync,60);

@@ -172,6 +172,8 @@ footer{text-align:center;font-size:16px;color:var(--mut);padding-block:28px}
 .chip svg{display:none}
 .ptag{position:absolute;top:-20px;right:40px;background:var(--ink);color:#fff;border-radius:12px;padding:5px 16px;font:800 19px Rubik}
 .qt{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font:700 40px/1.5 Rubik;padding:0 20px}
+.qt:has(.qflag){flex-direction:column;gap:22px}
+.qflag{display:block;margin:0 auto;height:min(4.2em,260px);width:auto;max-width:60%;border-radius:10px;box-shadow:0 0 0 3px #2B2340,0 6px 16px rgba(0,0,0,.18)}
 .ans{background:#E6F5E8;border-radius:18px;padding:10px 18px;text-align:center}
 .ans small{display:block;font:700 15px Rubik;color:#2E7A3A}
 .ans b{font:800 38px/1.2 Rubik;color:#1F5E2A}
@@ -413,7 +415,7 @@ function vQ(){
   const showA=ph==='reveal'||ph==='done';
   return `${bar()}<div class="qwrap">
    <div class="qbox"><span class="chip">${CATS[k].nm}</span><span class="ptag">${c.v} نقطة</span>
-   <div class="qt" style="${Q.l?'font-size:32px;flex:0 0 auto':`font-size:${Q.q.length>70?40:Q.q.length>45?48:56}px;line-height:1.4`}">${esc(Q.q).replace(/((?:\uD83C[\uDDE6-\uDDFF]){2})/g,'<span style="display:block;font-size:3.2em;line-height:1.15">$1</span>')}</div>${Q.l?lgrid(Q):''}
+   <div class="qt" style="${Q.l?'font-size:32px;flex:0 0 auto':`font-size:${Q.q.length>70?40:Q.q.length>45?48:56}px;line-height:1.4`}">${esc(Q.q).replace(/((?:\uD83C[\uDDE6-\uDDFF]){2})/g,f=>{const cc=[...f].map(ch=>String.fromCharCode(ch.codePointAt(0)-0x1F1E6+97)).join('');return `<img class="qflag" src="flags/${cc}.svg" alt="علم" onerror="this.outerHTML='<span style=&quot;display:block;font-size:3.2em;line-height:1.15&quot;>${f}</span>'">`})}</div>${Q.l?lgrid(Q):''}
    ${showA?`<div class="ans"><small>الإجابة</small><b>${esc(Q.a)}</b>${Q.y?`<span class="why">${esc(Q.y)}</span>`:''}</div>`:''}</div>
    <div class="side"><div class="head" style="background:${head[1]}">${esc(head[0])}</div><div class="mid">${mid}</div><div style="display:flex;flex-direction:column;gap:10px">${btns}</div></div>
   </div>${foot()}`;
